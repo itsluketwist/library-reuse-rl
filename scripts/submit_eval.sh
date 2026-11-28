@@ -10,9 +10,8 @@ echo ">>> Submitting eval jobs to slurm >>>"
 ACCOUNT="brics.u6yb"
 PARTITION="workq"
 # evaluation generates with one vllm engine, split across the job's gpus (tensor parallel).
-# one gpu fits every model up to 14b; qwen3-32b ran out of the 12h limit on one, so give it
-# four, in a submission of its own:
-#   EVAL_MODELS="vllm:qwen3-32b" EVAL_GPUS=4 bash scripts/submit_eval.sh
+# one gpu fits every model up to 14b; a bigger one can ask for more, in a submission of its
+# own:   EVAL_MODELS="vllm:<model>" EVAL_GPUS=4 bash scripts/submit_eval.sh
 GPUS="${EVAL_GPUS:-1}"
 TIME="12:00:00"
 
@@ -35,7 +34,6 @@ models=(
     # "vllm:olmo3-7b"
     # "vllm:qwen3-8b"
     # "vllm:qwen3-debug"
-    # "vllm:qwen3-32b"  # needs 4 gpus - see GPUS above
     # the final epoch of each training run, for a quick check - training_runs below adds every
     # epoch instead
     # "vllm:qwen3-8b-4796-epoch5"

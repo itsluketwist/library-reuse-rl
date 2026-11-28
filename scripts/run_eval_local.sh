@@ -14,15 +14,16 @@ models=(
     # "qwen3-debug"
     # "qwen3-8b"
     # "qwen3-14b"
-    # "qwen3-32b"
     # "olmo3-7b"
     # "seed-coder-8b"
-    # "gpt-5.6-sol"
-    # "gpt-5.6-terra"
-    # "gpt-5.6-luna"
-    "deepseek-flash"
-    # "glm-5.2"
-    # "kimi-k3"
+    # "claude-opus-5.5"
+    # "claude-haiku-5.5"
+    # "gpt-6-sol"
+    # "gpt-6-luna"
+    # "gemini-4-hydrogen"
+    # "mistral-large-4"
+    # "glm-5.3"
+    # "deepseek-v4.1-flash"
 )
 
 # comma-separated eval dataset names (config/eval_datasets.yaml)
