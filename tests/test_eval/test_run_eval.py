@@ -117,7 +117,7 @@ class TestDebugEnvironment:
         monkeypatch.setattr(evaluate, "generate_api_responses", lambda **_: [])
 
         evaluate.evaluate_model(
-            base="deepseek-flash",
+            base="mistral-large-4",
             weights_path=None,
             dataset_configs={
                 "libreusebench": {
@@ -149,15 +149,15 @@ class TestBuildApiSettings:
         api = build_api_settings(
             {
                 "provider": "api",
-                "base": "deepseek-flash",
-                "base_url": "https://api.deepseek.com",
-                "api_key_env": "DEEPSEEK_API_KEY",
+                "base": "mistral-large-4",
+                "base_url": "https://api.mistral.ai/v1",
+                "api_key_env": "MISTRAL_API_KEY",
             }
         )
 
         assert api is not None
-        assert api.api_key_env == "DEEPSEEK_API_KEY"
-        assert api.base_url == "https://api.deepseek.com"
+        assert api.api_key_env == "MISTRAL_API_KEY"
+        assert api.base_url == "https://api.mistral.ai/v1"
         assert api.max_tokens_param == DEFAULT_MAX_TOKENS_PARAM
         assert api.extra_params is None
         assert api.max_workers == DEFAULT_MAX_WORKERS
@@ -167,8 +167,8 @@ class TestBuildApiSettings:
         api = build_api_settings(
             {
                 "provider": "api",
-                "base": "deepseek-flash",
-                "api_key_env": "DEEPSEEK_API_KEY",
+                "base": "mistral-large-4",
+                "api_key_env": "MISTRAL_API_KEY",
                 "max_workers": 4,
             }
         )
@@ -180,11 +180,11 @@ class TestBuildApiSettings:
         """A typo is caught here rather than silently falling back to vllm, which would
         try to load an api model id as local weights."""
         with pytest.raises(ValueError, match="unknown provider"):
-            build_api_settings({"provider": "apo", "base": "deepseek-flash"})
+            build_api_settings({"provider": "apo", "base": "mistral-large-4"})
 
     def test_api_entry_without_a_key_variable_raises(self) -> None:
         with pytest.raises(ValueError, match="api_key_env"):
-            build_api_settings({"provider": "api", "base": "deepseek-flash"})
+            build_api_settings({"provider": "api", "base": "mistral-large-4"})
 
 
 def test_registered_api_models_resolve() -> None:
@@ -246,7 +246,7 @@ class TestScoringFailures:
         monkeypatch.setattr(evaluate, "score_dataset", score)
         output_paths = {name: tmp_path / f"{name}.json" for name in self._CONFIGS}
         evaluate.evaluate_model(
-            base="deepseek-flash",
+            base="mistral-large-4",
             weights_path=None,
             dataset_configs=self._CONFIGS,
             decoding_settings={"max_new_tokens": 16},
@@ -366,7 +366,7 @@ class TestFailedApiRequests:
         monkeypatch.setattr(evaluate, "generate_api_responses", generate)
         monkeypatch.setattr(evaluate, "score_dataset", score)
         evaluate.evaluate_model(
-            base="deepseek-flash",
+            base="mistral-large-4",
             weights_path=None,
             dataset_configs={
                 "only": {"path": "only.jsonl", "evaluator": "library_usage"}

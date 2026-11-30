@@ -1,7 +1,7 @@
 """Generate responses from a hosted chat model over an OpenAI-compatible API.
 
 Used for models evaluated by API rather than local weights (the "api" provider in
-config/models.yaml). DeepSeek, OpenAI, Zhipu and Moonshot all speak the same chat
+config/models.yaml). Anthropic, OpenAI, Google and Mistral all speak the same chat
 completions protocol, so one client covers them all, differing only by base_url and
 which environment variable holds the key.
 """
@@ -34,8 +34,8 @@ class ApiSettings(NamedTuple):
     """How to reach a hosted model's OpenAI-compatible endpoint (see config/models.yaml).
 
     `base_url` of None keeps the SDK default (OpenAI's own API). `extra_params` is sent
-    verbatim for provider-specific fields outside the standard schema (e.g. DeepSeek's
-    "thinking"), and `max_tokens_param` names the field the length cap is sent under.
+    verbatim for provider-specific fields outside the standard schema (e.g. Mistral's
+    "reasoning_effort"), and `max_tokens_param` names the field the length cap is sent under.
     `max_workers` is how many requests are in flight at once: keep it under the provider's
     concurrency limit, or the extra requests are refused.
     """
