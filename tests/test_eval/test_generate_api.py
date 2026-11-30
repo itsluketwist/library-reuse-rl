@@ -9,9 +9,9 @@ import pytest
 from src.eval.generate_api import ApiSettings, generate_api_responses
 
 
-DEEPSEEK = ApiSettings(
+MISTRAL = ApiSettings(
     api_key_env="FAKE_API_KEY",
-    base_url="https://api.deepseek.com",
+    base_url="https://api.mistral.ai/v1",
 )
 OPENAI = ApiSettings(api_key_env="FAKE_API_KEY")
 
@@ -60,8 +60,8 @@ class TestGenerateApiResponses:
             )
 
             responses = generate_api_responses(
-                model="deepseek-flash",
-                api=DEEPSEEK,
+                model="mistral-large-4",
+                api=MISTRAL,
                 prompts=[
                     [{"role": "user", "content": "hello"}],
                     [{"role": "user", "content": "count to a lot"}],
@@ -80,7 +80,7 @@ class TestGenerateApiResponses:
             [("1 2 3...", "length", 512)],
         ]
         mock_openai_cls.assert_called_once_with(
-            api_key="test-key", base_url="https://api.deepseek.com", max_retries=5
+            api_key="test-key", base_url="https://api.mistral.ai/v1", max_retries=5
         )
 
     def test_n_samples_requests_one_call_per_sample_per_prompt(self, monkeypatch):
@@ -103,8 +103,8 @@ class TestGenerateApiResponses:
             mock_client.chat.completions.create.side_effect = completions
 
             responses = generate_api_responses(
-                model="deepseek-flash",
-                api=DEEPSEEK,
+                model="mistral-large-4",
+                api=MISTRAL,
                 prompts=[
                     [{"role": "user", "content": "prompt a"}],
                     [{"role": "user", "content": "prompt b"}],
@@ -131,7 +131,7 @@ class TestGenerateApiResponses:
 
         with pytest.raises(RuntimeError, match="MISSING_KEY"):
             generate_api_responses(
-                model="gpt-5.6-luna",
+                model="gpt-6-luna",
                 api=ApiSettings(api_key_env="MISSING_KEY"),
                 prompts=[[{"role": "user", "content": "hi"}]],
                 decoding_settings={
@@ -153,7 +153,7 @@ class TestGenerateApiResponses:
             )
 
             generate_api_responses(
-                model="gpt-5.6-luna",
+                model="gpt-6-luna",
                 api=OPENAI,
                 prompts=[[{"role": "user", "content": "hi"}]],
                 decoding_settings={
@@ -171,7 +171,7 @@ class TestGenerateApiResponses:
             assert kwargs["max_tokens"] == 64
 
     def test_extra_params_forwarded_via_extra_body(self, monkeypatch):
-        """extra_params (e.g. DeepSeek's "thinking" toggle - see config/models.yaml) is
+        """extra_params (e.g. a provider's reasoning setting - see config/models.yaml) is
         sent through the SDK's extra_body, since it isn't part of the standard schema."""
         monkeypatch.setenv("FAKE_API_KEY", "test-key")
 
@@ -182,8 +182,8 @@ class TestGenerateApiResponses:
             )
 
             generate_api_responses(
-                model="deepseek-flash",
-                api=DEEPSEEK._replace(extra_params={"thinking": {"type": "disabled"}}),
+                model="mistral-large-4",
+                api=MISTRAL._replace(extra_params={"reasoning_effort": "high"}),
                 prompts=[[{"role": "user", "content": "hi"}]],
                 decoding_settings={
                     "temperature": 0.0,
@@ -193,7 +193,7 @@ class TestGenerateApiResponses:
             )
 
             _, kwargs = mock_client.chat.completions.create.call_args
-            assert kwargs["extra_body"] == {"thinking": {"type": "disabled"}}
+            assert kwargs["extra_body"] == {"reasoning_effort": "high"}
 
     def test_max_tokens_param_overrides_the_request_field_name(self, monkeypatch):
         """max_tokens_param (e.g. "max_completion_tokens" for newer OpenAI reasoning
@@ -208,7 +208,7 @@ class TestGenerateApiResponses:
             )
 
             generate_api_responses(
-                model="gpt-5.6-luna",
+                model="gpt-6-luna",
                 api=OPENAI._replace(max_tokens_param="max_completion_tokens"),
                 prompts=[[{"role": "user", "content": "hi"}]],
                 decoding_settings={
@@ -235,8 +235,8 @@ class TestGenerateApiResponses:
             )
 
             responses = generate_api_responses(
-                model="deepseek-flash",
-                api=DEEPSEEK,
+                model="mistral-large-4",
+                api=MISTRAL,
                 prompts=[[{"role": "user", "content": "hi"}]],
                 decoding_settings={
                     "temperature": 0.0,
@@ -262,8 +262,8 @@ class TestGenerateApiResponses:
             mock_client.chat.completions.create.side_effect = completions
 
             responses = generate_api_responses(
-                model="deepseek-flash",
-                api=DEEPSEEK,
+                model="mistral-large-4",
+                api=MISTRAL,
                 prompts=[
                     [{"role": "user", "content": "a"}],
                     [{"role": "user", "content": "b"}],

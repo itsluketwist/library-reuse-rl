@@ -40,33 +40,12 @@ qwen3-14b:
       dtype: bfloat16
     gradient_accumulation_steps: 64
 
-qwen3-32b:
-  base: "Qwen/Qwen3-32B"
-  path:
-
 # a dense 7b reasoning model, fully open (weights, data and code). its chat template puts
 # the opening <think> in the prompt, and adds its own system prompt when there is none.
 # it ends a reply with its tokenizer's eos token, <|endoftext|> (<|im_end|> only closes
 # earlier turns), so the tokenizer needs no change for training
 olmo3-7b:
   base: "allenai/OLMo-3-7B-Think"
-  path:
-
-# a 7b reasoning model for code: qwen2.5-7b-instruct fine-tuned by nvidia on deepseek-r1's
-# competitive-programming solutions (version 1.1, nvidia open model license). a plain qwen2.5
-# chat template - the model writes its own <think> and ends with the tokenizer's eos token,
-# <|im_end|>, like qwen3
-opencodereasoning-1.1-7b:
-  base: "nvidia/OpenCodeReasoning-Nemotron-1.1-7B"
-  path:
-
-# mistral's 8b reasoning model (apache 2.0). it reasons in [THINK]...[/THINK] when its chat
-# template's default system prompt asks it to. loaded from a local, text-only copy of the
-# vision-language mistralai/Ministral-3-8B-Reasoning-2512, without the mistral-format files,
-# and with the reasoning tags no longer special tokens - made by scripts/prepare_ministral.py,
-# which explains why
-ministral3-8b:
-  base: "/projects/u6yb/twist.u6yb/models/Ministral-3-8B-Reasoning-2512-hf"
   path:
 
 # bytedance's 8b reasoning model for code (mit), a llama-architecture model trained from
@@ -76,56 +55,52 @@ seed-coder-8b:
   base: "ByteDance-Seed/Seed-Coder-8B-Reasoning"
   path:
 
-deepseek-flash:
+# the frontier models, run over their providers' openai-compatible apis. "base" is the model
+# id each run recorded in its results (output/baselines/{key}/)
+
+# run by a collaborator: test and control splits, default_16k decoding profile. the
+# providers' default reasoning settings were used, and none return their reasoning text
+claude-opus-5.5:
   provider: api
-  base: "deepseek-flash"
-  base_url: "https://api.deepseek.com"
-  api_key_env: "DEEPSEEK_API_KEY"
-  # the account's concurrency limit is 5, and 5 requests at once were already refused
-  max_workers: 4
+  base: "claude-opus-5-5"
+  base_url: "https://api.anthropic.com/v1/"
+  api_key_env: "ANTHROPIC_API_KEY"
   path:
 
-gpt-5.6-luna:
+claude-haiku-5.5:
   provider: api
-  base: "gpt-5.6-luna"
+  base: "claude-haiku-5-5"
+  base_url: "https://api.anthropic.com/v1/"
+  api_key_env: "ANTHROPIC_API_KEY"
+  path:
+
+gpt-6-sol:
+  provider: api
+  base: "gpt-6-sol"
   api_key_env: "OPENAI_API_KEY"
   max_tokens_param: "max_completion_tokens"
   path:
 
-gpt-5.6-terra:
+gpt-6-luna:
   provider: api
-  base: "gpt-5.6-terra"
+  base: "gpt-6-luna"
   api_key_env: "OPENAI_API_KEY"
   max_tokens_param: "max_completion_tokens"
   path:
 
-gpt-5.6-sol:
+gemini-4-hydrogen:
   provider: api
-  base: "gpt-5.6-sol"
-  api_key_env: "OPENAI_API_KEY"
-  max_tokens_param: "max_completion_tokens"
+  base: "gemini-4-hydrogen"
+  base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  api_key_env: "GEMINI_API_KEY"
   path:
 
-glm-5.2:
-  provider: api
-  base: "glm-5.2"
-  base_url: "https://open.bigmodel.cn/api/paas/v4/"
-  api_key_env: "ZHIPU_API_KEY"
-  path:
-
-kimi-k3:
-  provider: api
-  base: "kimi-k3"
-  base_url: "https://api.moonshot.cn/v1"
-  api_key_env: "MOONSHOT_API_KEY"
-  path:
-
-# frontier baselines run through the mistral api, all with high reasoning effort (original
-# export in git commit 52076df). results are in
-# output/baselines/{key}/ under the default_32k decoding profile
+# run by the supervisor through mistral (original export in git commit 52076df): test split
+# only, high reasoning effort, default_32k decoding profile. the "mistral/" prefix is part
+# of the id the requests used
 mistral-large-4:
   provider: api
-  base: "mistral-large-4"
+  base: "mistral/mistral-large-4"
   base_url: "https://api.mistral.ai/v1"
   api_key_env: "MISTRAL_API_KEY"
   extra_params:
@@ -135,7 +110,7 @@ mistral-large-4:
 
 glm-5.3:
   provider: api
-  base: "zai-glm-5-3"
+  base: "mistral/zai-glm-5-3"
   base_url: "https://api.mistral.ai/v1"
   api_key_env: "MISTRAL_API_KEY"
   extra_params:
@@ -143,10 +118,9 @@ glm-5.3:
   max_workers: 4
   path:
 
-# the same flash model as deepseek-flash above, but a dated version served by mistral
 deepseek-v4.1-flash:
   provider: api
-  base: "deepseek-v4-1-flash-1017"
+  base: "mistral/deepseek-v4-1-flash-1017"
   base_url: "https://api.mistral.ai/v1"
   api_key_env: "MISTRAL_API_KEY"
   extra_params:

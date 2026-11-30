@@ -1,0 +1,42 @@
+\begin{table*}[t]
+\centering
+\small
+
+\caption{
+\textbf{Effect of \lure{} training on \qwlil{}, \olmo{} and \seed{}.}
+Each run is reported at its final (fourth) epoch.
+Training substantially increases library reuse while preserving correctness on \libreusebench{}, \control{} and general coding benchmarks.
+\textit{lib@1} is the share of answers that use a third-party library.
+\textit{LL} is the average number of logical lines of code per answer, and \textit{MI} the average maintainability index.
+\emph{Tokens} reports the mean number of generated tokens per task.
+}
+
+\label{tab:main-results}
+
+\bgroup
+\def\arraystretch{1.4}
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{\libreusebench{}} & \multicolumn{2}{c}{\control{}} & \multicolumn{1}{c}{\humaneval} & \multicolumn{1}{c}{\livecodebench} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-8} \cmidrule(lr){9-9} \cmidrule(lr){10-10}
+Model & \textit{lib@1} & \textit{pass@1} & \textit{LL} & \textit{MI} & Tokens & \textit{lib@1} & \textit{pass@1} & \textit{pass@1} & \textit{pass@1} \\
+\midrule
+\qwlil & 15.7\% & 75.5\% & 25.7 & 76.2 & 9,158 & 0.0\% & 80.5\% & 89.6\% & 66.9\% \\
++ Import reward & 37.7\% & 78.0\% & 22.7 & 81.0 & 7,434 & 0.0\% & 79.8\% & 89.1\% & 67.8\% \\
++ Usage reward & 34.6\% & 76.5\% & 22.8 & 80.0 & 7,146 & 0.7\% & 83.3\% & 89.9\% & 71.5\% \\
++ Target reward & 41.8\% & 78.3\% & 22.2 & 80.3 & 6,868 & 0.2\% & 83.3\% & 89.3\% & 69.7\% \\
+\midrule
+\olmo & 2.2\% & 60.1\% & 31.6 & 68.4 & 11,283 & 0.0\% & 72.6\% & 91.0\% & 55.4\% \\
++ Import reward & 35.8\% & 63.0\% & 25.0 & 73.2 & 7,358 & 0.2\% & 78.6\% & 90.1\% & 63.2\% \\
++ Usage reward & 26.6\% & 66.0\% & 25.7 & 70.3 & 7,375 & 0.0\% & 78.6\% & 90.6\% & 65.5\% \\
++ Target reward & 25.6\% & 64.8\% & 25.8 & 72.0 & 7,576 & 0.0\% & 76.4\% & 89.8\% & 62.3\% \\
+\midrule
+\seed & 9.1\% & 42.4\% & 32.4 & 67.6 & 12,781 & 0.7\% & 71.9\% & 81.5\% & 36.1\% \\
++ Import reward & 79.4\% & 70.1\% & 20.0 & 78.5 & 6,445 & 9.3\% & 78.3\% & 82.1\% & 50.8\% \\
++ Usage reward & 76.2\% & 70.4\% & 22.1 & 76.8 & 6,427 & 7.6\% & 80.0\% & 82.9\% & 52.9\% \\
++ Target reward & 84.4\% & 69.3\% & 20.3 & 77.0 & 6,322 & 7.1\% & 81.4\% & 81.7\% & 49.7\% \\
+\bottomrule
+\end{tabular*}
+\egroup
+\end{table*}

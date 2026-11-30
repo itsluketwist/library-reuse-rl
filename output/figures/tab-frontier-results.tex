@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{
+\textbf{Frontier models on \libreusebench{}.}
+With 5 samples per task.
+\textit{lib@1} and \textit{pass@1} (\%) are the share of answers that use a third-party library and that pass the task's tests.
+\textit{LL} is the average number of logical lines of code per answer, and \textit{MI} the average maintainability index (0 to 100, higher is easier to maintain).
+}
+\label{tab:frontier-models}
+\begin{adjustbox}{width=\columnwidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{\libreusebench{}} & \multicolumn{2}{c}{\control{}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-7}
+Model & \textit{lib@1} & \textit{pass@1} & \textit{LL} & \textit{MI} & \textit{lib@1} & \textit{pass@1} \\
+\midrule
+Claude Opus 5.5 & 6.9 & 99.9 & 34.4 & 76.4 & 0.0 & 98.8 \\
+Claude Haiku 5.5 & 3.2 & 99.4 & 30.7 & 77.4 & 0.0 & 100.0 \\
+GPT-6 Sol & 11.6 & 98.9 & 18.4 & 63.3 & 0.0 & 100.0 \\
+GPT-6 Luna & 10.8 & 97.9 & 20.8 & 65.4 & 0.0 & 99.8 \\
+Gemini 4 Hydrogen & 2.9 & 98.8 & 30.1 & 58.0 & 0.0 & 98.6 \\
+Mistral Large 4 & 1.9 & 94.5 & 31.1 & 65.9 & -- & -- \\
+GLM-5.3 & 3.1 & 94.1 & 27.8 & 77.6 & -- & -- \\
+DeepSeek V4.1 Flash & 3.4 & 99.2 & 32.0 & 57.6 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
