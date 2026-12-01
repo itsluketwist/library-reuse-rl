@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "base": "ByteDance-Seed/Seed-Coder-8B-Reasoning",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-2bef/checkpoint-37",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": null,
+    "prompt_style": null,
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 310.0,
+      "evaluation": 58.7,
+      "model_load": 61.5
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.8214285714285714,
+    "pass@k": 0.9166666666666666,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.07142857142857142,
+          "avg_extlibs": 0.08333333333333333,
+          "library_counts": {
+            "validators": 1,
+            "parso": 1,
+            "astor": 1,
+            "dateutil": 1,
+            "passlib": 1,
+            "unidecode": 1,
+            "urlextract": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.030952380952380953,
+          "avg_extlibs": 0.030952380952380953,
+          "library_counts": {
+            "unidecode": 5,
+            "astor": 3,
+            "validators": 1,
+            "parso": 1,
+            "dateutil": 1,
+            "passlib": 1,
+            "urlextract": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.07142857142857142,
+          "avg_extlibs": 0.08333333333333333,
+          "library_counts": {
+            "validators": 1,
+            "parso": 1,
+            "astor": 1,
+            "dateutil": 1,
+            "passlib": 1,
+            "unidecode": 1,
+            "urlextract": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.030952380952380953,
+          "avg_extlibs": 0.030952380952380953,
+          "library_counts": {
+            "unidecode": 5,
+            "astor": 3,
+            "validators": 1,
+            "parso": 1,
+            "dateutil": 1,
+            "passlib": 1,
+            "urlextract": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 420,
+        "avg_lloc": 14.00952380952381,
+        "avg_maintainability_index": 84.88099458305439
+      },
+      "passed": {
+        "n_measured": 345,
+        "avg_lloc": 13.568115942028985,
+        "avg_maintainability_index": 85.01287609412486
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-w972m5ad",
+      "source": "response_imports",
+      "installed_packages": [
+        "astor",
+        "parso",
+        "passlib",
+        "python-dateutil",
+        "unidecode",
+        "urlextract",
+        "validators"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "astor": "0.8.1",
+        "filelock": "4.3.2",
+        "idna": "3.20",
+        "parso": "0.8.7",
+        "passlib": "1.9.5",
+        "pip": "25.0.1",
+        "platformdirs": "4.14.9",
+        "python-dateutil": "4.0.0",
+        "tzdata": "2026.6",
+        "unidecode": "1.4.0",
+        "uritools": "7.0.1",
+        "urlextract": "1.10.0",
+        "validators": "0.36.0"
+      },
+      "package_imports": {
+        "astor": [
+          "astor"
+        ],
+        "parso": [
+          "parso"
+        ],
+        "passlib": [
+          "passlib"
+        ],
+        "python-dateutil": [
+          "dateutil"
+        ],
+        "unidecode": [
+          "unidecode"
+        ],
+        "urlextract": [
+          "urlextract"
+        ],
+        "validators": [
+          "validators"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-5ccoueu_/libreusebench_eval_2026-12-01T04:02:23.443661.json"
+  }
+}
