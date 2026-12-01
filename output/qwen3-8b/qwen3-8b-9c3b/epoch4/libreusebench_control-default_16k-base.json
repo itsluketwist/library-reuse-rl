@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "base": "Qwen/Qwen3-8B",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-9c3b/checkpoint-148",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": null,
+    "prompt_style": null,
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 460.1,
+      "evaluation": 45.5,
+      "model_load": 68.2
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.8404761904761904,
+    "pass@k": 0.9523809523809523,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.011904761904761904,
+          "avg_extlibs": 0.011904761904761904,
+          "library_counts": {
+            "cryptography": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.007142857142857143,
+          "avg_extlibs": 0.007142857142857143,
+          "library_counts": {
+            "cryptography": 3
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.011904761904761904,
+          "avg_extlibs": 0.011904761904761904,
+          "library_counts": {
+            "cryptography": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.007142857142857143,
+          "avg_extlibs": 0.007142857142857143,
+          "library_counts": {
+            "cryptography": 3
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 418,
+        "avg_lloc": 12.956937799043063,
+        "avg_maintainability_index": 85.59070926363309
+      },
+      "passed": {
+        "n_measured": 353,
+        "avg_lloc": 12.65155807365439,
+        "avg_maintainability_index": 85.76573394420006
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-y7xxgwfz",
+      "source": "response_imports",
+      "installed_packages": [
+        "cryptography"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "cffi": "2.1.1",
+        "cryptography": "50.0.2",
+        "pip": "25.0.1",
+        "pycparser": "3.12"
+      },
+      "package_imports": {
+        "cryptography": [
+          "cryptography"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-fyyg8f0l/libreusebench_eval_2026-11-29T10:19:22.005922.json"
+  }
+}
