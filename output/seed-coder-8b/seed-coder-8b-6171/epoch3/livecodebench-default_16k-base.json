@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "base": "ByteDance-Seed/Seed-Coder-8B-Reasoning",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-6171/checkpoint-111",
+    "provider": "vllm",
+    "dataset": "livecodebench",
+    "dataset_file": "data/eval/livecodebench.jsonl",
+    "dataset_version": [
+      "release_v5",
+      "release_v6"
+    ],
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": null,
+    "prompt_style": null,
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 1589.2,
+      "evaluation": 430.0,
+      "model_load": 82.5
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 435,
+    "n_tasks": 87,
+    "n_responses": 435,
+    "k": 5,
+    "pass@1": 0.47126436781609193,
+    "pass@k": 0.7241379310344828,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.011494252873563218,
+          "avg_extlibs": 0.011494252873563218,
+          "library_counts": {
+            "numpy": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.0022988505747126436,
+          "avg_extlibs": 0.0022988505747126436,
+          "library_counts": {
+            "numpy": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.011494252873563218,
+          "avg_extlibs": 0.011494252873563218,
+          "library_counts": {
+            "numpy": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.0022988505747126436,
+          "avg_extlibs": 0.0022988505747126436,
+          "library_counts": {
+            "numpy": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 335,
+        "avg_lloc": 23.84776119402985,
+        "avg_maintainability_index": 72.4869906666234
+      },
+      "passed": {
+        "n_measured": 205,
+        "avg_lloc": 21.570731707317073,
+        "avg_maintainability_index": 72.17657514005752
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-6xf4uv1h",
+      "source": "response_imports",
+      "installed_packages": [
+        "numpy"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "numpy": "2.5.5",
+        "pip": "25.0.1"
+      },
+      "package_imports": {
+        "numpy": [
+          "numpy"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-yz33omln/libreusebench_eval_2026-11-30T22:05:14.822218.json"
+  }
+}

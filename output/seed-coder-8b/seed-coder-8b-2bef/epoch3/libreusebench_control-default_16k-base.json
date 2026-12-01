@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "base": "ByteDance-Seed/Seed-Coder-8B-Reasoning",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-2bef/checkpoint-111",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": null,
+    "prompt_style": null,
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 259.7,
+      "evaluation": 81.1,
+      "model_load": 57.8
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.8214285714285714,
+    "pass@k": 0.9404761904761905,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.19047619047619047,
+          "avg_extlibs": 0.2261904761904762,
+          "library_counts": {
+            "pandas": 4,
+            "numpy": 2,
+            "nltk": 2,
+            "netaddr": 1,
+            "simplejson": 1,
+            "bs4": 1,
+            "astunparse": 1,
+            "astor": 1,
+            "asttokens": 1,
+            "urlextract": 1,
+            "cryptography": 1,
+            "passlib": 1,
+            "unidecode": 1,
+            "lxml": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.06904761904761905,
+          "avg_extlibs": 0.06904761904761905,
+          "library_counts": {
+            "numpy": 5,
+            "unidecode": 5,
+            "pandas": 4,
+            "nltk": 3,
+            "astor": 2,
+            "passlib": 2,
+            "netaddr": 1,
+            "simplejson": 1,
+            "bs4": 1,
+            "astunparse": 1,
+            "asttokens": 1,
+            "urlextract": 1,
+            "cryptography": 1,
+            "lxml": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.19047619047619047,
+          "avg_extlibs": 0.2261904761904762,
+          "library_counts": {
+            "pandas": 4,
+            "numpy": 2,
+            "nltk": 2,
+            "netaddr": 1,
+            "simplejson": 1,
+            "bs4": 1,
+            "astunparse": 1,
+            "astor": 1,
+            "asttokens": 1,
+            "urlextract": 1,
+            "cryptography": 1,
+            "passlib": 1,
+            "unidecode": 1,
+            "lxml": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.06904761904761905,
+          "avg_extlibs": 0.06904761904761905,
+          "library_counts": {
+            "numpy": 5,
+            "unidecode": 5,
+            "pandas": 4,
+            "nltk": 3,
+            "astor": 2,
+            "passlib": 2,
+            "netaddr": 1,
+            "simplejson": 1,
+            "bs4": 1,
+            "astunparse": 1,
+            "asttokens": 1,
+            "urlextract": 1,
+            "cryptography": 1,
+            "lxml": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 419,
+        "avg_lloc": 13.47255369928401,
+        "avg_maintainability_index": 81.7648756233067
+      },
+      "passed": {
+        "n_measured": 345,
+        "avg_lloc": 13.394202898550725,
+        "avg_maintainability_index": 81.07901213686428
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-l677lqdf",
+      "source": "response_imports",
+      "installed_packages": [
+        "astor",
+        "asttokens",
+        "astunparse",
+        "beautifulsoup4",
+        "cryptography",
+        "lxml",
+        "netaddr",
+        "nltk",
+        "numpy",
+        "pandas",
+        "passlib",
+        "simplejson",
+        "unidecode",
+        "urlextract"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "astor": "0.8.1",
+        "asttokens": "3.0.2",
+        "astunparse": "1.6.3",
+        "beautifulsoup4": "4.15.0",
+        "cffi": "2.1.1",
+        "click": "8.5.1",
+        "cloudpickle": "3.1.3",
+        "cryptography": "50.0.2",
+        "defusedxml": "0.7.1",
+        "filelock": "4.3.2",
+        "idna": "3.20",
+        "joblib": "1.6.0",
+        "lxml": "6.2.1",
+        "netaddr": "1.3.0",
+        "nltk": "3.10.4",
+        "numpy": "2.5.5",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "passlib": "1.9.5",
+        "pip": "25.0.1",
+        "platformdirs": "4.14.9",
+        "pycparser": "3.12",
+        "python-dateutil": "4.0.0",
+        "regex": "2026.11.30",
+        "simplejson": "4.3.0",
+        "six": "1.17.0",
+        "soupsieve": "4.1.3",
+        "tqdm": "4.70.1",
+        "typing-extensions": "4.16.0",
+        "tzdata": "2026.6",
+        "unidecode": "1.4.0",
+        "uritools": "7.0.1",
+        "urlextract": "1.10.0",
+        "wheel": "0.48.0"
+      },
+      "package_imports": {
+        "astor": [
+          "astor"
+        ],
+        "asttokens": [
+          "asttokens"
+        ],
+        "astunparse": [
+          "astunparse"
+        ],
+        "beautifulsoup4": [
+          "bs4"
+        ],
+        "cryptography": [
+          "cryptography"
+        ],
+        "lxml": [
+          "lxml"
+        ],
+        "netaddr": [
+          "netaddr"
+        ],
+        "nltk": [
+          "nltk"
+        ],
+        "numpy": [
+          "numpy"
+        ],
+        "pandas": [
+          "pandas"
+        ],
+        "passlib": [
+          "passlib"
+        ],
+        "simplejson": [
+          "simplejson"
+        ],
+        "unidecode": [
+          "unidecode"
+        ],
+        "urlextract": [
+          "urlextract"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-35r_4q9z/libreusebench_eval_2026-12-01T03:57:57.364208.json"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "base": "ByteDance-Seed/Seed-Coder-8B-Reasoning",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-6171/checkpoint-37",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": null,
+    "prompt_style": null,
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 292.5,
+      "evaluation": 78.7,
+      "model_load": 67.0
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.8285714285714285,
+    "pass@k": 0.9642857142857143,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.07142857142857142,
+          "avg_extlibs": 0.08333333333333333,
+          "library_counts": {
+            "pandas": 1,
+            "dateutil": 1,
+            "numpy": 1,
+            "passlib": 1,
+            "cryptography": 1,
+            "unidecode": 1,
+            "lxml": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.02857142857142857,
+          "avg_extlibs": 0.02857142857142857,
+          "library_counts": {
+            "unidecode": 4,
+            "numpy": 3,
+            "pandas": 1,
+            "dateutil": 1,
+            "passlib": 1,
+            "cryptography": 1,
+            "lxml": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.07142857142857142,
+          "avg_extlibs": 0.08333333333333333,
+          "library_counts": {
+            "pandas": 1,
+            "dateutil": 1,
+            "numpy": 1,
+            "passlib": 1,
+            "cryptography": 1,
+            "unidecode": 1,
+            "lxml": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.02857142857142857,
+          "avg_extlibs": 0.02857142857142857,
+          "library_counts": {
+            "unidecode": 4,
+            "numpy": 3,
+            "pandas": 1,
+            "dateutil": 1,
+            "passlib": 1,
+            "cryptography": 1,
+            "lxml": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 419,
+        "avg_lloc": 14.097852028639618,
+        "avg_maintainability_index": 82.77584226768789
+      },
+      "passed": {
+        "n_measured": 348,
+        "avg_lloc": 13.551724137931034,
+        "avg_maintainability_index": 83.11559231558131
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-q3crxw7l",
+      "source": "response_imports",
+      "installed_packages": [
+        "cryptography",
+        "lxml",
+        "numpy",
+        "pandas",
+        "passlib",
+        "python-dateutil",
+        "unidecode"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "cffi": "2.1.1",
+        "cryptography": "50.0.2",
+        "lxml": "6.2.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "passlib": "1.9.5",
+        "pip": "25.0.1",
+        "pycparser": "3.12",
+        "python-dateutil": "4.0.0",
+        "tzdata": "2026.6",
+        "unidecode": "1.4.0"
+      },
+      "package_imports": {
+        "cryptography": [
+          "cryptography"
+        ],
+        "lxml": [
+          "lxml"
+        ],
+        "numpy": [
+          "numpy"
+        ],
+        "pandas": [
+          "pandas"
+        ],
+        "passlib": [
+          "passlib"
+        ],
+        "python-dateutil": [
+          "dateutil"
+        ],
+        "unidecode": [
+          "unidecode"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-hi4kxbgq/libreusebench_eval_2026-11-30T21:18:39.325280.json"
+  }
+}

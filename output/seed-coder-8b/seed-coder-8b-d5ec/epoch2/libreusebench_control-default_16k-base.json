@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "base": "ByteDance-Seed/Seed-Coder-8B-Reasoning",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-d5ec/checkpoint-74",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": null,
+    "prompt_style": null,
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 368.8,
+      "evaluation": 69.3,
+      "model_load": 62.1
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.8047619047619047,
+    "pass@k": 0.9523809523809523,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.11904761904761904,
+          "avg_extlibs": 0.16666666666666666,
+          "library_counts": {
+            "urlextract": 2,
+            "construct": 1,
+            "email_validator": 1,
+            "validators": 1,
+            "lxml": 1,
+            "bs4": 1,
+            "astor": 1,
+            "asttokens": 1,
+            "astunparse": 1,
+            "numpy": 1,
+            "cryptography": 1,
+            "unidecode": 1,
+            "nltk": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.05476190476190476,
+          "avg_extlibs": 0.05476190476190476,
+          "library_counts": {
+            "unidecode": 5,
+            "numpy": 4,
+            "email_validator": 2,
+            "urlextract": 2,
+            "nltk": 2,
+            "construct": 1,
+            "validators": 1,
+            "bs4": 1,
+            "lxml": 1,
+            "astor": 1,
+            "astunparse": 1,
+            "asttokens": 1,
+            "cryptography": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.10714285714285714,
+          "avg_extlibs": 0.15476190476190477,
+          "library_counts": {
+            "urlextract": 2,
+            "email_validator": 1,
+            "validators": 1,
+            "lxml": 1,
+            "bs4": 1,
+            "astor": 1,
+            "asttokens": 1,
+            "astunparse": 1,
+            "numpy": 1,
+            "cryptography": 1,
+            "unidecode": 1,
+            "nltk": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.05238095238095238,
+          "avg_extlibs": 0.05238095238095238,
+          "library_counts": {
+            "unidecode": 5,
+            "numpy": 4,
+            "email_validator": 2,
+            "urlextract": 2,
+            "nltk": 2,
+            "validators": 1,
+            "bs4": 1,
+            "lxml": 1,
+            "astor": 1,
+            "astunparse": 1,
+            "asttokens": 1,
+            "cryptography": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 420,
+        "avg_lloc": 14.730952380952381,
+        "avg_maintainability_index": 83.12652966287476
+      },
+      "passed": {
+        "n_measured": 338,
+        "avg_lloc": 14.292899408284024,
+        "avg_maintainability_index": 83.39189895211688
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-es3qbbdg",
+      "source": "response_imports",
+      "installed_packages": [
+        "astor",
+        "asttokens",
+        "astunparse",
+        "beautifulsoup4",
+        "construct",
+        "cryptography",
+        "email-validator",
+        "email_validator",
+        "lxml",
+        "nltk",
+        "numpy",
+        "unidecode",
+        "urlextract",
+        "validators"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "astor": "0.8.1",
+        "asttokens": "3.0.2",
+        "astunparse": "1.6.3",
+        "beautifulsoup4": "4.15.0",
+        "cffi": "2.1.1",
+        "click": "8.5.1",
+        "cloudpickle": "3.1.3",
+        "construct": "2.10.70",
+        "cryptography": "50.0.2",
+        "defusedxml": "0.7.1",
+        "dnspython": "2.9.2",
+        "email-validator": "2.4.0",
+        "filelock": "4.3.2",
+        "idna": "3.20",
+        "joblib": "1.6.0",
+        "lxml": "6.2.1",
+        "nltk": "3.10.4",
+        "numpy": "2.5.5",
+        "packaging": "26.4",
+        "pip": "25.0.1",
+        "platformdirs": "4.14.9",
+        "pycparser": "3.12",
+        "regex": "2026.11.30",
+        "six": "1.17.0",
+        "soupsieve": "4.1.3",
+        "tqdm": "4.70.1",
+        "typing-extensions": "4.16.0",
+        "unidecode": "1.4.0",
+        "uritools": "7.0.1",
+        "urlextract": "1.10.0",
+        "validators": "0.36.0",
+        "wheel": "0.48.0"
+      },
+      "package_imports": {
+        "astor": [
+          "astor"
+        ],
+        "asttokens": [
+          "asttokens"
+        ],
+        "astunparse": [
+          "astunparse"
+        ],
+        "beautifulsoup4": [
+          "bs4"
+        ],
+        "construct": [
+          "construct"
+        ],
+        "cryptography": [
+          "cryptography"
+        ],
+        "email-validator": [
+          "email-validator"
+        ],
+        "email_validator": [
+          "email_validator"
+        ],
+        "lxml": [
+          "lxml"
+        ],
+        "nltk": [
+          "nltk"
+        ],
+        "numpy": [
+          "numpy"
+        ],
+        "unidecode": [
+          "unidecode"
+        ],
+        "urlextract": [
+          "urlextract"
+        ],
+        "validators": [
+          "validators"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-slm4q6wo/libreusebench_eval_2026-12-01T03:51:03.870407.json"
+  }
+}
