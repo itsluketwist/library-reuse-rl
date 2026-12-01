@@ -1,31 +1,29 @@
 \begin{table*}[t]
 \centering
 \caption{
-\textbf{Frontier model details.}
-Every model was queried in November 2026 with the task text alone as the user message (no system prompt), temperature 1.0, top-p 1.0 and 5 independent samples per task.
-\emph{Model ID} is the identifier sent to the API.
-\emph{Reasoning} is the reasoning level used: \emph{Default} where it is the model's own default level (as its documentation gives it), otherwise the level requested.
-\emph{Max tokens} is the generation limit per answer, including any reasoning.
-\emph{Released} is the release of the version queried, and \emph{Cutoff} its knowledge cutoff, from the developers' documentation; \emph{Not stated} where the developer has not published one.
+\textbf{Frontier models used to characterise \libreusebench{}.}
+We report the exact model version queried in November 2026, together with its developer, release information, API identifier, and reasoning configuration.
+Knowledge cutoffs are taken from provider documentation where available; ``not stated'' indicates that no cutoff was published.
 }
 \label{tab:frontier-model-details}
-\begin{adjustbox}{width=\textwidth}
+\small
 \bgroup
 \def\arraystretch{1.4}
-\begin{tabular}{lllllllr}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllllll}
 \toprule
-Model & Developer & Released & Cutoff & API & Model ID & Reasoning & Max tokens \\
+Model & Developer & Released & Knowledge cutoff & API / provider & Exact model ID & Reasoning setting \\
 \midrule
-Claude Opus 5.5 & Anthropic & Sep 2026 & Jun 2026 & \texttt{https://api.anthropic.com/v1/} & \texttt{claude-opus-5-5} & Default (medium) & 16{,}384 \\
-Claude Haiku 5.5 & Anthropic & Oct 2026 & Jun 2026 & \texttt{https://api.anthropic.com/v1/} & \texttt{claude-haiku-5-5} & Default (medium) & 16{,}384 \\
-GPT-6 Sol & OpenAI & Sep 2026 & Apr 2026 & \texttt{https://api.openai.com/v1} & \texttt{gpt-6-sol} & Default (medium) & 16{,}384 \\
-GPT-6 Luna & OpenAI & Sep 2026 & May 2026 & \texttt{https://api.openai.com/v1} & \texttt{gpt-6-luna} & Default (medium) & 16{,}384 \\
-Gemini 4 Hydrogen & Google & Nov 2026 & Mar 2026 & \begin{tabular}[c]{@{}l@{}}\texttt{https://generativelanguage.googleapis.com/} \\ \texttt{v1beta/openai/}\end{tabular} & \texttt{gemini-4-hydrogen} & Default (high) & 16{,}384 \\
-Mistral Large 4 & Mistral AI & Oct 2026 & Not stated & \texttt{https://api.mistral.ai/v1} & \texttt{mistral/mistral-large-4} & Default (high) & 32{,}768 \\
-GLM-5.3 & Zhipu AI & Aug 2026 & Not stated & \texttt{https://api.mistral.ai/v1} & \texttt{mistral/zai-glm-5-3} & High & 32{,}768 \\
-DeepSeek V4.1 Flash & DeepSeek & Oct 2026 & Not stated & \texttt{https://api.mistral.ai/v1} & \texttt{mistral/deepseek-v4-1-flash-1017} & Default (high) & 32{,}768 \\
+Claude Opus 5.5 & Anthropic & Sep 2026 & Jun 2026 & Anthropic API & \texttt{claude-opus-5-5} & Default (medium) \\
+Claude Haiku 5.5 & Anthropic & Oct 2026 & Jun 2026 & Anthropic API & \texttt{claude-haiku-5-5} & Default (medium) \\
+GPT-6 Sol & OpenAI & Sep 2026 & Apr 2026 & OpenAI API & \texttt{gpt-6-sol} & Default (medium) \\
+GPT-6 Luna & OpenAI & Sep 2026 & May 2026 & OpenAI API & \texttt{gpt-6-luna} & Default (medium) \\
+Gemini 4 Hydrogen & Google & Nov 2026 & Mar 2026 & Google Generative Language API & \texttt{gemini-4-hydrogen} & Default (high) \\
+Mistral Large 4 & Mistral AI & Oct 2026 & Not stated & Mistral API & \texttt{mistral/mistral-large-4} & Default (high) \\
+GLM-5.3 & Zhipu AI & Aug 2026 & Not stated & Mistral API & \texttt{mistral/zai-glm-5-3} & High \\
+DeepSeek V4.1 Flash & DeepSeek & Oct 2026 & Not stated & Mistral API & \texttt{mistral/deepseek-v4-1-flash-1017} & Default (high) \\
 \bottomrule
 \end{tabular}
-\egroup
 \end{adjustbox}
+\egroup
 \end{table*}

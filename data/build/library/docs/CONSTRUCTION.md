@@ -2,8 +2,9 @@
 
 How the `library_usage` dataset is built. This is the internal/reviewer-facing doc; see
 [../../../README.md](../../../README.md) for how the whole `data/` pipeline fits together,
-[../HISTORY.md](../HISTORY.md) for what each dataset version changed and why, and
-`PROMPT_COMPARISON.md` for real sample output.
+[../HISTORY.md](../HISTORY.md) for what each dataset version changed and why,
+[PROMPTS.md](PROMPTS.md) for the exact templates and claude prompts that word each task, and
+[PROMPT_COMPARISON.md](PROMPT_COMPARISON.md) for real sample output.
 
 ## The idea
 
@@ -126,8 +127,8 @@ Before regenerating every script wording, `build.py --pilot N` writes
 `pilot/script_pilot.jsonl`: every script wording of a fixed sample of N tasks (one per category,
 half benchmark-aligned) - the template row, the v2 claude row (`script_stage: "v2"`) and the three
 staged rows. Scoring it once per base model (`library_usage_script_pilot` in
-`config/eval_datasets.yaml`) compares the library use each wording draws on the same tasks; run
-notebook 02 with `SIGNAL_DATASET=library_usage_script_pilot` to read the result.
+`config/eval_datasets.yaml`) compares the library use each wording draws on the same tasks. The
+notebook that read the result has since been archived, since v4 replaced the script rows.
 
 ## Build and split
 
