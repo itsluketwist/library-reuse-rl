@@ -12,7 +12,7 @@ list of target libraries, which the target reward of its runs counts. Every row 
 | v2 | 2026-09-14 | `repo`, `simple`, `script` (6) | 916 / 101 / 108 | 4796 (and 7405) |
 | v3 | 2026-10-08 | `repo` ×3, `simple` ×2, `script` ×4 (9) | 1,362 / 166 / 167 | e650 |
 | v4 | 2026-10-17 | `repo` ×3, `simple` ×2, `function` ×3 (8) | 1,209 / 135 / 145 | 8672 |
-| v5 | 2026-10-24 | as v4 | 1,209 / 135 / 145 | cc26, 4474, 1f71 |
+| v5 | 2026-10-24 | as v4 | 1,209 / 135 / 145 | cc26, 4474, 1f71, and every later run |
 
 The runs below are all qwen3-8b, trained with the lu-v1 reward, the base prompt and lr 3e-6.
 Each was scored with the same settings on the provisional build of LibReuseBench
@@ -116,3 +116,6 @@ were scored on the final benchmark: see [v5](#v5-audited-target-libraries).
   the end, so the later epochs fit the training prompts rather than the benchmark; the next runs
   use 4 epochs. Only the target reward kept the choice on the target lists: at the end, 86% of
   val answers used a target library, against 77% for usage and 52% for import.
+- **Final version.** v5 has not changed since. Every later run trained on it as it stands: the
+  4-epoch shaping ablations (`output/04_shaping_ablation/`) and the final runs for each model
+  (`output/qwen3-8b/`, `output/olmo3-7b/`, `output/seed-coder-8b/`).

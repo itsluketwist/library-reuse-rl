@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{
+\textbf{Open-weight models used for \lure{} training.}
+The three models are independently developed reasoning models at a similar 7--8B scale.
+Qwen3-8B and OLMo-3-7B-Think are general-purpose models, while Seed-Coder-8B-Reasoning is specialised for code.
+We report the exact Hugging Face checkpoint used for each experiment.
+}
+\label{tab:training-model-details}
+\small
+\bgroup
+\def\arraystretch{1.4}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllll}
+\toprule
+Model & Developer & Hugging Face checkpoint & Parameters & Context length & Licence \\
+\midrule
+Qwen3-8B~\citep{QwenQwen38BHugging2025a} & Qwen & \texttt{Qwen/Qwen3-8B} & 8.2B & 32,768 & Apache 2.0 \\
+OLMo-3-7B-Think~\citep{AllenaiOlmo37BThinkHugging2026a} & Ai2 & \texttt{allenai/OLMo-3-7B-Think} & 7B & 65,536 & Apache 2.0 \\
+Seed-Coder-8B-Reasoning~\citep{ByteDanceSeedSeedCoder8BReasoningHugging2025} & ByteDance-Seed & \texttt{ByteDance-Seed/Seed-Coder-8B-Reasoning} & 8B & 65,536 & MIT \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\egroup
+\end{table*}
