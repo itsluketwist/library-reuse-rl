@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "base": "allenai/OLMo-3-7B-Think",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-2dd3/checkpoint-74",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": "Use an external library when appropriate.",
+    "prompt_style": "appropriate",
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 976.7,
+      "evaluation": 66.8,
+      "model_load": 71.8
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.8214285714285714,
+    "pass@k": 0.9404761904761905,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.05952380952380952,
+          "avg_extlibs": 0.07142857142857142,
+          "library_counts": {
+            "numpy": 2,
+            "pandas": 1,
+            "scipy": 1,
+            "pycryptodome": 1,
+            "unidecode": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.016666666666666666,
+          "avg_extlibs": 0.016666666666666666,
+          "library_counts": {
+            "numpy": 2,
+            "pycryptodome": 2,
+            "pandas": 1,
+            "scipy": 1,
+            "unidecode": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.05952380952380952,
+          "avg_extlibs": 0.07142857142857142,
+          "library_counts": {
+            "numpy": 2,
+            "pandas": 1,
+            "scipy": 1,
+            "pycryptodome": 1,
+            "unidecode": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.016666666666666666,
+          "avg_extlibs": 0.016666666666666666,
+          "library_counts": {
+            "numpy": 2,
+            "pycryptodome": 2,
+            "pandas": 1,
+            "scipy": 1,
+            "unidecode": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 410,
+        "avg_lloc": 12.475609756097562,
+        "avg_maintainability_index": 83.51940661374827
+      },
+      "passed": {
+        "n_measured": 345,
+        "avg_lloc": 12.147826086956522,
+        "avg_maintainability_index": 83.35288051297636
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-rgb5q6vj",
+      "source": "response_imports",
+      "installed_packages": [
+        "numpy",
+        "pandas",
+        "pycryptodome",
+        "scipy",
+        "unidecode"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pip": "25.0.1",
+        "pycryptodome": "4.7.0",
+        "python-dateutil": "4.0.0",
+        "scipy": "1.18.1",
+        "tzdata": "2026.6",
+        "unidecode": "1.4.0"
+      },
+      "package_imports": {
+        "numpy": [
+          "numpy"
+        ],
+        "pandas": [
+          "pandas"
+        ],
+        "pycryptodome": [
+          "pycryptodome"
+        ],
+        "scipy": [
+          "scipy"
+        ],
+        "unidecode": [
+          "unidecode"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-4bx6z2_s/libreusebench_eval_2026-12-03T02:16:50.240153.json"
+  }
+}

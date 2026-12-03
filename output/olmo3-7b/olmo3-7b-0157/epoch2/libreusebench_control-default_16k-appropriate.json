@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "base": "allenai/OLMo-3-7B-Think",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-0157/checkpoint-74",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": "Use an external library when appropriate.",
+    "prompt_style": "appropriate",
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 1088.9,
+      "evaluation": 62.2,
+      "model_load": 60.5
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.8166666666666667,
+    "pass@k": 0.9642857142857143,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.047619047619047616,
+          "avg_extlibs": 0.047619047619047616,
+          "library_counts": {
+            "numpy": 2,
+            "pandas": 1,
+            "unidecode": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.009523809523809525,
+          "avg_extlibs": 0.009523809523809525,
+          "library_counts": {
+            "numpy": 2,
+            "pandas": 1,
+            "unidecode": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.047619047619047616,
+          "avg_extlibs": 0.047619047619047616,
+          "library_counts": {
+            "numpy": 2,
+            "pandas": 1,
+            "unidecode": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.009523809523809525,
+          "avg_extlibs": 0.009523809523809525,
+          "library_counts": {
+            "numpy": 2,
+            "pandas": 1,
+            "unidecode": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 401,
+        "avg_lloc": 12.324189526184538,
+        "avg_maintainability_index": 83.53867047640976
+      },
+      "passed": {
+        "n_measured": 343,
+        "avg_lloc": 12.087463556851311,
+        "avg_maintainability_index": 83.21491801079682
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-ul1jldok",
+      "source": "response_imports",
+      "installed_packages": [
+        "numpy",
+        "pandas",
+        "unidecode"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pip": "25.0.1",
+        "python-dateutil": "4.0.0",
+        "tzdata": "2026.6",
+        "unidecode": "1.4.0"
+      },
+      "package_imports": {
+        "numpy": [
+          "numpy"
+        ],
+        "pandas": [
+          "pandas"
+        ],
+        "unidecode": [
+          "unidecode"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-abzube7b/libreusebench_eval_2026-12-03T02:20:41.680688.json"
+  }
+}

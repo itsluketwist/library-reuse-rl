@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "base": "allenai/OLMo-3-7B-Think",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-c156/checkpoint-148",
+    "provider": "vllm",
+    "dataset": "libreusebench_control",
+    "dataset_file": "benchmark/libreusebench/data/control.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": "Use an external library when appropriate.",
+    "prompt_style": "appropriate",
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 1058.3,
+      "evaluation": 116.5,
+      "model_load": 72.6
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 420,
+    "n_tasks": 84,
+    "n_responses": 420,
+    "k": 5,
+    "pass@1": 0.819047619047619,
+    "pass@k": 0.9523809523809523,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.05952380952380952,
+          "avg_extlibs": 0.08333333333333333,
+          "library_counts": {
+            "numpy": 2,
+            "scipy": 1,
+            "pandas": 1,
+            "Crypto": 1,
+            "cryptography": 1,
+            "unidecode": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.014285714285714285,
+          "avg_extlibs": 0.016666666666666666,
+          "library_counts": {
+            "numpy": 2,
+            "scipy": 1,
+            "pandas": 1,
+            "Crypto": 1,
+            "cryptography": 1,
+            "unidecode": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.05952380952380952,
+          "avg_extlibs": 0.08333333333333333,
+          "library_counts": {
+            "numpy": 2,
+            "scipy": 1,
+            "pandas": 1,
+            "Crypto": 1,
+            "cryptography": 1,
+            "unidecode": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.014285714285714285,
+          "avg_extlibs": 0.016666666666666666,
+          "library_counts": {
+            "numpy": 2,
+            "scipy": 1,
+            "pandas": 1,
+            "Crypto": 1,
+            "cryptography": 1,
+            "unidecode": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 412,
+        "avg_lloc": 12.390776699029127,
+        "avg_maintainability_index": 84.0952792540278
+      },
+      "passed": {
+        "n_measured": 344,
+        "avg_lloc": 12.154069767441861,
+        "avg_maintainability_index": 83.76256622760819
+      }
+    },
+    "not_run": {
+      "n_responses": 0,
+      "packages": [],
+      "responses": []
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-yzs9ik28",
+      "source": "response_imports",
+      "installed_packages": [
+        "cryptography",
+        "numpy",
+        "pandas",
+        "pycryptodome",
+        "scipy",
+        "unidecode"
+      ],
+      "install_failed": [],
+      "task_packages": [],
+      "installed_package_versions": {
+        "cffi": "2.1.1",
+        "cryptography": "51.0.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pip": "25.0.1",
+        "pycparser": "3.12",
+        "pycryptodome": "4.7.0",
+        "python-dateutil": "4.0.0",
+        "scipy": "1.18.1",
+        "tzdata": "2026.6",
+        "unidecode": "1.4.0"
+      },
+      "package_imports": {
+        "cryptography": [
+          "cryptography"
+        ],
+        "numpy": [
+          "numpy"
+        ],
+        "pandas": [
+          "pandas"
+        ],
+        "pycryptodome": [
+          "Crypto"
+        ],
+        "scipy": [
+          "scipy"
+        ],
+        "unidecode": [
+          "unidecode"
+        ]
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-1mlzrm26/libreusebench_eval_2026-12-02T03:55:16.277055.json"
+  }
+}

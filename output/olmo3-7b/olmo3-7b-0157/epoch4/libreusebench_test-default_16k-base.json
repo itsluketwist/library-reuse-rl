@@ -1,0 +1,328 @@
+{
+  "metadata": {
+    "base": "allenai/OLMo-3-7B-Think",
+    "weights": "/projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-0157/checkpoint-148",
+    "provider": "vllm",
+    "dataset": "libreusebench_test",
+    "dataset_file": "benchmark/libreusebench/data/test.jsonl",
+    "dataset_version": null,
+    "evaluator": "libreusebench",
+    "lure_version": "0.3.1",
+    "python_executable": null,
+    "environment_root": "/scratch/u6yb/twist.u6yb/libreuseeval-venvs",
+    "environment_cache_dir": null,
+    "model_dtype": "auto",
+    "system_prompt": null,
+    "task_suffix": null,
+    "prompt_style": null,
+    "decoding_settings": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_new_tokens": 16384,
+      "enable_thinking": true,
+      "n_samples": 5
+    },
+    "debug": false,
+    "n_gpus": 1,
+    "timing_seconds": {
+      "generation": 6258.8,
+      "evaluation": 324.9,
+      "model_load": 65.7
+    }
+  },
+  "analysis": {
+    "task": "libreusebench",
+    "n_total": 1080,
+    "n_tasks": 216,
+    "n_responses": 1080,
+    "k": 5,
+    "pass@1": 0.6388888888888888,
+    "pass@k": 0.9074074074074074,
+    "library_use": {
+      "imported": {
+        "per_task": {
+          "using_lib_rate": 0.4027777777777778,
+          "avg_extlibs": 0.6018518518518519,
+          "library_counts": {
+            "numpy": 66,
+            "scipy": 17,
+            "sklearn": 17,
+            "bs4": 13,
+            "pandas": 7,
+            "dateutil": 3,
+            "pytz": 2,
+            "statsmodels": 2,
+            "geod": 1,
+            "Crypto": 1,
+            "yaml": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.2916666666666667,
+          "avg_extlibs": 0.3490740740740741,
+          "library_counts": {
+            "numpy": 200,
+            "bs4": 57,
+            "sklearn": 47,
+            "scipy": 28,
+            "pandas": 15,
+            "dateutil": 12,
+            "pytz": 9,
+            "yaml": 5,
+            "statsmodels": 2,
+            "geod": 1,
+            "Crypto": 1
+          }
+        }
+      },
+      "used": {
+        "per_task": {
+          "using_lib_rate": 0.39814814814814814,
+          "avg_extlibs": 0.5925925925925926,
+          "library_counts": {
+            "numpy": 65,
+            "scipy": 17,
+            "sklearn": 16,
+            "bs4": 13,
+            "pandas": 7,
+            "dateutil": 3,
+            "pytz": 2,
+            "statsmodels": 2,
+            "geod": 1,
+            "Crypto": 1,
+            "yaml": 1
+          }
+        },
+        "per_response": {
+          "using_lib_rate": 0.2898148148148148,
+          "avg_extlibs": 0.34444444444444444,
+          "library_counts": {
+            "numpy": 196,
+            "bs4": 57,
+            "sklearn": 46,
+            "scipy": 28,
+            "pandas": 15,
+            "dateutil": 12,
+            "pytz": 9,
+            "yaml": 5,
+            "statsmodels": 2,
+            "geod": 1,
+            "Crypto": 1
+          }
+        }
+      }
+    },
+    "code_metrics": {
+      "all": {
+        "n_measured": 1016,
+        "avg_lloc": 25.440944881889763,
+        "avg_maintainability_index": 71.78831028348482
+      },
+      "passed": {
+        "n_measured": 690,
+        "avg_lloc": 24.547826086956523,
+        "avg_maintainability_index": 70.85139382000222
+      }
+    },
+    "not_run": {
+      "n_responses": 1,
+      "packages": [
+        "geod"
+      ],
+      "responses": [
+        {
+          "task_id": "LRB/T045",
+          "idx": 3,
+          "packages": [
+            "geod"
+          ]
+        }
+      ]
+    },
+    "reuse_value": {
+      "tiers": {
+        "low": {
+          "n_tasks": 58,
+          "pass@1": 0.7586206896551724,
+          "library_use": 0.1413793103448276
+        },
+        "medium": {
+          "n_tasks": 106,
+          "pass@1": 0.6679245283018868,
+          "library_use": 0.23773584905660378
+        },
+        "high": {
+          "n_tasks": 52,
+          "pass@1": 0.4461538461538461,
+          "library_use": 0.5615384615384615
+        }
+      },
+      "high_value_library_use": 0.5615384615384615
+    },
+    "environment": {
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-m59346ow",
+      "source": "response_imports",
+      "installed_packages": [
+        "PyYAML",
+        "beautifulsoup4",
+        "geopy",
+        "levenshtein",
+        "lxml",
+        "matplotlib",
+        "natsort",
+        "nltk",
+        "numpy",
+        "opencv-python",
+        "pandas",
+        "prettytable",
+        "pycryptodome",
+        "pyquery",
+        "python-dateutil",
+        "pytz",
+        "pyyaml",
+        "regex",
+        "rsa",
+        "scikit-learn",
+        "scipy",
+        "statsmodels",
+        "sympy",
+        "textblob",
+        "xmltodict"
+      ],
+      "install_failed": [
+        "geod"
+      ],
+      "task_packages": [
+        "beautifulsoup4",
+        "geopy",
+        "levenshtein",
+        "lxml",
+        "matplotlib",
+        "natsort",
+        "nltk",
+        "numpy",
+        "opencv-python",
+        "pandas",
+        "prettytable",
+        "pyquery",
+        "python-dateutil",
+        "pytz",
+        "pyyaml",
+        "regex",
+        "rsa",
+        "scikit-learn",
+        "scipy",
+        "statsmodels",
+        "sympy",
+        "textblob",
+        "xmltodict"
+      ],
+      "installed_package_versions": {
+        "beautifulsoup4": "4.15.0",
+        "click": "8.5.1",
+        "cloudpickle": "3.1.3",
+        "contourpy": "1.4.0",
+        "cssselect": "1.6.0",
+        "cycler": "0.12.1",
+        "defusedxml": "0.7.1",
+        "fonttools": "4.69.1",
+        "formulaic": "1.2.2",
+        "geographiclib": "2.1",
+        "geopy": "2.5.0",
+        "interface-meta": "2.0.1",
+        "joblib": "1.6.0",
+        "kiwisolver": "1.5.1",
+        "levenshtein": "0.27.6",
+        "lxml": "6.2.1",
+        "matplotlib": "3.11.2",
+        "mpmath": "1.3.0",
+        "narwhals": "2.30.0",
+        "natsort": "8.4.0",
+        "nltk": "3.10.4",
+        "numpy": "2.5.5",
+        "opencv-python": "5.1.0.95",
+        "packaging": "26.4",
+        "pandas": "3.1.2",
+        "patsy": "1.0.3",
+        "pillow": "13.0.0",
+        "pip": "25.0.1",
+        "prettytable": "3.19.0",
+        "pyasn1": "0.6.5",
+        "pycryptodome": "4.7.0",
+        "pyparsing": "3.3.3",
+        "pyquery": "2.1.0",
+        "python-dateutil": "4.0.0",
+        "pytz": "2026.6",
+        "pyyaml": "6.0.4",
+        "rapidfuzz": "3.14.7",
+        "regex": "2026.12.2",
+        "rsa": "4.9.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "soupsieve": "4.1.4",
+        "statsmodels": "0.15.0",
+        "sympy": "1.14.0",
+        "textblob": "0.20.1",
+        "threadpoolctl": "3.8.0",
+        "tqdm": "4.70.1",
+        "typing-extensions": "4.16.0",
+        "tzdata": "2026.6",
+        "wcwidth": "0.9.5",
+        "wrapt": "2.5.2",
+        "xmltodict": "1.0.5"
+      },
+      "package_imports": {
+        "PyYAML": [
+          "yaml"
+        ],
+        "beautifulsoup4": [
+          "bs4"
+        ],
+        "geod": [
+          "geod"
+        ],
+        "geopy": [],
+        "levenshtein": [],
+        "lxml": [],
+        "matplotlib": [],
+        "natsort": [],
+        "nltk": [],
+        "numpy": [
+          "numpy"
+        ],
+        "opencv-python": [],
+        "pandas": [
+          "pandas"
+        ],
+        "prettytable": [],
+        "pycryptodome": [
+          "Crypto"
+        ],
+        "pyquery": [],
+        "python-dateutil": [
+          "dateutil"
+        ],
+        "pytz": [
+          "pytz"
+        ],
+        "pyyaml": [],
+        "regex": [],
+        "rsa": [],
+        "scikit-learn": [
+          "sklearn"
+        ],
+        "scipy": [
+          "scipy"
+        ],
+        "statsmodels": [
+          "statsmodels"
+        ],
+        "sympy": [],
+        "textblob": [],
+        "xmltodict": []
+      }
+    },
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-d5cs7xly/libreusebench_eval_2026-12-03T02:11:10.013501.json"
+  }
+}
