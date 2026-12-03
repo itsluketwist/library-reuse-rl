@@ -1633,3 +1633,507 @@ seed-coder-8b-5ad0-epoch4:
     library_prompt_style: base
     learning_rate: 3.0e-06
     epoch: 4
+
+olmo3-7b-c156-epoch1:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-c156/checkpoint-37
+  properties:
+    run_id: olmo3-7b-c156
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+olmo3-7b-c156-epoch2:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-c156/checkpoint-74
+  properties:
+    run_id: olmo3-7b-c156
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+olmo3-7b-c156-epoch3:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-c156/checkpoint-111
+  properties:
+    run_id: olmo3-7b-c156
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+olmo3-7b-c156-epoch4:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-c156/checkpoint-148
+  properties:
+    run_id: olmo3-7b-c156
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+olmo3-7b-0157-epoch1:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-0157/checkpoint-37
+  properties:
+    run_id: olmo3-7b-0157
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+olmo3-7b-0157-epoch2:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-0157/checkpoint-74
+  properties:
+    run_id: olmo3-7b-0157
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+olmo3-7b-0157-epoch3:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-0157/checkpoint-111
+  properties:
+    run_id: olmo3-7b-0157
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+olmo3-7b-0157-epoch4:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-0157/checkpoint-148
+  properties:
+    run_id: olmo3-7b-0157
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+olmo3-7b-2dd3-epoch1:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-2dd3/checkpoint-37
+  properties:
+    run_id: olmo3-7b-2dd3
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+olmo3-7b-2dd3-epoch2:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-2dd3/checkpoint-74
+  properties:
+    run_id: olmo3-7b-2dd3
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+olmo3-7b-2dd3-epoch3:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-2dd3/checkpoint-111
+  properties:
+    run_id: olmo3-7b-2dd3
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+olmo3-7b-2dd3-epoch4:
+  base: allenai/OLMo-3-7B-Think
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/olmo3-7b-2dd3/checkpoint-148
+  properties:
+    run_id: olmo3-7b-2dd3
+    base_model: olmo3-7b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+qwen3-8b-00ea-epoch1:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-00ea/checkpoint-37
+  properties:
+    run_id: qwen3-8b-00ea
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+qwen3-8b-00ea-epoch2:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-00ea/checkpoint-74
+  properties:
+    run_id: qwen3-8b-00ea
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+qwen3-8b-00ea-epoch3:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-00ea/checkpoint-111
+  properties:
+    run_id: qwen3-8b-00ea
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+qwen3-8b-00ea-epoch4:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-00ea/checkpoint-148
+  properties:
+    run_id: qwen3-8b-00ea
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+qwen3-8b-1e13-epoch1:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-1e13/checkpoint-37
+  properties:
+    run_id: qwen3-8b-1e13
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+qwen3-8b-1e13-epoch2:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-1e13/checkpoint-74
+  properties:
+    run_id: qwen3-8b-1e13
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+qwen3-8b-1e13-epoch3:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-1e13/checkpoint-111
+  properties:
+    run_id: qwen3-8b-1e13
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+qwen3-8b-1e13-epoch4:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-1e13/checkpoint-148
+  properties:
+    run_id: qwen3-8b-1e13
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+qwen3-8b-9c3b-epoch1:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-9c3b/checkpoint-37
+  properties:
+    run_id: qwen3-8b-9c3b
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+qwen3-8b-9c3b-epoch2:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-9c3b/checkpoint-74
+  properties:
+    run_id: qwen3-8b-9c3b
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+qwen3-8b-9c3b-epoch3:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-9c3b/checkpoint-111
+  properties:
+    run_id: qwen3-8b-9c3b
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+qwen3-8b-9c3b-epoch4:
+  base: Qwen/Qwen3-8B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-8b-9c3b/checkpoint-148
+  properties:
+    run_id: qwen3-8b-9c3b
+    base_model: qwen3-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+seed-coder-8b-d5ec-epoch1:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-d5ec/checkpoint-37
+  properties:
+    run_id: seed-coder-8b-d5ec
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+seed-coder-8b-d5ec-epoch2:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-d5ec/checkpoint-74
+  properties:
+    run_id: seed-coder-8b-d5ec
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+seed-coder-8b-d5ec-epoch3:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-d5ec/checkpoint-111
+  properties:
+    run_id: seed-coder-8b-d5ec
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+seed-coder-8b-d5ec-epoch4:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-d5ec/checkpoint-148
+  properties:
+    run_id: seed-coder-8b-d5ec
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-import-matched
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+seed-coder-8b-6171-epoch1:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-6171/checkpoint-37
+  properties:
+    run_id: seed-coder-8b-6171
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+seed-coder-8b-6171-epoch2:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-6171/checkpoint-74
+  properties:
+    run_id: seed-coder-8b-6171
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+seed-coder-8b-6171-epoch3:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-6171/checkpoint-111
+  properties:
+    run_id: seed-coder-8b-6171
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+seed-coder-8b-6171-epoch4:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-6171/checkpoint-148
+  properties:
+    run_id: seed-coder-8b-6171
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+
+seed-coder-8b-2bef-epoch1:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-2bef/checkpoint-37
+  properties:
+    run_id: seed-coder-8b-2bef
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+
+seed-coder-8b-2bef-epoch2:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-2bef/checkpoint-74
+  properties:
+    run_id: seed-coder-8b-2bef
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+
+seed-coder-8b-2bef-epoch3:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-2bef/checkpoint-111
+  properties:
+    run_id: seed-coder-8b-2bef
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+
+seed-coder-8b-2bef-epoch4:
+  base: ByteDance-Seed/Seed-Coder-8B-Reasoning
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/seed-coder-8b-2bef/checkpoint-148
+  properties:
+    run_id: seed-coder-8b-2bef
+    base_model: seed-coder-8b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-target
+    seed: 67
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
