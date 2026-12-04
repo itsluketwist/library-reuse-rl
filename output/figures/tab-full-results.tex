@@ -1,0 +1,95 @@
+\begin{table*}[p]
+\centering
+\footnotesize
+
+\caption{
+\textbf{Full per-seed results for \lure{} training.}
+Results are for final checkpoints under both the plain and reuse-instructed prompts.
+}
+
+\label{tab:full-results}
+
+\textbf{Seed 42}
+\smallskip
+
+\bgroup
+\def\arraystretch{1.05}
+\begin{tabularx}{\textwidth}{ll>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}Xcc}
+\toprule
+ &  & \multicolumn{5}{c}{\libreusebench{}} & \multicolumn{2}{c}{\control{}} & \multicolumn{1}{c}{\humaneval} & \multicolumn{1}{c}{\livecodebench} \\
+\cmidrule(lr){3-7} \cmidrule(lr){8-9} \cmidrule(lr){10-10} \cmidrule(lr){11-11}
+Model & Prompt & \textit{lib@1} & \textit{pass@1} & \textit{LL} & \textit{MI} & Tokens & \textit{lib@1} & \textit{pass@1} & \textit{pass@1} & \textit{pass@1} \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 15.7\% & 75.5\% & 25.7 & 76.2 & 9,158 & 0.0\% & 80.5\% & 89.6\% & 66.9\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{\qwlil} & Suffix & 46.2\% & 78.1\% & 21.0 & 82.8 & 8,244 & 0.0\% & 87.9\% & -- & -- \\
+ & Plain & 37.7\% & 78.0\% & 22.7 & 81.0 & 7,434 & 0.0\% & 79.8\% & 89.1\% & 67.8\% \\
+\multirow{-2}{*}{+ Import reward} & Suffix & 72.5\% & 76.7\% & 18.8 & 86.4 & 6,678 & 1.7\% & 87.9\% & -- & -- \\
+\rowcolor[gray]{0.94}  & Plain & 34.6\% & 76.5\% & 22.8 & 80.0 & 7,146 & 0.7\% & 83.3\% & 89.9\% & 71.5\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{+ Usage reward} & Suffix & 69.3\% & 78.1\% & 18.8 & 85.2 & 6,462 & 0.7\% & 86.0\% & -- & -- \\
+ & Plain & 41.8\% & 78.3\% & 22.2 & 80.3 & 6,868 & 0.2\% & 83.3\% & 89.3\% & 69.7\% \\
+\multirow{-2}{*}{+ Target reward} & Suffix & 75.2\% & 76.9\% & 18.0 & 85.5 & 6,190 & 1.7\% & 87.6\% & -- & -- \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 2.2\% & 60.1\% & 31.6 & 68.4 & 11,283 & 0.0\% & 72.6\% & 91.0\% & 55.4\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{\olmo} & Suffix & 43.5\% & 60.6\% & 23.7 & 76.2 & 9,857 & 1.0\% & 80.0\% & -- & -- \\
+ & Plain & 35.8\% & 63.0\% & 25.0 & 73.2 & 7,358 & 0.2\% & 78.6\% & 90.1\% & 63.2\% \\
+\multirow{-2}{*}{+ Import reward} & Suffix & 69.2\% & 53.4\% & 20.8 & 78.5 & 6,716 & 1.7\% & 83.8\% & -- & -- \\
+\rowcolor[gray]{0.94}  & Plain & 26.6\% & 66.0\% & 25.7 & 70.3 & 7,375 & 0.0\% & 78.6\% & 90.6\% & 65.5\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{+ Usage reward} & Suffix & 63.7\% & 56.7\% & 21.0 & 76.1 & 6,542 & 1.2\% & 83.6\% & -- & -- \\
+ & Plain & 25.6\% & 64.8\% & 25.8 & 72.0 & 7,576 & 0.0\% & 76.4\% & 89.8\% & 62.3\% \\
+\multirow{-2}{*}{+ Target reward} & Suffix & 66.9\% & 53.1\% & 21.0 & 78.3 & 6,842 & 1.4\% & 79.5\% & -- & -- \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 9.1\% & 42.4\% & 32.4 & 67.6 & 12,781 & 0.7\% & 71.9\% & 81.5\% & 36.1\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{\seed} & Suffix & 24.8\% & 51.3\% & 27.3 & 72.3 & 11,732 & 1.9\% & 75.5\% & -- & -- \\
+ & Plain & 79.4\% & 70.1\% & 20.0 & 78.5 & 6,445 & 9.3\% & 78.3\% & 82.1\% & 50.8\% \\
+\multirow{-2}{*}{+ Import reward} & Suffix & 92.2\% & 69.7\% & 17.9 & 81.2 & 6,174 & 22.9\% & 74.0\% & -- & -- \\
+\rowcolor[gray]{0.94}  & Plain & 76.2\% & 70.4\% & 22.1 & 76.8 & 6,427 & 7.6\% & 80.0\% & 82.9\% & 52.9\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{+ Usage reward} & Suffix & 90.3\% & 69.4\% & 19.9 & 78.9 & 6,135 & 14.5\% & 81.7\% & -- & -- \\
+ & Plain & 84.4\% & 69.3\% & 20.3 & 77.0 & 6,322 & 7.1\% & 81.4\% & 81.7\% & 49.7\% \\
+\multirow{-2}{*}{+ Target reward} & Suffix & 95.6\% & 69.5\% & 17.7 & 79.5 & 6,028 & 25.0\% & 75.2\% & -- & -- \\
+\bottomrule
+\end{tabularx}
+\egroup
+
+\bigskip
+\textbf{Seed 67}
+\smallskip
+
+\bgroup
+\def\arraystretch{1.05}
+\begin{tabularx}{\textwidth}{ll>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}Xcc}
+\toprule
+ &  & \multicolumn{5}{c}{\libreusebench{}} & \multicolumn{2}{c}{\control{}} & \multicolumn{1}{c}{\humaneval} & \multicolumn{1}{c}{\livecodebench} \\
+\cmidrule(lr){3-7} \cmidrule(lr){8-9} \cmidrule(lr){10-10} \cmidrule(lr){11-11}
+Model & Prompt & \textit{lib@1} & \textit{pass@1} & \textit{LL} & \textit{MI} & Tokens & \textit{lib@1} & \textit{pass@1} & \textit{pass@1} & \textit{pass@1} \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 15.7\% & 75.5\% & 25.7 & 76.2 & 9,158 & 0.0\% & 80.5\% & 89.6\% & 66.9\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{\qwlil} & Suffix & 46.2\% & 78.1\% & 21.0 & 82.8 & 8,244 & 0.0\% & 87.9\% & -- & -- \\
+ & Plain & 29.7\% & 76.9\% & 23.5 & 79.7 & 7,084 & 0.7\% & 81.2\% & 89.1\% & 69.2\% \\
+\multirow{-2}{*}{+ Import reward} & Suffix & 65.2\% & 77.9\% & 19.4 & 86.0 & 6,398 & 2.1\% & 86.7\% & -- & -- \\
+\rowcolor[gray]{0.94}  & Plain & 34.4\% & 78.1\% & 23.7 & 79.9 & 7,057 & 0.2\% & 83.3\% & 90.1\% & 68.7\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{+ Usage reward} & Suffix & 69.0\% & 78.7\% & 19.5 & 85.5 & 6,418 & 1.2\% & 86.9\% & -- & -- \\
+ & Plain & 35.8\% & 78.3\% & 22.4 & 79.9 & 6,999 & 0.7\% & 84.0\% & 89.6\% & 72.0\% \\
+\multirow{-2}{*}{+ Target reward} & Suffix & 75.1\% & 78.7\% & 18.2 & 85.7 & 6,073 & 2.9\% & 87.6\% & -- & -- \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 2.2\% & 60.1\% & 31.6 & 68.4 & 11,283 & 0.0\% & 72.6\% & 91.0\% & 55.4\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{\olmo} & Suffix & 43.5\% & 60.6\% & 23.7 & 76.2 & 9,857 & 1.0\% & 80.0\% & -- & -- \\
+ & Plain & 29.3\% & 65.0\% & 25.3 & 72.3 & 7,297 & 0.0\% & 78.3\% & 90.1\% & 60.5\% \\
+\multirow{-2}{*}{+ Import reward} & Suffix & 67.8\% & 57.6\% & 20.6 & 77.9 & 6,668 & 1.4\% & 81.9\% & -- & -- \\
+\rowcolor[gray]{0.94}  & Plain & 29.0\% & 63.9\% & 25.8 & 71.6 & 7,490 & 0.0\% & 76.9\% & 89.3\% & 63.2\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{+ Usage reward} & Suffix & 66.2\% & 56.9\% & 20.5 & 78.6 & 6,593 & 1.9\% & 79.0\% & -- & -- \\
+ & Plain & 29.6\% & 64.6\% & 25.5 & 71.5 & 7,653 & 0.0\% & 78.1\% & 90.4\% & 61.4\% \\
+\multirow{-2}{*}{+ Target reward} & Suffix & 67.1\% & 55.7\% & 20.5 & 76.5 & 6,822 & 1.4\% & 81.9\% & -- & -- \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 9.1\% & 42.4\% & 32.4 & 67.6 & 12,781 & 0.7\% & 71.9\% & 81.5\% & 36.1\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{\seed} & Suffix & 24.8\% & 51.3\% & 27.3 & 72.3 & 11,732 & 1.9\% & 75.5\% & -- & -- \\
+ & Plain & 83.2\% & 71.1\% & 19.8 & 77.9 & 6,889 & 11.4\% & 79.8\% & 84.0\% & 51.5\% \\
+\multirow{-2}{*}{+ Import reward} & Suffix & 93.6\% & 68.4\% & 18.2 & 80.5 & 6,468 & 25.5\% & 71.2\% & -- & -- \\
+\rowcolor[gray]{0.94}  & Plain & 87.1\% & 70.7\% & 19.7 & 79.6 & 6,652 & 12.6\% & 81.2\% & 82.8\% & 48.0\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{+ Usage reward} & Suffix & 95.6\% & 69.2\% & 18.3 & 81.6 & 6,309 & 26.0\% & 76.0\% & -- & -- \\
+ & Plain & 78.7\% & 72.2\% & 20.1 & 78.0 & 6,684 & 8.8\% & 82.9\% & 82.3\% & 51.0\% \\
+\multirow{-2}{*}{+ Target reward} & Suffix & 90.5\% & 69.7\% & 18.2 & 80.0 & 6,513 & 22.9\% & 74.8\% & -- & -- \\
+\bottomrule
+\end{tabularx}
+\egroup
+
+\end{table*}
