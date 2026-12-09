@@ -2137,3 +2137,75 @@ seed-coder-8b-2bef-epoch4:
     library_prompt_style: base
     learning_rate: 3.0e-06
     epoch: 4
+
+qwen3-14b-4a44-epoch1:
+  base: Qwen/Qwen3-14B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-14b-4a44/checkpoint-37
+  properties:
+    run_id: qwen3-14b-4a44
+    base_model: qwen3-14b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 42
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 1
+    training_overrides:
+      model_init_kwargs:
+        dtype: bfloat16
+      gradient_accumulation_steps: 64
+
+qwen3-14b-4a44-epoch2:
+  base: Qwen/Qwen3-14B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-14b-4a44/checkpoint-74
+  properties:
+    run_id: qwen3-14b-4a44
+    base_model: qwen3-14b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 42
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 2
+    training_overrides:
+      model_init_kwargs:
+        dtype: bfloat16
+      gradient_accumulation_steps: 64
+
+qwen3-14b-4a44-epoch3:
+  base: Qwen/Qwen3-14B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-14b-4a44/checkpoint-111
+  properties:
+    run_id: qwen3-14b-4a44
+    base_model: qwen3-14b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 42
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 3
+    training_overrides:
+      model_init_kwargs:
+        dtype: bfloat16
+      gradient_accumulation_steps: 64
+
+qwen3-14b-4a44-epoch4:
+  base: Qwen/Qwen3-14B
+  path: /projects/u6yb/twist.u6yb/library-reuse-rl/qwen3-14b-4a44/checkpoint-148
+  properties:
+    run_id: qwen3-14b-4a44
+    base_model: qwen3-14b
+    dataset: data/train/library_usage
+    recipe: config/training.yaml
+    reward_profile: lu-usage
+    seed: 42
+    library_prompt_style: base
+    learning_rate: 3.0e-06
+    epoch: 4
+    training_overrides:
+      model_init_kwargs:
+        dtype: bfloat16
+      gradient_accumulation_steps: 64
