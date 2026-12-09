@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{
+\textbf{Effect of the agent harness on \libreusebench{}.}
+Each model answers the 216 \libreusebench{} test tasks with one sample per task, either called directly through its API or run inside the Mistral Vibe or mini-swe-agent coding agent.
+\emph{lib@1} and \emph{pass@1} report the percentage of submissions that use a third-party library and pass the functional tests, respectively.
+\emph{LL} is the mean logical lines of code, and \emph{Tokens} the mean output tokens per task, including reasoning and summed over all of an agent's calls.
+}
+\label{tab:harness-results}
+\begin{adjustbox}{width=\columnwidth}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Harness & \textit{lib@1} & \textit{pass@1} & \textit{LL} & Tokens \\
+\midrule
+Mistral Large 4 & Direct API & 2.3 & 94.9 & 30.4 & 13,098 \\
+ & Mistral Vibe & 1.4 & 98.1 & 39.4 & 6,035 \\
+ & mini-swe-agent & 7.9 & 98.6 & 56.3 & 6,059 \\
+\midrule
+GLM-5.3 & Direct API & 3.2 & 96.3 & 27.8 & 1,473 \\
+ & Mistral Vibe & 1.9 & 98.6 & 37.4 & 4,588 \\
+ & mini-swe-agent & 11.1 & 98.1 & 57.0 & 6,405 \\
+\midrule
+DeepSeek V4.1 Flash & Direct API & 4.2 & 98.1 & 31.0 & 4,169 \\
+ & Mistral Vibe & 3.2 & 99.5 & 49.3 & 6,807 \\
+ & mini-swe-agent & 6.5 & 99.1 & 41.0 & 6,103 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
