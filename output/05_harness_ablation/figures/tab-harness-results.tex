@@ -1,10 +1,9 @@
 \begin{table}[t]
 \centering
 \caption{
-\textbf{Effect of the agent harness on \libreusebench{}.}
-Each model answers the 216 \libreusebench{} test tasks with one sample per task, either called directly through its API or run inside the Mistral Vibe or mini-swe-agent coding agent.
-\emph{lib@1} and \emph{pass@1} report the percentage of submissions that use a third-party library and pass the functional tests, respectively.
-\emph{LL} is the mean logical lines of code, and \emph{Tokens} the mean output tokens per task, including reasoning and summed over all of an agent's calls.
+\textbf{Frontier models under coding-agent harnesses.}
+\libreusebench{} results for direct generation, Mistral Vibe, and mini-swe-agent, using one sample per task.
+Agents retain near-ceiling correctness but do not eliminate the low-reuse behaviour observed under direct generation.
 }
 \label{tab:harness-results}
 \begin{adjustbox}{width=\columnwidth}

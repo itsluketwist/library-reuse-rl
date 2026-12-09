@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+
+\caption{
+\textbf{\lure{} training on Qwen3-14B.}
+Final results for \qwlil{} and Qwen3-14B trained once with the usage reward (seed 42), under plain and reuse-instructed prompts.
+}
+
+\label{tab:scale-results}
+
+\bgroup
+\def\arraystretch{1.05}
+\begin{tabularx}{\textwidth}{ll>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}Xcc}
+\toprule
+ &  & \multicolumn{5}{c}{\libreusebench{}} & \multicolumn{2}{c}{\control{}} & \multicolumn{1}{c}{\humaneval} & \multicolumn{1}{c}{\livecodebench} \\
+\cmidrule(lr){3-7} \cmidrule(lr){8-9} \cmidrule(lr){10-10} \cmidrule(lr){11-11}
+Model & Prompt & \textit{lib@1} & \textit{pass@1} & \textit{LL} & \textit{MI} & Tokens & \textit{lib@1} & \textit{pass@1} & \textit{pass@1} & \textit{pass@1} \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 15.7\% & 75.5\% & 25.7 & 76.2 & 9,158 & 0.0\% & 80.5\% & 89.6\% & 66.9\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{\qwlil} & Suffix & 46.2\% & 78.1\% & 21.0 & 82.8 & 8,244 & 0.0\% & 87.9\% & -- & -- \\
+ & Plain & 34.6\% & 76.5\% & 22.8 & 80.0 & 7,146 & 0.7\% & 83.3\% & 89.9\% & 71.5\% \\
+\multirow{-2}{*}{+ Usage reward} & Suffix & 69.3\% & 78.1\% & 18.8 & 85.2 & 6,462 & 0.7\% & 86.0\% & -- & -- \\
+\midrule
+\rowcolor[gray]{0.94}  & Plain & 19.8\% & 81.2\% & 26.4 & 78.0 & 8,129 & 0.0\% & 83.8\% & 91.2\% & 73.8\% \\
+\rowcolor[gray]{0.94} \multirow{-2}{*}{Qwen3-14B} & Suffix & 59.2\% & 79.3\% & 21.0 & 84.6 & 7,191 & 0.7\% & 92.4\% & -- & -- \\
+ & Plain & 36.9\% & 78.8\% & 24.4 & 82.4 & 7,069 & 2.9\% & 82.9\% & 90.5\% & 77.0\% \\
+\multirow{-2}{*}{+ Usage reward} & Suffix & 78.7\% & 75.4\% & 19.1 & 86.4 & 6,303 & 6.4\% & 89.8\% & -- & -- \\
+\bottomrule
+\end{tabularx}
+\egroup
+\end{table*}
