@@ -40,7 +40,7 @@ generated tokens by 21-49%.
 
 | Artefact | What it is | Where | Source | Licence |
 | --- | --- | --- | --- | --- |
-| LibReuseBench | the benchmark data | [Hugging Face](https://huggingface.co/datasets/itsluketwist/LibReuseBench) | [`benchmark/`](benchmark/) | Apache 2.0 |
+| LibReuseBench | the benchmark data | Hugging Face (link withheld for review) | [`benchmark/`](benchmark/) | Apache 2.0 |
 | `libreusebench` | the benchmark's evaluator | [PyPI](https://pypi.org/project/libreusebench/) | [`benchmark/libreusebench/`](benchmark/libreusebench/) | Apache 2.0 |
 | `lure` | the reward functions and response parser | [PyPI](https://pypi.org/project/lure/) | [`reward/`](reward/) | MIT |
 
@@ -90,7 +90,7 @@ The project uses Python 3.12 and is managed with `uv` (see the
 [*uv docs*](https://docs.astral.sh/uv/getting-started/installation/)).
 
 ```shell
-git clone https://github.com/itsluketwist/library-reuse-rl
+git clone <repository-url> library-reuse-rl
 cd library-reuse-rl
 ```
 
@@ -274,17 +274,4 @@ uv lock --upgrade
 
 ## *authors*
 
-Lukas Twist, Shuyin Ouyang, Helen Yannakoudakis and Jie M. Zhang, all at King's College London.
-
-## *citation*
-
-If you use this code, LibReuseBench or lure, please cite:
-
-```bibtex
-@misc{twist2026reinforcement,
-  title        = {Reinforcement Learning with Library-Use Rewards},
-  author       = {Twist, Lukas and Ouyang, Shuyin and Yannakoudakis, Helen and Zhang, Jie M.},
-  year         = {2026},
-  howpublished = {\url{https://github.com/itsluketwist/library-reuse-rl}},
-}
-```
+Withheld for double-blind review.
