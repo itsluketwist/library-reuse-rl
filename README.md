@@ -59,16 +59,17 @@ the notebooks below. Figures and LaTeX tables are written to
 | Figure 2 (learning and transfer) | [`notebooks/main_paper_results.ipynb`](notebooks/main_paper_results.ipynb) | `output/{model}/{run-id}/` |
 | Table 2 (main results) and Table 9 (per seed) | [`notebooks/main_paper_results.ipynb`](notebooks/main_paper_results.ipynb) | `output/{model}/{run-id}/`, `output/baselines/` |
 | Figure 3 (training and prompting) | [`notebooks/main_paper_results.ipynb`](notebooks/main_paper_results.ipynb) | as Table 2 |
+| Figure 4 (library use and correctness) | [`notebooks/main_paper_results.ipynb`](notebooks/main_paper_results.ipynb) | as Table 2 |
 | Table 3 (benchmark construction) | [`benchmark/pipeline/`](benchmark/pipeline/) | [`benchmark/HISTORY.md`](benchmark/HISTORY.md), [`benchmark/artefacts/`](benchmark/artefacts/) |
 | Table 4 (training data) | [`data/build/library/`](data/build/library/) | [`data/train/library_usage/`](data/train/library_usage/) |
 | Tables 5 and 6 (model details) | [`notebooks/model_details.ipynb`](notebooks/model_details.ipynb) | [`config/models.yaml`](config/models.yaml) |
-| Figure 4 (training length) | [`notebooks/ablation/epoch_ablation.ipynb`](notebooks/ablation/epoch_ablation.ipynb) | [`output/03_epoch_ablation/`](output/03_epoch_ablation/) |
-| Figure 5 (reward shaping) | [`notebooks/ablation/shaping_ablation.ipynb`](notebooks/ablation/shaping_ablation.ipynb) | [`output/04_shaping_ablation/`](output/04_shaping_ablation/) |
+| Figure 5 (training length) | [`notebooks/ablation/epoch_ablation.ipynb`](notebooks/ablation/epoch_ablation.ipynb) | [`output/03_epoch_ablation/`](output/03_epoch_ablation/) |
+| Figure 6 (reward shaping) | [`notebooks/ablation/shaping_ablation.ipynb`](notebooks/ablation/shaping_ablation.ipynb) | [`output/04_shaping_ablation/`](output/04_shaping_ablation/) |
 | Table 7 (agent harnesses) | [`notebooks/ablation/harness_ablation.ipynb`](notebooks/ablation/harness_ablation.ipynb) | [`output/05_harness_ablation/`](output/05_harness_ablation/README.md) |
-| Table 8 and Figure 6 (Qwen3-14B) | [`notebooks/main_paper_results.ipynb`](notebooks/main_paper_results.ipynb) (last section) | [`output/qwen3-14b/`](output/qwen3-14b/) |
+| Table 8 and Figure 7 (Qwen3-14B) | [`notebooks/main_paper_results.ipynb`](notebooks/main_paper_results.ipynb) (last section) | [`output/qwen3-14b/`](output/qwen3-14b/) |
 
-The notebook file names number figures from the first *results* figure, so the paper's
-Figure 2 is saved as `figure_1_*.png` and its Figure 3 as `figure_2_*.png`.
+The figure files are numbered as in the paper, where Figure 1 is the method's flowchart,
+so Figure 2 is saved as `figure_2_*.png`.
 
 **The trained models.** Each run has a short id, and its training logs and per-epoch
 evaluations are in `output/{model}/{model}-{id}/`. The paper reports each run's final
