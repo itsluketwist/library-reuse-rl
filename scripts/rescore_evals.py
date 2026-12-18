@@ -153,8 +153,12 @@ def rescore_file(
     """
     output = load_json(path)
     metadata = output["metadata"]
-    stamp = metadata.get("rescored") or {}
-    if stamp.get("libreusebench_version") == libreusebench.__version__:
+    # older rescores left a text note here, not a stamp, so only a dict can mean "done"
+    stamp = metadata.get("rescored")
+    if (
+        isinstance(stamp, dict)
+        and stamp.get("libreusebench_version") == libreusebench.__version__
+    ):
         return {"file": str(path), "skipped": True}
 
     generations_path = path.with_suffix(".generations.jsonl")
