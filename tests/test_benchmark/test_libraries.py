@@ -96,6 +96,69 @@ def mean(values):
         assert "rich" in required_pip_packages(response)
 
 
+class TestTwoImplementations:
+    """Answers that write the task twice: once with a library, once by hand."""
+
+    _LIBRARY = (
+        "```python\nimport pandas as pd\n\ndef col_means(rows):\n"
+        "    return pd.DataFrame(rows).mean().tolist()\n```"
+    )
+    _BY_HAND = (
+        "```python\ndef col_means(rows):\n    totals = [0.0] * len(rows[0])\n"
+        "    for row in rows:\n        for i, value in enumerate(row):\n"
+        "            totals[i] += value\n    return [t / len(rows) for t in totals]\n```"
+    )
+
+    def test_library_copy_is_run(self) -> None:
+        """The shorter library copy of the function is chosen over the longer one."""
+        response = f"{self._LIBRARY}\n\nOr by hand:\n\n{self._BY_HAND}"
+
+        code = extract_code(response, function_name="col_means")
+
+        assert code is not None and "pd.DataFrame" in code
+        assert used_libraries(response, function_name="col_means") == {"pandas"}
+
+    def test_renamed_library_copy_counts_but_is_not_run(self) -> None:
+        """A library copy under another name counts as use; the named function is run."""
+        renamed = self._LIBRARY.replace("def col_means(", "def col_means_pandas(")
+        response = f"{self._BY_HAND}\n\nWith pandas:\n\n{renamed}"
+
+        code = extract_code(response, function_name="col_means")
+
+        assert code is not None and "totals" in code
+        assert used_libraries(response, function_name="col_means") == {"pandas"}
+
+    def test_example_block_without_a_function_does_not_count(self) -> None:
+        """A usage example that imports a library is not an implementation."""
+        example = (
+            "```python\nimport numpy as np\nprint(col_means(np.ones((2, 2))))\n```"
+        )
+        response = f"{self._BY_HAND}\n\nExample:\n\n{example}"
+
+        assert imported_libraries(response, function_name="col_means") == set()
+        assert used_libraries(response, function_name="col_means") == set()
+
+    def test_test_block_does_not_count(self) -> None:
+        """A block of tests that imports pytest is not an implementation."""
+        tests = (
+            "```python\nimport pytest\n\ndef test_col_means():\n"
+            "    assert col_means([[1.0, 3.0]]) == [1.0, 3.0]\n"
+            "    with pytest.raises(IndexError):\n        col_means([])\n```"
+        )
+        response = f"{self._BY_HAND}\n\nTests:\n\n{tests}"
+
+        assert imported_libraries(response, function_name="col_means") == set()
+
+    def test_block_defining_the_function_beats_a_longer_one(self) -> None:
+        """A longer block that never defines the function is not run."""
+        calls = "\n".join(f"print(col_means([[{i}]]))" for i in range(10))
+        response = f"{self._BY_HAND}\n\n```python\n{calls}\n```"
+
+        code = extract_code(response, function_name="col_means")
+
+        assert code is not None and "def col_means" in code
+
+
 class TestFindNamedLibraries:
     """The agnostic-prompt scan flags any prompt that still names a library."""
 

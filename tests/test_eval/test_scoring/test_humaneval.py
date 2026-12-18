@@ -116,6 +116,22 @@ class TestScoreHumanEval:
 
         assert results[0]["passed"], results[0]["output"]
 
+    def test_runs_the_library_copy_when_the_function_is_written_twice(self):
+        """Of two copies of the function, the one that uses a library is run."""
+        library = (
+            "```python\nimport numpy as np\n\ndef add(a, b):\n"
+            "    return int(np.add(a, b))\n```"
+        )
+        # longer, and wrong, so the test only passes if the library copy is the one run
+        by_hand = (
+            "```python\ndef add(a, b):\n    total = a\n    total = total - b\n"
+            "    return total\n```"
+        )
+        _analysis, results = _score(library + "\n\nWithout numpy:\n\n" + by_hand)
+
+        assert results[0]["passed"], results[0]["output"]
+        assert results[0]["ext_libs"] == ["numpy"]
+
     def test_installs_numpy_and_the_answers_libraries(self):
         """The venv gets numpy for the tests, plus each package an answer imports."""
         answer = "```python\nimport sympy\n\ndef add(a, b):\n    return a + b\n```"

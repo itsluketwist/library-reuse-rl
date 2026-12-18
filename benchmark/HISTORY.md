@@ -90,8 +90,16 @@ each test task instead.
   `libreusebench_control`; results under the earlier keys stay in `output/` (the archived design's
   as `libreusebench_v1_test` and `libreusebench_v1_control`).
 
+## Scoring answers with two implementations (0.4.0)
+
+Some trained models write the requested function twice, once with a library and once by hand.
+The harness used to run the longest code block, usually the hand-written copy, and counted no
+library. From 0.4.0 the block run is one that defines the requested function, the library
+version when there are two, and library use counts a library in any block that defines a
+function other than a test. The stored results are rescored with it by `scripts/rescore_evals.py`.
+
 ## Still to do
 
 - Release: the workflow (`.github/workflows/release-libreusebench.yaml`) uploads the dataset to
   Hugging Face, removing the earlier design's `dev.jsonl` there, and publishes the package
-  (`libreusebench` 0.3.1) to PyPI.
+  (`libreusebench` 0.4.0) to PyPI.
