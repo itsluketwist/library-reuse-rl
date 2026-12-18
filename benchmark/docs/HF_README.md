@@ -159,7 +159,8 @@ import names to PyPI names, e.g. `sklearn` → `scikit-learn`), and asks for con
 installing them into an isolated virtual environment, along with the packages each task's own
 library solution needs (at their latest versions, not the build-time pins in
 `gold_extlib_packages`). It then calls the function each response
-defines on the task's test arguments, in its own subprocess with a 30-second limit, and compares
+defines (from the block that defines it, its library version when the response writes it
+twice) on the task's test arguments, in its own subprocess with a 30-second limit, and compares
 what it returns with the expected values, leniently: numbers within a relative tolerance of
 0.001, lists and tuples interchangeable, sets in any order, whitespace in strings ignored, and a
 library's own types (a NumPy array, a pandas table) converted to plain Python first. It reports

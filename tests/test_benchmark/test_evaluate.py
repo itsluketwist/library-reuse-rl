@@ -554,6 +554,28 @@ class TestInstallFailures:
         assert result["environment"]["install_failed"] == ["backports"]
         assert "backports" not in result["environment"]["installed_packages"]
 
+    def test_failed_package_in_a_block_not_run_does_not_stop_it(
+        self, tmp_path, monkeypatch
+    ) -> None:
+        """A failed package only stops a response when the code that runs imports it; one in
+        another block still counts as library use."""
+        monkeypatch.setattr(evaluate, "load_dataset", lambda: _FAKE_BENCHMARK)
+        monkeypatch.setattr(evaluate, "Environment", _FailingInstallEnv)
+        response = (
+            "```python\nprint(1)\nprint(2)\nprint(3)\nprint(4)\nprint(5)\n```\n"
+            "```python\nfrom backports import zoneinfo\n\ndef zone():\n    return zoneinfo\n```"
+        )
+
+        result = evaluate.evaluate_responses(
+            responses={"LRB/T000": [response]},
+            output_dir=str(tmp_path),
+            confirm=None,
+        )
+
+        row = result["results"][0]
+        assert row["ran"] and row["passed"]
+        assert row["external_libs"] == ["backports"]
+
     def test_stops_when_asked(self, tmp_path, monkeypatch) -> None:
         """stop_on_install_failure stops, so the environment file can be fixed and re-run."""
         monkeypatch.setattr(evaluate, "load_dataset", lambda: _FAKE_BENCHMARK)

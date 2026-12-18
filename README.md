@@ -183,6 +183,9 @@ LibReuseBench's evaluator runs each response's code against the hidden tests. It
 packages the response imports into a fresh, disposable environment under
 `.libreuseeval-venvs/`, and records the versions it installed. LiveCodeBench is scored by the
 same evaluator, and HumanEval+ runs each task's own `check()` in the same kind of environment.
+Both run the code block that defines the requested function. When an answer writes it twice,
+once with a library and once by hand, the library version is run, and library use counts a
+library in any block that defines a function other than a test.
 
 **Where results go.**
 - Results for a base model are in `output/baselines/{model}/`.

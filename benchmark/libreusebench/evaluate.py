@@ -4,7 +4,11 @@ The flow is: parse every response and work out the union of third-party packages
 create the venv, install those packages, and run each response against its task's tests. A task
 whose record has a `function_name` is a function task, tested by calling that function on each
 case's arguments (see functions.py); any other task is a stdin/stdout program. A function task's
-record may also set `rel_tol` and `abs_tol`, how closely its returned numbers must match.
+record may also set `rel_tol` and `abs_tol`, how closely its returned numbers must match. When
+an answer has several code blocks, the one that defines the function is run, and when it is
+written twice, once with a library and once by hand, the library version is run; library use
+counts a library in any block that defines a function other than a test (see
+libraries.select_code_block).
 
 Reporting gives correctness (pass rate) and library reuse on the same problems - the signal this
 benchmark exists to provide - tracked at two strengths: how often a solution imported an
@@ -35,10 +39,10 @@ from typing import Any
 from libreusebench.environment import _DEFAULT_TIMEOUT_SECONDS, Environment
 from libreusebench.libraries import (
     analyse_source,
-    extract_code,
     imported_libraries,
     pip_package,
     required_import_names,
+    select_code_block,
     used_libraries,
 )
 from libreusebench.load import load_dataset, load_records
@@ -235,10 +239,11 @@ def _score_response(
 
     A record with a `function_name` is a function task; any other is a stdin/stdout program.
 
-    Tracks library reuse at two strengths: `external_libs` is every third-party library the
-    response imports, `used_external_libs` is the subset it actually calls or accesses - an
-    unused import inflates the former without showing real reuse. Also records the code's
-    size and maintainability (see _code_metrics).
+    The code run is the block select_code_block picks. Tracks library reuse at two strengths:
+    `external_libs` is every third-party library the response imports, `used_external_libs` is
+    the subset it actually calls or accesses - an unused import inflates the former without
+    showing real reuse. Both read every block that defines a function (see imported_libraries).
+    Also records the size and maintainability of the code run (see _code_metrics).
 
     The code is only run when every package it imports was installed. Otherwise it can't run
     as written, so it isn't run: it counts as not passed, with `ran` False and the missing
@@ -247,8 +252,9 @@ def _score_response(
 
     Returns a per-response result dict (passed, ran, external_lib, external_lib_used, lloc, ...).
     """
-    code = extract_code(response)
-    if code is None:
+    function_name = record.get("function_name")
+    block = select_code_block(response, function_name)
+    if block is None:
         return {
             "passed": False,
             "external_libs": [],
@@ -262,8 +268,9 @@ def _score_response(
             "reason": "no code",
         }
 
-    external = imported_libraries(response)
-    used = used_libraries(response)
+    code = block.code
+    external = imported_libraries(response, function_name)
+    used = used_libraries(response, function_name)
     lloc, maintainability_index = _code_metrics(code)
     details = {
         "external_libs": sorted(external),
@@ -274,8 +281,11 @@ def _score_response(
         "maintainability_index": maintainability_index,
     }
 
-    # the packages this code imports that failed the up-front install - it can't run without them
-    missing = sorted({pip_package(name) for name in external} & install_failed)
+    # the packages the code that runs imports that failed the up-front install - it can't run
+    # without them (a library in another block doesn't stop it running)
+    missing = sorted(
+        {pip_package(name) for name in block.external_imports} & install_failed
+    )
     if missing:
         return {
             "passed": False,
@@ -285,11 +295,11 @@ def _score_response(
             "reason": f"not run: could not install {', '.join(missing)}",
         }
 
-    if record.get("function_name"):
+    if function_name:
         # a function task: call the named function on each case's arguments
         passed, message = env.evaluate_function(
             code=code,
-            function_name=record["function_name"],
+            function_name=function_name,
             test_inputs=record["test_inputs"],
             expected_outputs=record["expected_outputs"],
             timeout_seconds=timeout_seconds,

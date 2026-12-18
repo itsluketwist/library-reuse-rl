@@ -2,13 +2,14 @@
 
 Some models hedge: they call a library, but also write their own version of the same thing,
 and pick between the two at run time (an optional import with a fallback, or a library call
-wrapped in a try/except that falls back to hand-written code). The benchmark scorer and the
-lure rewards count such an answer as library use, even when the hand-written path is the one
-that runs. The checks here are static (nothing is executed) and are heuristics, not proof.
+wrapped in a try/except that falls back to hand-written code), or write the function twice in
+separate code blocks. The benchmark scorer and the lure rewards count such an answer as library
+use. The checks here are static (nothing is executed) and are heuristics, not proof.
 """
 
 import ast
 
+from libreusebench.libraries import select_code_block
 from lure import parse_response
 from lure.analysis import parse_python
 
@@ -361,6 +362,7 @@ def _defines_function(
 
 def find_dual_implementation(
     response: str,
+    function_name: str | None = None,
 ) -> list[str]:
     """
     Check a model response for signs that it solves the task both with and without a library.
@@ -372,13 +374,13 @@ def find_dual_implementation(
     - `extra_block`: the answer has one code block that uses a library and another, separate
       implementation (a block of MIN_BLOCK_LINES+ lines with a `def`) that uses none.
 
-    The first two look at the scored block only (the longest one), since that is the code
-    that gets library-use credit.
+    The first two look at the block the benchmark runs only (see select_code_block, which
+    needs the task's `function_name`; without it, the longest block).
 
     Returns the names of the signals found, empty when the answer has one way only.
     """
     parsed = parse_response(response)
-    block = parsed.longest_block
+    block = select_code_block(response, function_name)
     signals: list[str] = []
 
     if block is not None and block.valid and block.external_imports:

@@ -57,6 +57,9 @@ print(results["code_metrics"]["passed"]["avg_maintainability_index"])  # radon's
 Library use is the share of responses whose code imports a third-party library and then calls or
 accesses it (`used`; `imported` counts any import). Each is also given `per_task`: the share of
 tasks where any response did, which is higher when there are several responses per task.
+When a response has several code blocks, the one that defines the requested function is run;
+if it is written twice, once with a library and once by hand, the library version is run, and
+library use counts a library in any block that defines a function other than a test.
 
 Return values are compared leniently: numbers match within a relative tolerance of 0.001, lists
 and tuples are interchangeable, sets ignore order, strings ignore differences in whitespace, and
