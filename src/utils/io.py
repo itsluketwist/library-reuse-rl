@@ -72,7 +72,9 @@ def load_jsonl(path: str | Path) -> list[Any]:
     """
     path = Path(path)
     records = []
-    for line in path.read_text().splitlines():
+    # split on "\n" only: splitlines() also breaks at characters such as U+0085 that
+    # save_jsonl leaves unescaped inside a string (ensure_ascii=False)
+    for line in path.read_text(encoding="utf-8").split("\n"):
         line = line.strip()
         if line:
             records.append(json.loads(line))
