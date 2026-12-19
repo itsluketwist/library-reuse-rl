@@ -29,6 +29,11 @@
       "generation": 348.1,
       "evaluation": 97.5,
       "model_load": 63.8
+    },
+    "rescored": {
+      "date": "2026-12-18T16:15:07",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -56,8 +61,8 @@
             "numpy": 1,
             "validators": 1,
             "cryptography": 1,
-            "slugify": 1,
             "unidecode": 1,
+            "slugify": 1,
             "nltk": 1,
             "lxml": 1
           }
@@ -100,8 +105,8 @@
             "numpy": 1,
             "validators": 1,
             "cryptography": 1,
-            "slugify": 1,
             "unidecode": 1,
+            "slugify": 1,
             "nltk": 1,
             "lxml": 1
           }
@@ -147,7 +152,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-ihmn52cn",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-wcxviisy",
       "source": "response_imports",
       "installed_packages": [
         "astor",
@@ -182,20 +187,20 @@
         "cloudpathlib": "0.26.0",
         "cloudpickle": "3.1.3",
         "confection": "1.3.4",
-        "cryptography": "50.0.2",
+        "cryptography": "51.0.1",
         "cymem": "2.0.16",
         "defusedxml": "0.7.1",
         "dnspython": "2.9.2",
         "email-validator": "2.4.0",
-        "filelock": "4.3.1",
+        "filelock": "4.6.2",
         "h11": "0.16.0",
-        "httpcore": "1.0.9",
-        "httpx": "0.28.1",
-        "idna": "3.20",
+        "httpcore2": "2.18.1",
+        "httpx2": "2.18.1",
+        "idna": "3.22",
         "jinja2": "3.1.6",
         "joblib": "1.6.0",
-        "lxml": "6.1.3",
-        "markdown-it-py": "4.3.0",
+        "lxml": "6.2.1",
+        "markdown-it-py": "4.4.0",
         "markupsafe": "3.0.4",
         "mdurl": "0.1.2",
         "murmurhash": "1.0.16",
@@ -203,39 +208,40 @@
         "nltk": "3.10.4",
         "numpy": "2.5.5",
         "packaging": "26.4",
-        "parso": "0.8.7",
+        "parso": "0.8.8",
         "pip": "25.0.1",
-        "platformdirs": "4.14.8",
-        "preshed": "3.0.15",
+        "platformdirs": "4.16.0",
+        "preshed": "3.0.16",
         "pycparser": "3.12",
         "pydantic": "2.14.4",
         "pydantic-core": "2.50.5",
         "pygments": "2.21.0",
         "python-dateutil": "4.0.0",
-        "regex": "2026.11.24",
+        "regex": "2026.12.10",
         "requests": "2.34.2",
         "rich": "15.0.0",
         "setuptools": "84.2.1",
         "shellingham": "1.5.4",
         "slugify": "0.0.1",
-        "smart-open": "10.0.0",
-        "spacy": "3.8.18",
+        "smart-open": "10.0.5",
+        "spacy": "3.8.21",
         "spacy-legacy": "3.0.12",
         "spacy-loggers": "1.0.5",
         "srsly": "2.5.6",
-        "thinc": "8.3.14",
-        "tqdm": "4.70.1",
-        "typer": "0.29.2",
+        "thinc": "10.0.0",
+        "tqdm": "4.70.2",
+        "truststore": "0.10.5",
+        "typer": "0.29.5",
         "typing-extensions": "4.16.0",
         "typing-inspection": "0.4.5",
         "tzdata": "2026.6",
         "unidecode": "1.4.0",
-        "uritools": "7.0.1",
+        "uritools": "7.0.3",
         "urlextract": "1.10.0",
-        "urllib3": "2.8.0",
+        "urllib3": "2.8.1",
         "validators": "0.36.0",
         "wasabi": "1.1.3",
-        "weasel": "1.0.1",
+        "weasel": "1.1.0",
         "wrapt": "2.5.2"
       },
       "package_imports": {
@@ -286,6 +292,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-sk7wo7bf/libreusebench_eval_2026-11-25T22:13:59.007039.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-qsd0pm6_/libreusebench_eval_2026-12-18T16:15:07.940147.json"
   }
 }
