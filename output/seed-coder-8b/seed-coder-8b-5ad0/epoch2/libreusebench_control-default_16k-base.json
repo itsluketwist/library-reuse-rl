@@ -29,6 +29,11 @@
       "generation": 303.3,
       "evaluation": 78.4,
       "model_load": 64.1
+    },
+    "rescored": {
+      "date": "2026-12-18T16:18:07",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -123,7 +128,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-0jld6olq",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-ry0l83lx",
       "source": "response_imports",
       "installed_packages": [
         "beautifulsoup4",
@@ -145,18 +150,18 @@
         "defusedxml": "0.7.1",
         "dnspython": "2.9.2",
         "email-validator": "2.4.0",
-        "idna": "3.20",
+        "idna": "3.22",
         "joblib": "1.6.0",
-        "lxml": "6.1.3",
+        "lxml": "6.2.1",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
-        "pandas": "3.1.1",
+        "pandas": "3.1.2",
         "pip": "25.0.1",
         "python-dateutil": "4.0.0",
-        "regex": "2026.11.24",
+        "regex": "2026.12.10",
         "simplejson": "4.3.0",
-        "soupsieve": "4.1.3",
-        "tqdm": "4.70.1",
+        "soupsieve": "4.1.5",
+        "tqdm": "4.70.2",
         "typing-extensions": "4.16.0",
         "tzdata": "2026.6",
         "unidecode": "1.4.0"
@@ -191,6 +196,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-w1042mmk/libreusebench_eval_2026-11-25T22:52:29.408130.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-yxo7ufae/libreusebench_eval_2026-12-18T16:18:07.552436.json"
   }
 }
