@@ -29,6 +29,11 @@
       "generation": 1219.2,
       "evaluation": 51.5,
       "model_load": 59.9
+    },
+    "rescored": {
+      "date": "2026-12-18T15:56:50",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,7 +42,7 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.7476190476190476,
+    "pass@1": 0.75,
     "pass@k": 0.9404761904761905,
     "library_use": {
       "imported": {
@@ -75,14 +80,14 @@
     },
     "code_metrics": {
       "all": {
-        "n_measured": 406,
-        "avg_lloc": 13.155172413793103,
-        "avg_maintainability_index": 80.08925876842582
+        "n_measured": 407,
+        "avg_lloc": 13.14004914004914,
+        "avg_maintainability_index": 80.13817950855254
       },
       "passed": {
-        "n_measured": 314,
-        "avg_lloc": 12.382165605095542,
-        "avg_maintainability_index": 80.67214036790178
+        "n_measured": 315,
+        "avg_lloc": 12.365079365079366,
+        "avg_maintainability_index": 80.73349865244812
       }
     },
     "not_run": {
@@ -91,7 +96,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-336cz7uw",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-uj3buq6c",
       "source": "response_imports",
       "installed_packages": [
         "cryptography"
@@ -100,7 +105,7 @@
       "task_packages": [],
       "installed_package_versions": {
         "cffi": "2.1.1",
-        "cryptography": "51.0.0",
+        "cryptography": "51.0.1",
         "pip": "25.0.1",
         "pycparser": "3.12"
       },
@@ -110,6 +115,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-hnz328r2/libreusebench_eval_2026-12-03T02:29:58.260051.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-gjiys9xn/libreusebench_eval_2026-12-18T15:56:50.711533.json"
   }
 }
