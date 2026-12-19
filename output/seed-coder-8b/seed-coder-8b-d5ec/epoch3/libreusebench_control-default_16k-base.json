@@ -29,6 +29,11 @@
       "generation": 343.0,
       "evaluation": 81.7,
       "model_load": 60.3
+    },
+    "rescored": {
+      "date": "2026-12-18T16:14:32",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -48,11 +53,11 @@
             "pandas": 5,
             "numpy": 2,
             "nltk": 2,
-            "validate_email": 1,
             "validators": 1,
             "email_validator": 1,
-            "astor": 1,
+            "validate_email": 1,
             "astunparse": 1,
+            "astor": 1,
             "urlextract": 1,
             "passlib": 1,
             "unidecode": 1,
@@ -88,11 +93,11 @@
             "pandas": 4,
             "numpy": 2,
             "nltk": 2,
-            "validate_email": 1,
             "validators": 1,
             "email_validator": 1,
-            "astor": 1,
+            "validate_email": 1,
             "astunparse": 1,
+            "astor": 1,
             "urlextract": 1,
             "passlib": 1,
             "unidecode": 1,
@@ -139,7 +144,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-p59witzz",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-xbzo59zb",
       "source": "response_imports",
       "installed_packages": [
         "astor",
@@ -166,24 +171,24 @@
         "defusedxml": "0.7.1",
         "dnspython": "2.9.2",
         "email-validator": "2.4.0",
-        "filelock": "4.3.2",
-        "idna": "3.20",
+        "filelock": "4.6.2",
+        "idna": "3.22",
         "joblib": "1.6.0",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
         "packaging": "26.4",
         "pandas": "3.1.2",
-        "passlib": "1.9.5",
+        "passlib": "1.9.6",
         "pip": "25.0.1",
-        "platformdirs": "4.14.9",
+        "platformdirs": "4.16.0",
         "python-dateutil": "4.0.0",
-        "regex": "2026.11.30",
+        "regex": "2026.12.10",
         "simplejson": "4.3.0",
         "six": "1.17.0",
-        "tqdm": "4.70.1",
+        "tqdm": "4.70.2",
         "tzdata": "2026.6",
         "unidecode": "1.4.0",
-        "uritools": "7.0.1",
+        "uritools": "7.0.3",
         "urlextract": "1.10.0",
         "validate-email": "1.3",
         "validators": "0.36.0",
@@ -231,6 +236,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-imrhlx9s/libreusebench_eval_2026-12-01T03:46:34.880844.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-wnuiuq57/libreusebench_eval_2026-12-18T16:14:32.774281.json"
   }
 }
