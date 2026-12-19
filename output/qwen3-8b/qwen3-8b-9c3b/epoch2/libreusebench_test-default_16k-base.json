@@ -29,6 +29,11 @@
       "generation": 2086.2,
       "evaluation": 316.3,
       "model_load": 74.5
+    },
+    "rescored": {
+      "date": "2026-12-18T13:24:17",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,7 +42,7 @@
     "n_tasks": 216,
     "n_responses": 1080,
     "k": 5,
-    "pass@1": 0.7981481481481482,
+    "pass@1": 0.7962962962962963,
     "pass@k": 0.9212962962962963,
     "library_use": {
       "imported": {
@@ -58,10 +63,10 @@
           }
         },
         "per_response": {
-          "using_lib_rate": 0.31851851851851853,
-          "avg_extlibs": 0.37407407407407406,
+          "using_lib_rate": 0.3194444444444444,
+          "avg_extlibs": 0.375,
           "library_counts": {
-            "numpy": 205,
+            "numpy": 206,
             "bs4": 65,
             "sklearn": 55,
             "dateutil": 23,
@@ -92,10 +97,10 @@
           }
         },
         "per_response": {
-          "using_lib_rate": 0.31851851851851853,
-          "avg_extlibs": 0.3685185185185185,
+          "using_lib_rate": 0.3194444444444444,
+          "avg_extlibs": 0.36944444444444446,
           "library_counts": {
-            "numpy": 199,
+            "numpy": 200,
             "bs4": 65,
             "sklearn": 55,
             "dateutil": 23,
@@ -112,13 +117,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 1052,
-        "avg_lloc": 22.975285171102662,
-        "avg_maintainability_index": 78.92902893948074
+        "avg_lloc": 22.968631178707223,
+        "avg_maintainability_index": 78.97107250398508
       },
       "passed": {
-        "n_measured": 862,
-        "avg_lloc": 22.671693735498838,
-        "avg_maintainability_index": 78.5116218668652
+        "n_measured": 860,
+        "avg_lloc": 22.66046511627907,
+        "avg_maintainability_index": 78.54147224810396
       }
     },
     "not_run": {
@@ -135,19 +140,19 @@
         },
         "medium": {
           "n_tasks": 106,
-          "pass@1": 0.8188679245283018,
-          "library_use": 0.2830188679245283
+          "pass@1": 0.8169811320754716,
+          "library_use": 0.2849056603773585
         },
         "high": {
           "n_tasks": 52,
-          "pass@1": 0.7192307692307692,
+          "pass@1": 0.7153846153846154,
           "library_use": 0.6230769230769231
         }
       },
       "high_value_library_use": 0.6230769230769231
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-cs9epxa_",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-6f623ir6",
       "source": "response_imports",
       "installed_packages": [
         "PyYAML",
@@ -216,43 +221,43 @@
         "interface-meta": "2.0.1",
         "joblib": "1.6.0",
         "kiwisolver": "1.5.1",
-        "levenshtein": "0.27.5",
-        "lxml": "6.2.0",
+        "levenshtein": "0.28.0",
+        "lxml": "6.2.1",
         "matplotlib": "3.11.2",
         "mpmath": "1.3.0",
-        "narwhals": "2.29.0",
+        "narwhals": "2.31.0",
         "natsort": "8.4.0",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
         "opencv-python": "5.1.0.95",
         "packaging": "26.4",
-        "pandas": "3.1.1",
+        "pandas": "3.1.2",
         "patsy": "1.0.3",
         "pillow": "13.0.0",
         "pip": "25.0.1",
         "prettytable": "3.19.0",
         "pyasn1": "0.6.5",
-        "pyparsing": "3.3.3",
+        "pyparsing": "3.3.4",
         "pyquery": "2.1.0",
         "python-dateutil": "4.0.0",
         "pytz": "2026.6",
-        "pyyaml": "6.0.4",
-        "rapidfuzz": "3.14.6",
-        "regex": "2026.11.25",
+        "pyyaml": "6.0.5",
+        "rapidfuzz": "4.0.1",
+        "regex": "2026.12.10",
         "rsa": "4.9.1",
-        "scikit-learn": "1.9.1",
+        "scikit-learn": "1.10.0",
         "scipy": "1.18.1",
-        "soupsieve": "4.1.3",
+        "soupsieve": "4.1.5",
         "statsmodels": "0.15.0",
         "sympy": "1.14.0",
         "textblob": "0.20.1",
         "threadpoolctl": "3.8.0",
-        "tqdm": "4.70.1",
+        "tqdm": "4.70.2",
         "typing-extensions": "4.16.0",
         "tzdata": "2026.6",
-        "wcwidth": "0.9.5",
+        "wcwidth": "0.9.6",
         "wrapt": "2.5.2",
-        "xmltodict": "1.0.4"
+        "xmltodict": "1.1.1"
       },
       "package_imports": {
         "PyYAML": [
@@ -306,6 +311,6 @@
         "xmltodict": []
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-powrcgm9/libreusebench_eval_2026-11-29T10:13:22.517806.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-b4z3iskn/libreusebench_eval_2026-12-18T13:24:17.091348.json"
   }
 }
