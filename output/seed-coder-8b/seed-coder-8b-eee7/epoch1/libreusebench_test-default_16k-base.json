@@ -29,6 +29,11 @@
       "generation": 2254.5,
       "evaluation": 529.5,
       "model_load": 64.2
+    },
+    "rescored": {
+      "date": "2026-12-18T13:48:12",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -137,8 +142,8 @@
       },
       "passed": {
         "n_measured": 734,
-        "avg_lloc": 24.53542234332425,
-        "avg_maintainability_index": 73.87004176247817
+        "avg_lloc": 24.542234332425068,
+        "avg_maintainability_index": 73.9044111669679
       }
     },
     "not_run": {
@@ -167,7 +172,7 @@
       "high_value_library_use": 0.7192307692307692
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-d9sc_ucl",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-9pit7lbu",
       "source": "response_imports",
       "installed_packages": [
         "PyYAML",
@@ -231,50 +236,50 @@
         "cssselect": "1.6.0",
         "cycler": "0.12.1",
         "defusedxml": "0.7.1",
-        "fonttools": "4.68.0",
+        "fonttools": "4.69.1",
         "formulaic": "1.2.2",
         "geographiclib": "2.1",
         "geopy": "2.5.0",
         "interface-meta": "2.0.1",
         "joblib": "1.6.0",
         "kiwisolver": "1.5.1",
-        "levenshtein": "0.27.5",
-        "lxml": "6.1.3",
+        "levenshtein": "0.28.0",
+        "lxml": "6.2.1",
         "matplotlib": "3.11.2",
         "mpmath": "1.3.0",
-        "narwhals": "2.29.0",
+        "narwhals": "2.31.0",
         "natsort": "8.4.0",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
         "opencv-python": "5.1.0.95",
         "packaging": "26.4",
-        "pandas": "3.1.1",
+        "pandas": "3.1.2",
         "patsy": "1.0.3",
         "pillow": "13.0.0",
         "pip": "25.0.1",
         "prettytable": "3.19.0",
         "pyasn1": "0.6.5",
-        "pyparsing": "3.3.3",
+        "pyparsing": "3.3.4",
         "pyquery": "2.1.0",
         "python-dateutil": "4.0.0",
         "pytz": "2026.6",
-        "pyyaml": "6.0.4",
-        "rapidfuzz": "3.14.6",
-        "regex": "2026.11.23",
+        "pyyaml": "6.0.5",
+        "rapidfuzz": "4.0.1",
+        "regex": "2026.12.10",
         "rsa": "4.9.1",
-        "scikit-learn": "1.9.1",
+        "scikit-learn": "1.10.0",
         "scipy": "1.18.1",
-        "soupsieve": "4.1.3",
+        "soupsieve": "4.1.5",
         "statsmodels": "0.15.0",
         "sympy": "1.14.0",
         "textblob": "0.20.1",
         "threadpoolctl": "3.8.0",
-        "tqdm": "4.70.1",
+        "tqdm": "4.70.2",
         "typing-extensions": "4.16.0",
         "tzdata": "2026.6",
-        "wcwidth": "0.9.5",
+        "wcwidth": "0.9.6",
         "wrapt": "2.5.2",
-        "xmltodict": "1.0.4"
+        "xmltodict": "1.1.1"
       },
       "package_imports": {
         "PyYAML": [
@@ -334,6 +339,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-nsjw_2ak/libreusebench_eval_2026-11-24T02:57:00.698028.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-lev9w4ne/libreusebench_eval_2026-12-18T13:48:11.959686.json"
   }
 }
