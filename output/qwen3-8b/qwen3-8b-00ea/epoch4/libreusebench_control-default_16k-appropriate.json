@@ -29,6 +29,11 @@
       "generation": 420.9,
       "evaluation": 74.8,
       "model_load": 71.3
+    },
+    "rescored": {
+      "date": "2026-12-18T16:01:08",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,58 +42,86 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.8666666666666666,
+    "pass@1": 0.861904761904762,
     "pass@k": 1.0,
     "library_use": {
       "imported": {
         "per_task": {
-          "using_lib_rate": 0.05952380952380952,
-          "avg_extlibs": 0.07142857142857142,
+          "using_lib_rate": 0.2619047619047619,
+          "avg_extlibs": 0.2857142857142857,
           "library_counts": {
-            "regex": 1,
+            "pandas": 8,
+            "numpy": 4,
+            "regex": 2,
+            "magic": 1,
+            "ujson": 1,
+            "email_validator": 1,
+            "json5": 1,
             "scipy": 1,
-            "numpy": 1,
             "pytz": 1,
+            "cryptography": 1,
             "unidecode": 1,
-            "nltk": 1
+            "nltk": 1,
+            "lxml": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.02142857142857143,
-          "avg_extlibs": 0.023809523809523808,
+          "using_lib_rate": 0.09523809523809523,
+          "avg_extlibs": 0.1,
           "library_counts": {
-            "scipy": 3,
+            "pandas": 12,
+            "numpy": 7,
+            "scipy": 5,
+            "nltk": 4,
+            "regex": 2,
+            "pytz": 2,
+            "cryptography": 2,
             "unidecode": 2,
-            "nltk": 2,
-            "regex": 1,
-            "numpy": 1,
-            "pytz": 1
+            "lxml": 2,
+            "magic": 1,
+            "ujson": 1,
+            "email_validator": 1,
+            "json5": 1
           }
         }
       },
       "used": {
         "per_task": {
-          "using_lib_rate": 0.05952380952380952,
-          "avg_extlibs": 0.07142857142857142,
+          "using_lib_rate": 0.2619047619047619,
+          "avg_extlibs": 0.2857142857142857,
           "library_counts": {
-            "regex": 1,
+            "pandas": 8,
+            "numpy": 4,
+            "regex": 2,
+            "magic": 1,
+            "ujson": 1,
+            "email_validator": 1,
+            "json5": 1,
             "scipy": 1,
-            "numpy": 1,
             "pytz": 1,
+            "cryptography": 1,
             "unidecode": 1,
-            "nltk": 1
+            "nltk": 1,
+            "lxml": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.02142857142857143,
-          "avg_extlibs": 0.023809523809523808,
+          "using_lib_rate": 0.09523809523809523,
+          "avg_extlibs": 0.1,
           "library_counts": {
-            "scipy": 3,
+            "pandas": 12,
+            "numpy": 7,
+            "scipy": 5,
+            "nltk": 4,
+            "regex": 2,
+            "pytz": 2,
+            "cryptography": 2,
             "unidecode": 2,
-            "nltk": 2,
-            "regex": 1,
-            "numpy": 1,
-            "pytz": 1
+            "lxml": 2,
+            "magic": 1,
+            "ujson": 1,
+            "email_validator": 1,
+            "json5": 1
           }
         }
       }
@@ -96,13 +129,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 414,
-        "avg_lloc": 12.770531400966183,
-        "avg_maintainability_index": 89.9431839900421
+        "avg_lloc": 12.630434782608695,
+        "avg_maintainability_index": 89.85058872786604
       },
       "passed": {
-        "n_measured": 364,
-        "avg_lloc": 12.571428571428571,
-        "avg_maintainability_index": 89.93969683495816
+        "n_measured": 362,
+        "avg_lloc": 12.549723756906078,
+        "avg_maintainability_index": 89.6684982048463
       }
     },
     "not_run": {
@@ -111,15 +144,17 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-xzanhr_r",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-nmmp88ph",
       "source": "response_imports",
       "installed_packages": [
         "cryptography",
         "email-validator",
+        "email_validator",
         "json5",
         "lxml",
         "nltk",
         "numpy",
+        "pandas",
         "python-dateutil",
         "pytz",
         "regex",
@@ -127,29 +162,32 @@
         "ujson",
         "unidecode"
       ],
-      "install_failed": [],
+      "install_failed": [
+        "magic"
+      ],
       "task_packages": [],
       "installed_package_versions": {
         "cffi": "2.1.1",
         "click": "8.5.1",
         "cloudpickle": "3.1.3",
-        "cryptography": "50.0.2",
+        "cryptography": "51.0.1",
         "defusedxml": "0.7.1",
         "dnspython": "2.9.2",
         "email-validator": "2.4.0",
-        "idna": "3.20",
+        "idna": "3.22",
         "joblib": "1.6.0",
         "json5": "0.17.3",
-        "lxml": "6.2.0",
+        "lxml": "6.2.1",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
+        "pandas": "3.1.2",
         "pip": "25.0.1",
         "pycparser": "3.12",
         "python-dateutil": "4.0.0",
         "pytz": "2026.6",
-        "regex": "2026.11.25",
+        "regex": "2026.12.10",
         "scipy": "1.18.1",
-        "tqdm": "4.70.1",
+        "tqdm": "4.70.2",
         "tzdata": "2026.6",
         "ujson": "6.1.0",
         "unidecode": "1.4.0"
@@ -161,17 +199,26 @@
         "email-validator": [
           "email-validator"
         ],
+        "email_validator": [
+          "email_validator"
+        ],
         "json5": [
           "json5"
         ],
         "lxml": [
           "lxml"
         ],
+        "magic": [
+          "magic"
+        ],
         "nltk": [
           "nltk"
         ],
         "numpy": [
           "numpy"
+        ],
+        "pandas": [
+          "pandas"
         ],
         "python-dateutil": [
           "python-dateutil"
@@ -193,6 +240,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-4znrzv5n/libreusebench_eval_2026-11-28T09:24:55.744308.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-85mt1_81/libreusebench_eval_2026-12-18T16:01:08.355359.json"
   }
 }

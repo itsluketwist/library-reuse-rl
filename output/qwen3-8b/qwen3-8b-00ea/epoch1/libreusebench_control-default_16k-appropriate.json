@@ -29,6 +29,11 @@
       "generation": 372.9,
       "evaluation": 49.1,
       "model_load": 73.1
+    },
+    "rescored": {
+      "date": "2026-12-18T16:11:56",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,7 +42,7 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.8642857142857142,
+    "pass@1": 0.8666666666666666,
     "pass@k": 0.9761904761904762,
     "library_use": {
       "imported": {
@@ -84,13 +89,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 416,
-        "avg_lloc": 12.536057692307692,
-        "avg_maintainability_index": 88.25471505312301
+        "avg_lloc": 12.538461538461538,
+        "avg_maintainability_index": 88.21797526051711
       },
       "passed": {
-        "n_measured": 363,
-        "avg_lloc": 12.460055096418733,
-        "avg_maintainability_index": 87.7037634017088
+        "n_measured": 364,
+        "avg_lloc": 12.434065934065934,
+        "avg_maintainability_index": 87.69555593707759
       }
     },
     "not_run": {
@@ -99,7 +104,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-jzqxdrko",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-2a8y32t9",
       "source": "response_imports",
       "installed_packages": [
         "cryptography",
@@ -110,10 +115,10 @@
       "task_packages": [],
       "installed_package_versions": {
         "cffi": "2.1.1",
-        "cryptography": "50.0.2",
+        "cryptography": "51.0.1",
         "pip": "25.0.1",
         "pycparser": "3.12",
-        "regex": "2026.11.25",
+        "regex": "2026.12.10",
         "unidecode": "1.4.0"
       },
       "package_imports": {
@@ -128,6 +133,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-tzbei4sq/libreusebench_eval_2026-11-28T09:21:14.584682.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-9i6lf5oq/libreusebench_eval_2026-12-18T16:11:56.422901.json"
   }
 }

@@ -29,6 +29,11 @@
       "generation": 418.9,
       "evaluation": 65.7,
       "model_load": 66.0
+    },
+    "rescored": {
+      "date": "2026-12-18T16:04:50",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,54 +42,70 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.8666666666666666,
+    "pass@1": 0.8690476190476191,
     "pass@k": 0.9880952380952381,
     "library_use": {
       "imported": {
         "per_task": {
-          "using_lib_rate": 0.05952380952380952,
-          "avg_extlibs": 0.07142857142857142,
+          "using_lib_rate": 0.23809523809523808,
+          "avg_extlibs": 0.25,
           "library_counts": {
-            "numpy": 2,
-            "regex": 1,
+            "pandas": 7,
+            "numpy": 5,
+            "regex": 2,
+            "cryptography": 2,
+            "magic": 1,
             "scipy": 1,
             "unidecode": 1,
-            "nltk": 1
+            "nltk": 1,
+            "lxml": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.01904761904761905,
-          "avg_extlibs": 0.02619047619047619,
+          "using_lib_rate": 0.08333333333333333,
+          "avg_extlibs": 0.09523809523809523,
           "library_counts": {
-            "numpy": 4,
-            "scipy": 3,
-            "unidecode": 2,
-            "regex": 1,
-            "nltk": 1
+            "numpy": 11,
+            "pandas": 10,
+            "scipy": 5,
+            "lxml": 4,
+            "unidecode": 3,
+            "regex": 2,
+            "cryptography": 2,
+            "nltk": 2,
+            "magic": 1
           }
         }
       },
       "used": {
         "per_task": {
-          "using_lib_rate": 0.05952380952380952,
-          "avg_extlibs": 0.07142857142857142,
+          "using_lib_rate": 0.23809523809523808,
+          "avg_extlibs": 0.25,
           "library_counts": {
-            "numpy": 2,
-            "regex": 1,
+            "pandas": 7,
+            "numpy": 5,
+            "regex": 2,
+            "cryptography": 2,
+            "magic": 1,
             "scipy": 1,
             "unidecode": 1,
-            "nltk": 1
+            "nltk": 1,
+            "lxml": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.01904761904761905,
-          "avg_extlibs": 0.02619047619047619,
+          "using_lib_rate": 0.08333333333333333,
+          "avg_extlibs": 0.09285714285714286,
           "library_counts": {
-            "numpy": 4,
-            "scipy": 3,
-            "unidecode": 2,
-            "regex": 1,
-            "nltk": 1
+            "pandas": 10,
+            "numpy": 10,
+            "scipy": 5,
+            "lxml": 4,
+            "unidecode": 3,
+            "regex": 2,
+            "cryptography": 2,
+            "nltk": 2,
+            "magic": 1
           }
         }
       }
@@ -92,53 +113,87 @@
     "code_metrics": {
       "all": {
         "n_measured": 418,
-        "avg_lloc": 12.724880382775119,
-        "avg_maintainability_index": 90.55150226113385
+        "avg_lloc": 12.633971291866029,
+        "avg_maintainability_index": 90.32592213832943
       },
       "passed": {
-        "n_measured": 364,
-        "avg_lloc": 12.513736263736265,
-        "avg_maintainability_index": 90.42815004359767
+        "n_measured": 365,
+        "avg_lloc": 12.473972602739726,
+        "avg_maintainability_index": 90.049389906095
       }
     },
     "not_run": {
-      "n_responses": 0,
-      "packages": [],
-      "responses": []
+      "n_responses": 1,
+      "packages": [
+        "magic"
+      ],
+      "responses": [
+        {
+          "task_id": "LRB/C002",
+          "idx": 0,
+          "packages": [
+            "magic"
+          ]
+        }
+      ]
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-eb4n7tga",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-2pbihgqb",
       "source": "response_imports",
       "installed_packages": [
+        "cryptography",
+        "lxml",
         "nltk",
         "numpy",
+        "pandas",
         "python-magic",
         "regex",
         "scipy",
         "unidecode"
       ],
-      "install_failed": [],
+      "install_failed": [
+        "magic"
+      ],
       "task_packages": [],
       "installed_package_versions": {
+        "cffi": "2.1.1",
         "click": "8.5.1",
         "cloudpickle": "3.1.3",
+        "cryptography": "51.0.1",
         "defusedxml": "0.7.1",
         "joblib": "1.6.0",
+        "lxml": "6.2.1",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
+        "pandas": "3.1.2",
         "pip": "25.0.1",
+        "pycparser": "3.12",
+        "python-dateutil": "4.0.0",
         "python-magic": "0.4.27",
-        "regex": "2026.11.25",
+        "regex": "2026.12.10",
         "scipy": "1.18.1",
-        "tqdm": "4.70.1",
+        "tqdm": "4.70.2",
+        "tzdata": "2026.6",
         "unidecode": "1.4.0"
       },
       "package_imports": {
+        "cryptography": [
+          "cryptography"
+        ],
+        "lxml": [
+          "lxml"
+        ],
+        "magic": [
+          "magic"
+        ],
         "nltk": [
           "nltk"
         ],
         "numpy": [
           "numpy"
+        ],
+        "pandas": [
+          "pandas"
         ],
         "python-magic": [
           "python-magic"
@@ -154,6 +209,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-0u30rr5k/libreusebench_eval_2026-11-28T09:24:09.686311.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-16eogcsk/libreusebench_eval_2026-12-18T16:04:50.181924.json"
   }
 }
