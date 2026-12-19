@@ -29,6 +29,11 @@
       "generation": 595.0,
       "evaluation": 309.7,
       "model_load": 69.0
+    },
+    "rescored": {
+      "date": "2026-12-18T15:19:34",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -61,7 +66,7 @@
       ],
       "install_failed": [],
       "distributions": {
-        "numpy": "2.5.4",
+        "numpy": "2.5.5",
         "pip": "25.0.1"
       }
     }

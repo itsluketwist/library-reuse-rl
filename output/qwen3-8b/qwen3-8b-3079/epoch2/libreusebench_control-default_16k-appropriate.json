@@ -29,6 +29,11 @@
       "generation": 384.2,
       "evaluation": 74.3,
       "model_load": 55.4
+    },
+    "rescored": {
+      "date": "2026-12-18T16:04:27",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -43,23 +48,25 @@
       "imported": {
         "per_task": {
           "using_lib_rate": 0.047619047619047616,
-          "avg_extlibs": 0.05952380952380952,
+          "avg_extlibs": 0.07142857142857142,
           "library_counts": {
             "email_validator": 1,
             "regex": 1,
-            "numpy": 1,
             "scipy": 1,
-            "pytz": 1
+            "numpy": 1,
+            "pytz": 1,
+            "dateutil": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.011904761904761904,
-          "avg_extlibs": 0.016666666666666666,
+          "using_lib_rate": 0.016666666666666666,
+          "avg_extlibs": 0.02142857142857143,
           "library_counts": {
+            "scipy": 3,
             "numpy": 2,
-            "scipy": 2,
             "email_validator": 1,
             "regex": 1,
+            "dateutil": 1,
             "pytz": 1
           }
         }
@@ -67,23 +74,25 @@
       "used": {
         "per_task": {
           "using_lib_rate": 0.047619047619047616,
-          "avg_extlibs": 0.05952380952380952,
+          "avg_extlibs": 0.07142857142857142,
           "library_counts": {
             "email_validator": 1,
             "regex": 1,
-            "numpy": 1,
             "scipy": 1,
-            "pytz": 1
+            "numpy": 1,
+            "pytz": 1,
+            "dateutil": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.011904761904761904,
-          "avg_extlibs": 0.016666666666666666,
+          "using_lib_rate": 0.016666666666666666,
+          "avg_extlibs": 0.02142857142857143,
           "library_counts": {
+            "scipy": 3,
             "numpy": 2,
-            "scipy": 2,
             "email_validator": 1,
             "regex": 1,
+            "dateutil": 1,
             "pytz": 1
           }
         }
@@ -92,13 +101,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 419,
-        "avg_lloc": 12.684964200477326,
-        "avg_maintainability_index": 89.80138126992743
+        "avg_lloc": 12.682577565632458,
+        "avg_maintainability_index": 89.76585976948523
       },
       "passed": {
         "n_measured": 373,
-        "avg_lloc": 12.536193029490617,
-        "avg_maintainability_index": 89.49235791477186
+        "avg_lloc": 12.53083109919571,
+        "avg_maintainability_index": 89.52759625371912
       }
     },
     "not_run": {
@@ -107,11 +116,12 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-ar786ods",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-x65zlbmy",
       "source": "response_imports",
       "installed_packages": [
         "email_validator",
         "numpy",
+        "python-dateutil",
         "pytz",
         "regex",
         "scipy"
@@ -121,12 +131,14 @@
       "installed_package_versions": {
         "dnspython": "2.9.2",
         "email-validator": "2.4.0",
-        "idna": "3.20",
+        "idna": "3.22",
         "numpy": "2.5.5",
         "pip": "25.0.1",
+        "python-dateutil": "4.0.0",
         "pytz": "2026.6",
-        "regex": "2026.11.18",
-        "scipy": "1.18.1"
+        "regex": "2026.12.10",
+        "scipy": "1.18.1",
+        "tzdata": "2026.6"
       },
       "package_imports": {
         "email_validator": [
@@ -134,6 +146,9 @@
         ],
         "numpy": [
           "numpy"
+        ],
+        "python-dateutil": [
+          "dateutil"
         ],
         "pytz": [
           "pytz"
@@ -146,6 +161,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-y5xu855u/libreusebench_eval_2026-11-18T15:50:50.254611.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-42h4noph/libreusebench_eval_2026-12-18T16:04:27.161177.json"
   }
 }

@@ -29,6 +29,11 @@
       "generation": 458.5,
       "evaluation": 52.4,
       "model_load": 73.5
+    },
+    "rescored": {
+      "date": "2026-12-18T15:53:49",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,7 +42,7 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.8261904761904763,
+    "pass@1": 0.8285714285714285,
     "pass@k": 0.9166666666666666,
     "library_use": {
       "imported": {
@@ -69,12 +74,12 @@
       "all": {
         "n_measured": 417,
         "avg_lloc": 12.906474820143885,
-        "avg_maintainability_index": 87.81231255060075
+        "avg_maintainability_index": 87.74517523839994
       },
       "passed": {
-        "n_measured": 347,
-        "avg_lloc": 12.67435158501441,
-        "avg_maintainability_index": 87.89738681883252
+        "n_measured": 348,
+        "avg_lloc": 12.669540229885058,
+        "avg_maintainability_index": 87.8517154222619
       }
     },
     "not_run": {
@@ -83,7 +88,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-z_7287ea",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-rkzpe6cf",
       "source": "response_imports",
       "installed_packages": [],
       "install_failed": [],
@@ -93,6 +98,6 @@
       },
       "package_imports": {}
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-cf_y4go0/libreusebench_eval_2026-11-13T08:45:21.818232.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-z97vy9s_/libreusebench_eval_2026-12-18T15:53:49.628778.json"
   }
 }
