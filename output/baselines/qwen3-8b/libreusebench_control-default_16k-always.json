@@ -23,7 +23,12 @@
       "enable_thinking": true,
       "n_samples": 5
     },
-    "debug": false
+    "debug": false,
+    "rescored": {
+      "date": "2026-12-18T15:40:55",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
+    }
   },
   "analysis": {
     "task": "libreusebench",
@@ -31,7 +36,7 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.8333333333333334,
+    "pass@1": 0.8380952380952381,
     "pass@k": 0.9523809523809523,
     "library_use": {
       "imported": {
@@ -52,10 +57,10 @@
           }
         },
         "per_response": {
-          "using_lib_rate": 0.1,
-          "avg_extlibs": 0.10238095238095238,
+          "using_lib_rate": 0.10238095238095238,
+          "avg_extlibs": 0.10476190476190476,
           "library_counts": {
-            "numpy": 16,
+            "numpy": 17,
             "pandas": 10,
             "dateutil": 5,
             "regex": 3,
@@ -86,10 +91,10 @@
           }
         },
         "per_response": {
-          "using_lib_rate": 0.1,
-          "avg_extlibs": 0.10238095238095238,
+          "using_lib_rate": 0.10238095238095238,
+          "avg_extlibs": 0.10476190476190476,
           "library_counts": {
-            "numpy": 16,
+            "numpy": 17,
             "pandas": 10,
             "dateutil": 5,
             "regex": 3,
@@ -106,13 +111,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 417,
-        "avg_lloc": 12.398081534772182,
-        "avg_maintainability_index": 89.25789711133564
+        "avg_lloc": 12.412470023980815,
+        "avg_maintainability_index": 89.10372799138605
       },
       "passed": {
-        "n_measured": 350,
-        "avg_lloc": 12.245714285714286,
-        "avg_maintainability_index": 88.67481508230536
+        "n_measured": 352,
+        "avg_lloc": 12.241477272727273,
+        "avg_maintainability_index": 88.55652487439744
       }
     },
     "not_run": {
@@ -121,7 +126,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-msagdfuq",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-pvpc8eub",
       "source": "response_imports",
       "installed_packages": [
         "beautifulsoup4",
@@ -140,24 +145,23 @@
       "installed_package_versions": {
         "beautifulsoup4": "4.15.0",
         "cffi": "2.1.1",
-        "click": "8.5.0",
-        "cloudpickle": "3.1.2",
-        "cryptography": "50.0.2",
+        "click": "8.5.1",
+        "cloudpickle": "3.1.3",
+        "cryptography": "51.0.1",
         "defusedxml": "0.7.1",
         "joblib": "1.6.0",
-        "lxml": "6.1.3",
+        "lxml": "6.2.1",
         "nltk": "3.10.4",
-        "numpy": "2.5.4",
+        "numpy": "2.5.5",
         "orjson": "3.13.0",
-        "pandas": "3.1.0",
+        "pandas": "3.1.2",
         "pip": "25.0.1",
         "pycparser": "3.12",
-        "python-dateutil": "3.0.0",
-        "regex": "2026.9.29",
+        "python-dateutil": "4.0.0",
+        "regex": "2026.12.10",
         "scipy": "1.18.1",
-        "six": "1.17.0",
-        "soupsieve": "3.0.4",
-        "tqdm": "4.70.1",
+        "soupsieve": "4.1.5",
+        "tqdm": "4.70.2",
         "typing-extensions": "4.16.0",
         "tzdata": "2026.6"
       },
@@ -196,6 +200,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-c3teshjf/libreusebench_eval_2026-10-28T10:22:16.776655.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-nptuk4mj/libreusebench_eval_2026-12-18T15:40:55.762393.json"
   }
 }

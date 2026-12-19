@@ -23,7 +23,11 @@
       "n_samples": 5
     },
     "debug": false,
-    "rescored": "2026-10-22: re-scored locally from these generations after the scorer was fixed to run the code block defining the function, not just the longest block"
+    "rescored": {
+      "date": "2026-12-18T21:20:16",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
+    }
   },
   "analysis": {
     "task": "humaneval",
@@ -55,7 +59,7 @@
       ],
       "install_failed": [],
       "distributions": {
-        "numpy": "2.5.4",
+        "numpy": "2.5.5",
         "pip": "25.0.1"
       }
     }

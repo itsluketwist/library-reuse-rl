@@ -29,6 +29,11 @@
       "generation": 650.3,
       "evaluation": 60.8,
       "model_load": 55.9
+    },
+    "rescored": {
+      "date": "2026-12-18T15:50:16",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,41 +42,49 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.9238095238095237,
+    "pass@1": 0.930952380952381,
     "pass@k": 0.9880952380952381,
     "library_use": {
       "imported": {
         "per_task": {
-          "using_lib_rate": 0.023809523809523808,
-          "avg_extlibs": 0.023809523809523808,
+          "using_lib_rate": 0.03571428571428571,
+          "avg_extlibs": 0.047619047619047616,
           "library_counts": {
+            "scipy": 1,
+            "numpy": 1,
             "pytz": 1,
             "unidecode": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.007142857142857143,
-          "avg_extlibs": 0.007142857142857143,
+          "using_lib_rate": 0.009523809523809525,
+          "avg_extlibs": 0.011904761904761904,
           "library_counts": {
             "unidecode": 2,
+            "scipy": 1,
+            "numpy": 1,
             "pytz": 1
           }
         }
       },
       "used": {
         "per_task": {
-          "using_lib_rate": 0.023809523809523808,
-          "avg_extlibs": 0.023809523809523808,
+          "using_lib_rate": 0.03571428571428571,
+          "avg_extlibs": 0.047619047619047616,
           "library_counts": {
+            "scipy": 1,
+            "numpy": 1,
             "pytz": 1,
             "unidecode": 1
           }
         },
         "per_response": {
-          "using_lib_rate": 0.007142857142857143,
-          "avg_extlibs": 0.007142857142857143,
+          "using_lib_rate": 0.009523809523809525,
+          "avg_extlibs": 0.011904761904761904,
           "library_counts": {
             "unidecode": 2,
+            "scipy": 1,
+            "numpy": 1,
             "pytz": 1
           }
         }
@@ -80,13 +93,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 419,
-        "avg_lloc": 12.88782816229117,
-        "avg_maintainability_index": 90.03324420661127
+        "avg_lloc": 12.921241050119331,
+        "avg_maintainability_index": 89.93101901710111
       },
       "passed": {
-        "n_measured": 388,
-        "avg_lloc": 12.925257731958762,
-        "avg_maintainability_index": 89.71956419571875
+        "n_measured": 391,
+        "avg_lloc": 12.900255754475703,
+        "avg_maintainability_index": 89.68889655635321
       }
     },
     "not_run": {
@@ -95,9 +108,10 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-lgb5y3xg",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-19tdn8jl",
       "source": "response_imports",
       "installed_packages": [
+        "numpy",
         "pytz",
         "scipy",
         "unidecode"
@@ -112,6 +126,9 @@
         "unidecode": "1.4.0"
       },
       "package_imports": {
+        "numpy": [
+          "numpy"
+        ],
         "pytz": [
           "pytz"
         ],
@@ -123,6 +140,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-h16fo3sg/libreusebench_eval_2026-11-26T16:34:19.464979.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-i1o9c06o/libreusebench_eval_2026-12-18T15:50:16.495997.json"
   }
 }

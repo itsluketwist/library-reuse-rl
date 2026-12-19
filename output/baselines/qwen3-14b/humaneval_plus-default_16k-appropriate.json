@@ -29,33 +29,38 @@
       "generation": 865.4,
       "evaluation": 366.7,
       "model_load": 55.9
+    },
+    "rescored": {
+      "date": "2026-12-18T15:20:14",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
     "task": "humaneval",
     "n_total": 820,
     "n_tasks": 164,
-    "n_passed": 745,
-    "pass@1": 0.9085365853658537,
+    "n_passed": 744,
+    "pass@1": 0.9073170731707317,
     "pass@5": 0.9573170731707317,
     "n_no_code": 4,
     "n_overflow": 6,
-    "using_lib_rate": 0.024390243902439025,
-    "avg_extlibs": 0.024390243902439025,
+    "using_lib_rate": 0.03048780487804878,
+    "avg_extlibs": 0.03048780487804878,
     "library_counts": {
-      "sympy": 11,
+      "sympy": 16,
       "numpy": 9
     },
     "code_metrics": {
       "all": {
         "n_measured": 816,
-        "avg_lloc": 8.768382352941176,
-        "avg_maintainability_index": 82.17752258210508
+        "avg_lloc": 8.709558823529411,
+        "avg_maintainability_index": 82.28949215366883
       },
       "passed": {
-        "n_measured": 745,
-        "avg_lloc": 8.60268456375839,
-        "avg_maintainability_index": 81.97351822223474
+        "n_measured": 744,
+        "avg_lloc": 8.551075268817204,
+        "avg_maintainability_index": 82.06033790915718
       }
     },
     "environment": {

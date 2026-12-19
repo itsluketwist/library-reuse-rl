@@ -23,25 +23,30 @@
       "enable_thinking": true,
       "n_samples": 5
     },
-    "debug": false
+    "debug": false,
+    "rescored": {
+      "date": "2026-12-18T15:09:02",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
+    }
   },
   "analysis": {
     "task": "humaneval",
     "n_total": 820,
     "n_tasks": 164,
-    "n_passed": 613,
-    "pass@1": 0.7475609756097561,
+    "n_passed": 611,
+    "pass@1": 0.7451219512195122,
     "pass@5": 0.8963414634146342,
     "n_no_code": 5,
     "n_overflow": 5,
-    "using_lib_rate": 0.2646341463414634,
-    "avg_extlibs": 0.2646341463414634,
+    "using_lib_rate": 0.26951219512195124,
+    "avg_extlibs": 0.26951219512195124,
     "library_counts": {
-      "numpy": 124,
-      "sympy": 71,
+      "numpy": 126,
+      "sympy": 72,
       "roman": 5,
+      "bitstring": 3,
       "regex": 2,
-      "bitstring": 2,
       "bitarray": 1,
       "more_itertools": 1,
       "requests": 1,
@@ -59,13 +64,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 815,
-        "avg_lloc": 8.771779141104295,
-        "avg_maintainability_index": 86.37364287926945
+        "avg_lloc": 8.769325153374233,
+        "avg_maintainability_index": 86.43033494420266
       },
       "passed": {
-        "n_measured": 613,
-        "avg_lloc": 8.541598694942904,
-        "avg_maintainability_index": 85.8577730815396
+        "n_measured": 611,
+        "avg_lloc": 8.548281505728314,
+        "avg_maintainability_index": 85.88710136154556
       }
     },
     "environment": {
@@ -93,37 +98,36 @@
         "set"
       ],
       "distributions": {
-        "bitarray": "3.12.3",
+        "bitarray": "3.13.0",
         "bitstring": "5.0.0",
-        "certifi": "2026.10.23",
-        "charset-normalizer": "3.5.2",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
         "docopt": "0.6.2",
         "gmpy2": "2.3.2",
-        "idna": "3.20",
+        "idna": "3.22",
         "inflect": "7.6.0",
         "jaraco.functools": "4.6.0",
         "more-itertools": "11.2.1",
         "mpmath": "1.3.0",
         "num2words": "0.5.14",
         "numexpr": "2.14.2",
-        "numpy": "2.5.4",
+        "numpy": "2.5.5",
         "palindrome": "1.0.0",
-        "pandas": "3.1.0",
+        "pandas": "3.1.2",
         "pip": "25.0.1",
-        "python-dateutil": "3.0.0",
-        "regex": "2026.9.29",
+        "python-dateutil": "4.0.0",
+        "regex": "2026.12.10",
         "requests": "2.34.2",
-        "roman": "5.2",
+        "roman": "5.3.post0",
         "scipy": "1.18.1",
-        "six": "1.17.0",
         "sorted": "0.1.0",
         "sortedcontainers": "2.4.0",
         "sympy": "1.14.0",
         "tibs": "2.0.2",
-        "typeguard": "4.6.0",
+        "typeguard": "4.7.0",
         "typing-extensions": "4.16.0",
         "tzdata": "2026.6",
-        "urllib3": "2.8.0"
+        "urllib3": "2.8.1"
       }
     }
   }

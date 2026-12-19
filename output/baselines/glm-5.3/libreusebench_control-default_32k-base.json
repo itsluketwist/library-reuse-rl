@@ -29,6 +29,11 @@
       "generation": 159.8,
       "evaluation": 17.6,
       "model_load": null
+    },
+    "rescored": {
+      "date": "2026-12-18T16:23:55",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,7 +42,7 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.9690476190476192,
+    "pass@1": 0.980952380952381,
     "pass@k": 1.0,
     "library_use": {
       "imported": {
@@ -67,14 +72,14 @@
     },
     "code_metrics": {
       "all": {
-        "n_measured": 417,
-        "avg_lloc": 12.673860911270983,
-        "avg_maintainability_index": 89.60164268746614
+        "n_measured": 419,
+        "avg_lloc": 12.675417661097852,
+        "avg_maintainability_index": 89.40822472616453
       },
       "passed": {
-        "n_measured": 407,
-        "avg_lloc": 12.420147420147421,
-        "avg_maintainability_index": 89.58232755758938
+        "n_measured": 412,
+        "avg_lloc": 12.351941747572816,
+        "avg_maintainability_index": 89.5188461600031
       }
     },
     "not_run": {
@@ -83,7 +88,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/home/shuyinouyang/research/pythonProject/library-reuse-rl/.libreuseeval-venvs/libreusebench-env-uk6w9m8t",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-ipfm_apa",
       "source": "response_imports",
       "installed_packages": [],
       "install_failed": [],
@@ -93,6 +98,6 @@
       },
       "package_imports": {}
     },
-    "results_file": "/tmp/libreusebench-eval-9bxsd_54/libreusebench_eval_2026-12-01T21:16:57.332321.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-i3qwdmtq/libreusebench_eval_2026-12-18T16:23:55.455797.json"
   }
 }

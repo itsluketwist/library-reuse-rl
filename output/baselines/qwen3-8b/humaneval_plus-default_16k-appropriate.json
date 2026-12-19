@@ -23,7 +23,12 @@
       "enable_thinking": true,
       "n_samples": 5
     },
-    "debug": false
+    "debug": false,
+    "rescored": {
+      "date": "2026-12-18T15:16:54",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
+    }
   },
   "analysis": {
     "task": "humaneval",
@@ -34,22 +39,22 @@
     "pass@5": 0.9451219512195121,
     "n_no_code": 3,
     "n_overflow": 2,
-    "using_lib_rate": 0.007317073170731708,
-    "avg_extlibs": 0.007317073170731708,
+    "using_lib_rate": 0.012195121951219513,
+    "avg_extlibs": 0.012195121951219513,
     "library_counts": {
-      "sympy": 4,
+      "sympy": 8,
       "numpy": 2
     },
     "code_metrics": {
       "all": {
         "n_measured": 817,
-        "avg_lloc": 9.02203182374541,
-        "avg_maintainability_index": 79.617264836398
+        "avg_lloc": 8.998776009791921,
+        "avg_maintainability_index": 79.69943385607576
       },
       "passed": {
         "n_measured": 745,
-        "avg_lloc": 8.85503355704698,
-        "avg_maintainability_index": 79.29470001453734
+        "avg_lloc": 8.834899328859061,
+        "avg_maintainability_index": 79.34338907686983
       }
     },
     "environment": {
@@ -60,7 +65,7 @@
       "install_failed": [],
       "distributions": {
         "mpmath": "1.3.0",
-        "numpy": "2.5.4",
+        "numpy": "2.5.5",
         "pip": "25.0.1",
         "sympy": "1.14.0"
       }
