@@ -29,6 +29,11 @@
       "generation": 292.5,
       "evaluation": 78.7,
       "model_load": 67.0
+    },
+    "rescored": {
+      "date": "2026-12-18T16:21:42",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -115,7 +120,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-q3crxw7l",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-om2cw3v0",
       "source": "response_imports",
       "installed_packages": [
         "cryptography",
@@ -130,11 +135,11 @@
       "task_packages": [],
       "installed_package_versions": {
         "cffi": "2.1.1",
-        "cryptography": "50.0.2",
+        "cryptography": "51.0.1",
         "lxml": "6.2.1",
         "numpy": "2.5.5",
         "pandas": "3.1.2",
-        "passlib": "1.9.5",
+        "passlib": "1.9.6",
         "pip": "25.0.1",
         "pycparser": "3.12",
         "python-dateutil": "4.0.0",
@@ -165,6 +170,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-hi4kxbgq/libreusebench_eval_2026-11-30T21:18:39.325280.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-9yfh6t04/libreusebench_eval_2026-12-18T16:21:42.045913.json"
   }
 }
