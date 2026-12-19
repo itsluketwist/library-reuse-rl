@@ -29,6 +29,11 @@
       "generation": 286.1,
       "evaluation": 120.5,
       "model_load": 53.6
+    },
+    "rescored": {
+      "date": "2026-12-18T16:18:32",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -58,12 +63,12 @@
             "validators": 1,
             "dateparser": 1,
             "lit": 1,
-            "parso": 1,
             "asttokens": 1,
+            "parso": 1,
             "jmespath": 1,
-            "cryptography": 1,
-            "pbkdf2": 1,
             "passlib": 1,
+            "pbkdf2": 1,
+            "cryptography": 1,
             "unidecode": 1,
             "lxml": 1
           }
@@ -114,12 +119,12 @@
             "validators": 1,
             "dateparser": 1,
             "lit": 1,
-            "parso": 1,
             "asttokens": 1,
+            "parso": 1,
             "jmespath": 1,
-            "cryptography": 1,
-            "pbkdf2": 1,
             "passlib": 1,
+            "pbkdf2": 1,
+            "cryptography": 1,
             "unidecode": 1,
             "lxml": 1
           }
@@ -171,7 +176,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-rnev9yon",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-r8h18ivg",
       "source": "response_imports",
       "installed_packages": [
         "asttokens",
@@ -203,37 +208,37 @@
         "cffi": "2.1.1",
         "click": "8.5.1",
         "cloudpickle": "3.1.3",
-        "cryptography": "50.0.2",
+        "cryptography": "51.0.1",
         "dateparser": "1.5.1",
         "defusedxml": "0.7.1",
         "dnspython": "2.9.2",
         "email-validator": "2.4.0",
-        "filelock": "4.3.2",
-        "idna": "3.20",
+        "filelock": "4.6.2",
+        "idna": "3.22",
         "jmespath": "1.1.0",
         "joblib": "1.6.0",
-        "lit": "23.1.6",
+        "lit": "23.1.8",
         "lxml": "6.2.1",
         "netaddr": "1.3.0",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
         "pandas": "3.1.2",
-        "parso": "0.8.7",
-        "passlib": "1.9.5",
+        "parso": "0.8.8",
+        "passlib": "1.9.6",
         "pbkdf2": "1.3",
         "pip": "25.0.1",
-        "platformdirs": "4.14.9",
+        "platformdirs": "4.16.0",
         "pycparser": "3.12",
         "python-dateutil": "4.0.0",
         "pytz": "2026.6",
-        "regex": "2026.11.30",
+        "regex": "2026.12.10",
         "scipy": "1.18.1",
         "simplejson": "4.3.0",
-        "tqdm": "4.70.1",
+        "tqdm": "4.70.2",
         "tzdata": "2026.6",
         "tzlocal": "5.4.5",
         "unidecode": "1.4.0",
-        "uritools": "7.0.1",
+        "uritools": "7.0.3",
         "urlextract": "1.10.0",
         "validate-email": "1.3",
         "validators": "0.36.0"
@@ -304,6 +309,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-bxn5sfjt/libreusebench_eval_2026-12-01T04:00:00.604668.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-v6ljcqpp/libreusebench_eval_2026-12-18T16:18:32.435991.json"
   }
 }
