@@ -29,6 +29,11 @@
       "generation": 462.3,
       "evaluation": 48.6,
       "model_load": 54.3
+    },
+    "rescored": {
+      "date": "2026-12-18T15:52:25",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,7 +42,7 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.8333333333333334,
+    "pass@1": 0.8380952380952381,
     "pass@k": 0.9404761904761905,
     "library_use": {
       "imported": {
@@ -75,14 +80,14 @@
     },
     "code_metrics": {
       "all": {
-        "n_measured": 413,
-        "avg_lloc": 13.532687651331718,
-        "avg_maintainability_index": 86.31655118047699
+        "n_measured": 414,
+        "avg_lloc": 13.53623188405797,
+        "avg_maintainability_index": 86.24557960736992
       },
       "passed": {
-        "n_measured": 350,
-        "avg_lloc": 13.185714285714285,
-        "avg_maintainability_index": 87.094377040296
+        "n_measured": 352,
+        "avg_lloc": 13.159090909090908,
+        "avg_maintainability_index": 87.04535876141405
       }
     },
     "not_run": {
@@ -91,7 +96,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-s1cs71kg",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-r4_jhvhn",
       "source": "response_imports",
       "installed_packages": [
         "cryptography"
@@ -100,7 +105,7 @@
       "task_packages": [],
       "installed_package_versions": {
         "cffi": "2.1.1",
-        "cryptography": "50.0.2",
+        "cryptography": "51.0.1",
         "pip": "25.0.1",
         "pycparser": "3.12"
       },
@@ -110,6 +115,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-vs0quj_6/libreusebench_eval_2026-11-29T07:49:36.878675.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-gv_rhaxd/libreusebench_eval_2026-12-18T15:52:25.780267.json"
   }
 }

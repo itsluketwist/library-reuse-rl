@@ -29,6 +29,11 @@
       "generation": 524.7,
       "evaluation": 296.5,
       "model_load": 70.6
+    },
+    "rescored": {
+      "date": "2026-12-18T15:35:16",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
