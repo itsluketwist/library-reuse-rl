@@ -32,6 +32,11 @@
       "generation": 3752.9,
       "evaluation": 93.9,
       "model_load": 69.8
+    },
+    "rescored": {
+      "date": "2026-12-18T14:54:23",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -86,7 +91,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-o129lp_o",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-3fplopx7",
       "source": "response_imports",
       "installed_packages": [],
       "install_failed": [],
@@ -96,6 +101,6 @@
       },
       "package_imports": {}
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-2fz6s14j/libreusebench_eval_2026-12-02T05:41:25.212245.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-5w1nzaos/libreusebench_eval_2026-12-18T14:54:22.911764.json"
   }
 }

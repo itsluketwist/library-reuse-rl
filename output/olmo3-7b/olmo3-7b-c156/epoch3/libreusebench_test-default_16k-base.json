@@ -29,6 +29,11 @@
       "generation": 5968.9,
       "evaluation": 279.7,
       "model_load": 70.9
+    },
+    "rescored": {
+      "date": "2026-12-18T13:06:35",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,8 +42,8 @@
     "n_tasks": 216,
     "n_responses": 1080,
     "k": 5,
-    "pass@1": 0.6638888888888889,
-    "pass@k": 0.875,
+    "pass@1": 0.6666666666666666,
+    "pass@k": 0.8796296296296297,
     "library_use": {
       "imported": {
         "per_task": {
@@ -57,16 +62,16 @@
           }
         },
         "per_response": {
-          "using_lib_rate": 0.2722222222222222,
-          "avg_extlibs": 0.33055555555555555,
+          "using_lib_rate": 0.2740740740740741,
+          "avg_extlibs": 0.3333333333333333,
           "library_counts": {
-            "numpy": 187,
+            "numpy": 188,
             "bs4": 54,
-            "sklearn": 52,
+            "sklearn": 53,
             "scipy": 28,
             "dateutil": 11,
             "pandas": 10,
-            "pytz": 9,
+            "pytz": 10,
             "yaml": 5,
             "lines": 1
           }
@@ -88,16 +93,16 @@
           }
         },
         "per_response": {
-          "using_lib_rate": 0.27037037037037037,
-          "avg_extlibs": 0.32592592592592595,
+          "using_lib_rate": 0.2722222222222222,
+          "avg_extlibs": 0.3287037037037037,
           "library_counts": {
-            "numpy": 184,
+            "numpy": 185,
             "bs4": 54,
-            "sklearn": 51,
+            "sklearn": 52,
             "scipy": 28,
             "dateutil": 11,
             "pandas": 10,
-            "pytz": 9,
+            "pytz": 10,
             "yaml": 5
           }
         }
@@ -105,14 +110,14 @@
     },
     "code_metrics": {
       "all": {
-        "n_measured": 1018,
-        "avg_lloc": 25.12082514734774,
-        "avg_maintainability_index": 72.12728735921466
+        "n_measured": 1021,
+        "avg_lloc": 25.103819784524976,
+        "avg_maintainability_index": 72.16468544571882
       },
       "passed": {
-        "n_measured": 717,
-        "avg_lloc": 24.23988842398884,
-        "avg_maintainability_index": 71.01391813844612
+        "n_measured": 720,
+        "avg_lloc": 24.23472222222222,
+        "avg_maintainability_index": 71.0982822672302
       }
     },
     "not_run": {
@@ -124,24 +129,24 @@
       "tiers": {
         "low": {
           "n_tasks": 58,
-          "pass@1": 0.7655172413793103,
-          "library_use": 0.1310344827586207
+          "pass@1": 0.7689655172413793,
+          "library_use": 0.13448275862068965
         },
         "medium": {
           "n_tasks": 106,
-          "pass@1": 0.6905660377358491,
+          "pass@1": 0.6943396226415094,
           "library_use": 0.21320754716981133
         },
         "high": {
           "n_tasks": 52,
           "pass@1": 0.49615384615384617,
-          "library_use": 0.5423076923076923
+          "library_use": 0.5461538461538461
         }
       },
-      "high_value_library_use": 0.5423076923076923
+      "high_value_library_use": 0.5461538461538461
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-dd2i0r5p",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-adj_55u2",
       "source": "response_imports",
       "installed_packages": [
         "PyYAML",
@@ -212,12 +217,12 @@
         "interface-meta": "2.0.1",
         "joblib": "1.6.0",
         "kiwisolver": "1.5.1",
-        "levenshtein": "0.27.6",
+        "levenshtein": "0.28.0",
         "lines": "0.1.0a0",
         "lxml": "6.2.1",
         "matplotlib": "3.11.2",
         "mpmath": "1.3.0",
-        "narwhals": "2.30.0",
+        "narwhals": "2.31.0",
         "natsort": "8.4.0",
         "nltk": "3.10.4",
         "numpy": "2.5.5",
@@ -232,28 +237,28 @@
         "pyasn1": "0.6.5",
         "pygments": "2.21.0",
         "pylev": "1.4.0",
-        "pyparsing": "3.3.3",
+        "pyparsing": "3.3.4",
         "pyquery": "2.1.0",
         "pytest": "9.2.0",
         "python-dateutil": "4.0.0",
         "pytz": "2026.6",
-        "pyyaml": "6.0.4",
-        "rapidfuzz": "3.14.7",
-        "regex": "2026.11.30",
+        "pyyaml": "6.0.5",
+        "rapidfuzz": "4.0.1",
+        "regex": "2026.12.10",
         "rsa": "4.9.1",
-        "scikit-learn": "1.9.1",
+        "scikit-learn": "1.10.0",
         "scipy": "1.18.1",
-        "soupsieve": "4.1.4",
+        "soupsieve": "4.1.5",
         "statsmodels": "0.15.0",
         "sympy": "1.14.0",
         "textblob": "0.20.1",
         "threadpoolctl": "3.8.0",
-        "tqdm": "4.70.1",
+        "tqdm": "4.70.2",
         "typing-extensions": "4.16.0",
         "tzdata": "2026.6",
-        "wcwidth": "0.9.5",
+        "wcwidth": "0.9.6",
         "wrapt": "2.5.2",
-        "xmltodict": "1.0.4"
+        "xmltodict": "1.1.1"
       },
       "package_imports": {
         "PyYAML": [
@@ -301,6 +306,6 @@
         "xmltodict": []
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-dapc3fv7/libreusebench_eval_2026-12-02T03:41:50.527381.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-4w3xsqm5/libreusebench_eval_2026-12-18T13:06:35.458814.json"
   }
 }
