@@ -29,6 +29,11 @@
       "generation": 976.7,
       "evaluation": 66.8,
       "model_load": 71.8
+    },
+    "rescored": {
+      "date": "2026-12-18T16:12:27",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -37,7 +42,7 @@
     "n_tasks": 84,
     "n_responses": 420,
     "k": 5,
-    "pass@1": 0.8214285714285714,
+    "pass@1": 0.8238095238095239,
     "pass@k": 0.9404761904761905,
     "library_use": {
       "imported": {
@@ -92,13 +97,13 @@
     "code_metrics": {
       "all": {
         "n_measured": 410,
-        "avg_lloc": 12.475609756097562,
-        "avg_maintainability_index": 83.51940661374827
+        "avg_lloc": 12.46829268292683,
+        "avg_maintainability_index": 83.41766215872579
       },
       "passed": {
-        "n_measured": 345,
-        "avg_lloc": 12.147826086956522,
-        "avg_maintainability_index": 83.35288051297636
+        "n_measured": 346,
+        "avg_lloc": 12.164739884393063,
+        "avg_maintainability_index": 83.28042933646715
       }
     },
     "not_run": {
@@ -107,7 +112,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-rgb5q6vj",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-297a0a9g",
       "source": "response_imports",
       "installed_packages": [
         "numpy",
@@ -122,7 +127,7 @@
         "numpy": "2.5.5",
         "pandas": "3.1.2",
         "pip": "25.0.1",
-        "pycryptodome": "4.7.0",
+        "pycryptodome": "4.8.0",
         "python-dateutil": "4.0.0",
         "scipy": "1.18.1",
         "tzdata": "2026.6",
@@ -146,6 +151,6 @@
         ]
       }
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-4bx6z2_s/libreusebench_eval_2026-12-03T02:16:50.240153.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-v7grqwjg/libreusebench_eval_2026-12-18T16:12:27.481024.json"
   }
 }
