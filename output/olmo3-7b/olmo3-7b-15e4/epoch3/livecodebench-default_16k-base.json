@@ -32,6 +32,11 @@
       "generation": 3813.1,
       "evaluation": 147.3,
       "model_load": 53.3
+    },
+    "rescored": {
+      "date": "2026-12-18T14:55:08",
+      "libreusebench_version": "0.4.0",
+      "lure_version": "0.3.1"
     }
   },
   "analysis": {
@@ -40,7 +45,7 @@
     "n_tasks": 87,
     "n_responses": 435,
     "k": 5,
-    "pass@1": 0.6505747126436782,
+    "pass@1": 0.6551724137931034,
     "pass@k": 0.7816091954022989,
     "library_use": {
       "imported": {
@@ -70,14 +75,14 @@
     },
     "code_metrics": {
       "all": {
-        "n_measured": 323,
-        "avg_lloc": 20.108359133126935,
-        "avg_maintainability_index": 70.38991323795315
+        "n_measured": 324,
+        "avg_lloc": 20.15740740740741,
+        "avg_maintainability_index": 70.38192367012373
       },
       "passed": {
-        "n_measured": 283,
-        "avg_lloc": 19.17314487632509,
-        "avg_maintainability_index": 70.71764789126847
+        "n_measured": 285,
+        "avg_lloc": 19.221052631578946,
+        "avg_maintainability_index": 70.65855491753015
       }
     },
     "not_run": {
@@ -86,7 +91,7 @@
       "responses": []
     },
     "environment": {
-      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-d9gzvukf",
+      "directory": "/lus/lfs1aip2/scratch/u6yb/twist.u6yb/libreuseeval-venvs/libreusebench-env-kjnfq5fu",
       "source": "response_imports",
       "installed_packages": [],
       "install_failed": [],
@@ -96,6 +101,6 @@
       },
       "package_imports": {}
     },
-    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-2c4blhp2/libreusebench_eval_2026-11-21T10:33:07.096849.json"
+    "results_file": "/scratch/u6yb/twist.u6yb/tmp/libreusebench-eval-pw9xz5oe/libreusebench_eval_2026-12-18T14:55:08.890318.json"
   }
 }
