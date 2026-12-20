@@ -72,6 +72,17 @@ lu-target:
   target_lib_imported: 0.5
   target_lib_used: 1.0
 
+# validity-only baseline: the chosen rewards' shaping terms with no library credit, so any
+# change in library use comes from rl on valid code alone, not from rewarding libraries.
+# the library components stay at 0 so their rates are still logged
+lu-validity:
+  correct_format: 0.25
+  passes_syntax_check: 0.25
+  external_lib_imported: 0
+  external_lib_used: 0
+  target_lib_imported: 0
+  target_lib_used: 0
+
 ###############################################################################
 #           ablations - qwen3-8b, results in output/04_shaping_ablation/       #
 ###############################################################################
