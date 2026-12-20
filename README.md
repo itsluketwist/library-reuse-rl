@@ -32,7 +32,7 @@ It contributes two things, both built and evaluated in this repository:
 
 In the paper, three 7-8B reasoning models (Qwen3-8B, OLMo-3-7B-Think and
 Seed-Coder-8B-Reasoning) are each trained with three rewards and two seeds. Training raises
-LibReuseBench library use (from 15.7% to 34-39% for Qwen3-8B, 2.2% to 28-33% for OLMo-3-7B
+LibReuseBench library use (from 15.8% to 36-40% for Qwen3-8B, 2.2% to 28-33% for OLMo-3-7B
 and 9.1% to about 81% for Seed-Coder), keeps correctness and general coding ability, and cuts
 generated tokens by 21-49%.
 
