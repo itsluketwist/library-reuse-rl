@@ -228,16 +228,15 @@ The import reward's profile is `lu-import-matched`: its shaping weights were mat
 other two after the first ablations. The ablation profiles are in the same file, each with
 its run id.
 
-The components are detected by [lure](reward/README.md), which also parses responses for
-every evaluator, so training and evaluation judge code and its libraries in the same way.
-Each weighted component is logged separately during training (e.g.
-`rewards/external_lib_used/mean`).
-
-The reward classes are in [`src/grpo/rewards/`](src/grpo/rewards/).
-- **To add a reward profile**, add an entry to `config/rewards.yaml` using existing component
-  names.
-- **To add a component**, add its name to `REWARD_COMPONENTS` and to the task's supported set,
-  judge it in the reward class's `components()`, and then use it in a profile.
+The reward is [lure](reward/README.md)'s `LibraryReward`, weighted by the profile, so
+training uses exactly the released package. Lure also parses responses for every evaluator,
+so training and evaluation judge code and its libraries in the same way. Lure's
+`create_trl_component_rewards` gives TRL one reward function per component, so each one is
+logged separately during training (e.g. `rewards/external_lib_used/mean`).
+- **To add a reward profile**, add an entry to `config/rewards.yaml` using lure's component
+  names (`lure.COMPONENTS`).
+- **To add a component**, add it to lure (`COMPONENTS` and `components_from_parsed` in
+  [`reward/lure/reward.py`](reward/lure/reward.py)), and then use it in a profile.
 
 ## *structure*
 
@@ -252,15 +251,15 @@ The reward classes are in [`src/grpo/rewards/`](src/grpo/rewards/).
 - [`config/`](config/) - the model registry, the training recipe, the reward profiles and the
   evaluation datasets.
 - [`src/`](src/) - the training (`run_grpo.py`, `grpo/`) and evaluation (`run_eval.py`,
-  `eval/`) code. `response/` runs and measures generated code, and `utils/` holds shared
+  `eval/`) code. `response/` measures generated code, and `utils/` holds shared
   helpers.
 - [`notebooks/`](notebooks/) - the paper's figures and tables at the top level, with
   `ablation/` and `analysis/` for the appendix and further analysis.
 - [`output/`](output/) - every evaluation result and training log, plus the paper figures in
   `figures/`. Checkpoints are too large for the repository.
 - [`scripts/`](scripts/) - Slurm launchers, install checks and result summaries.
-- [`setup/`](setup/) - a sandbox venv for an older stdin/stdout benchmark (`skywork_test`),
-  not used in the paper.
+- [`setup/`](setup/) - library lists an optional system prompt can name (see
+  `libraries_requirements_file` in `src/grpo/config.py`), not used in the paper.
 - [`tests/`](tests/) - unit tests, mirroring `src/`.
 
 ## *development*

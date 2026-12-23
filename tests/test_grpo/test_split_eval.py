@@ -1,22 +1,21 @@
 """Tests for the GPU-free parts of the in-training split eval."""
 
 import pytest
+from lure import LibraryReward
 
-from src.grpo.rewards import build_reward, load_reward_profile
 from src.grpo.split_eval import (
     judge_completion,
     split_eval_entries,
     summarise_split_eval,
 )
+from src.utils.config import load_yaml_config
 
 
 _EOS = 2
 
 # the import-only reward: library credit for any import, used or not
-_REWARD = build_reward(
-    "library_usage",
-    load_reward_profile("lu-import"),
-    eos_token_id=_EOS,
+_REWARD = LibraryReward(
+    weights=load_yaml_config(config_file="config/rewards.yaml", key="lu-import"),
 )
 
 _ROW = {"local_modules": [], "target_libs": ["numpy"]}
@@ -47,6 +46,7 @@ def test_judge_matches_the_training_reward():
     """An unused import earns full import-only reward, and its use is still recorded."""
     judgement = judge_completion(
         reward=_REWARD,
+        eos_token_id=_EOS,
         split="val",
         row=_ROW,
         text=_completion("import numpy\nprint(sum([1, 2]))"),
@@ -64,6 +64,7 @@ def test_judge_spots_a_cut_off_answer():
     """An answer that never reached the eos token was cut off, so loses correct_format."""
     judgement = judge_completion(
         reward=_REWARD,
+        eos_token_id=_EOS,
         split="test",
         row=_ROW,
         text=_completion("import numpy\nnumpy.sum([1])"),

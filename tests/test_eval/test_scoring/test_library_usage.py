@@ -14,8 +14,8 @@ def _multi_responses(*rows: list[str]) -> list[list[tuple[str, str, int | None]]
     """Give each row's sampled response texts a 'stop' stop-reason, and a token count of
     100 times the sample's position plus one (100, 200, ...) to tell the samples apart.
 
-    Each argument is one dataset row's list of sampled response texts (see
-    MULTI_SAMPLE_EVALUATORS - these evaluators score every sample, not just one).
+    Each argument is one dataset row's list of sampled response texts (every sample is
+    scored, not just one).
     """
     return [
         [(text, "stop", 100 * (i + 1)) for i, text in enumerate(row)] for row in rows

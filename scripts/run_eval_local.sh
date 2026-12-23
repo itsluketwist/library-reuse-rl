@@ -27,7 +27,6 @@ models=(
 )
 
 # comma-separated eval dataset names (config/eval_datasets.yaml)
-# product_choice is gitignored and must have been built locally.
 # LibReuseBench, test and control
 datasets="libreusebench_test,libreusebench_control"
 

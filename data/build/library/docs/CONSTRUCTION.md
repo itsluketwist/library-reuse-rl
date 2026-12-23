@@ -32,8 +32,8 @@ one offline LLM pass - no scraping, no seed dataset.
   since v4). One of the 2 is picked per task per mode, deterministically (seeded by `seed_task`
   and mode), rather than emitting both. The `function` mode has no template, only the claude
   wordings below.
-- **`repos/pytoolbox/`** (authored here) and the vendored `python-api` (shared with the amplify
-  pipeline) - two small real Python projects `repo`-mode tasks get framed inside. Each category
+- **`repos/pytoolbox/`** (authored here) and the vendored `python-api` (fetched by
+  `data/build/vendor_seed.py`) - two small real Python projects `repo`-mode tasks get framed inside. Each category
   picks one via `repo_hint`.
 
 ## The LLM layer (`augment.py`)

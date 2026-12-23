@@ -54,8 +54,8 @@ SEED = 42
 VAL_FRAC = 0.1
 TEST_FRAC = 0.1
 
-# reward-reference version recorded on every row so a reward stays reproducible (matches the
-# amplify allowlists version - both are regenerated together when the library surface changes)
+# reward-reference version recorded on every row (as allowlist_version) so a reward stays
+# reproducible
 VERSION = "2026-08"
 
 # how the dataset was constructed, stamped on every row. v1 was the deterministic template-only

@@ -40,7 +40,6 @@ def build_test_program(
 def score_humaneval(
     dataset: Iterable[dict],
     responses: list[list[tuple[str, str, int | None]]],
-    python_executable: str | None = None,
     environment_root: str | None = None,
     environment_cache_dir: str | None = None,
 ) -> tuple[dict, list[dict]]:
@@ -60,7 +59,6 @@ def score_humaneval(
     Returns the analysis (pass@1, pass@k for k = samples per task, library use, code size as
     LibReuseBench measures it, the venv's packages) and one result per response.
     """
-    del python_executable
     rows = list(dataset)
     # the pip packages the answers' code imports, as {package: {import names}}
     plan = plan_installs(

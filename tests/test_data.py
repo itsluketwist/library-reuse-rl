@@ -13,18 +13,19 @@ def _write_jsonl(path: Path, records: list[dict]) -> None:
             f.write(json.dumps(record) + "\n")
 
 
-def _make_skywork_record(prompt: str, inputs: list[str], outputs: list[str]) -> dict:
-    """Build a single skywork-format record, as produced by data/download_skywork.py."""
+def _make_library_record(prompt: str) -> dict:
+    """Build a single library-usage training record, with its reward-reference columns."""
     return {
+        "task_id": "LRRL/U0000",
         "prompt": prompt,
-        "ground_truth": {"inputs": inputs, "outputs": outputs},
-        "data_source": "test",
-        "source": "skywork_or1",
+        "task_type": "library_usage",
+        "local_modules": ["app"],
+        "target_libs": ["numpy"],
     }
 
 
 def _make_eval_record(prompt: str, inputs: list[str], outputs: list[str]) -> dict:
-    """Build a single flat stdin/stdout eval record."""
+    """Build a single flat eval record."""
     return {
         "prompt": prompt,
         "inputs": inputs,
@@ -40,11 +41,11 @@ class TestLoadTrainDataset:
         """Both train.jsonl and val.jsonl are loaded into their own DatasetDict split."""
         _write_jsonl(
             tmp_path / "train.jsonl",
-            [_make_skywork_record("train prompt", ["1\n"], ["1\n"])],
+            [_make_library_record("train prompt")],
         )
         _write_jsonl(
             tmp_path / "val.jsonl",
-            [_make_skywork_record("val prompt", ["2\n"], ["2\n"])],
+            [_make_library_record("val prompt")],
         )
 
         dataset = load_train_dataset(tmp_path, system_prompt=None)
@@ -58,11 +59,11 @@ class TestLoadTrainDataset:
         for split in ("train", "val"):
             _write_jsonl(
                 tmp_path / f"{split}.jsonl",
-                [_make_skywork_record(f"{split} prompt", ["1\n"], ["1\n"])],
+                [_make_library_record(f"{split} prompt")],
             )
         _write_jsonl(
             tmp_path / "test.jsonl",
-            [_make_skywork_record(f"test {i}", ["1\n"], ["1\n"]) for i in range(3)],
+            [_make_library_record(f"test {i}") for i in range(3)],
         )
 
         dataset = load_train_dataset(tmp_path, system_prompt=None, test_n=2)
@@ -70,34 +71,29 @@ class TestLoadTrainDataset:
         assert set(dataset.keys()) == {"train", "val", "test"}
         assert len(dataset["test"]) == 2
 
-    def test_flattens_ground_truth_into_top_level_inputs_and_expected_outputs(
-        self, tmp_path: Path
-    ):
-        """ground_truth.inputs/outputs are renamed to the columns evaluate_record reads."""
-        _write_jsonl(
-            tmp_path / "train.jsonl",
-            [_make_skywork_record("solve this", ["3\n4\n"], ["7\n"])],
-        )
-        _write_jsonl(
-            tmp_path / "val.jsonl",
-            [_make_skywork_record("val prompt", ["1\n"], ["1\n"])],
-        )
+    def test_passes_reward_reference_columns_through(self, tmp_path: Path):
+        """The reward's reference columns survive for the reward to read."""
+        for split in ("train", "val"):
+            _write_jsonl(
+                tmp_path / f"{split}.jsonl",
+                [_make_library_record(f"{split} prompt")],
+            )
 
         dataset = load_train_dataset(tmp_path, system_prompt=None)
         example = dataset["train"][0]
 
-        assert example["inputs"] == ["3\n4\n"]
-        assert example["expected_outputs"] == ["7\n"]
+        assert example["local_modules"] == ["app"]
+        assert example["target_libs"] == ["numpy"]
 
     def test_builds_chat_messages_prompt_without_system_prompt(self, tmp_path: Path):
         """With no system_prompt, the prompt is just a single user message."""
         _write_jsonl(
             tmp_path / "train.jsonl",
-            [_make_skywork_record("solve this", ["1\n"], ["1\n"])],
+            [_make_library_record("solve this")],
         )
         _write_jsonl(
             tmp_path / "val.jsonl",
-            [_make_skywork_record("val prompt", ["1\n"], ["1\n"])],
+            [_make_library_record("val prompt")],
         )
 
         dataset = load_train_dataset(tmp_path, system_prompt=None)
@@ -109,11 +105,11 @@ class TestLoadTrainDataset:
         """With a system_prompt, it's prepended as its own message."""
         _write_jsonl(
             tmp_path / "train.jsonl",
-            [_make_skywork_record("solve this", ["1\n"], ["1\n"])],
+            [_make_library_record("solve this")],
         )
         _write_jsonl(
             tmp_path / "val.jsonl",
-            [_make_skywork_record("val prompt", ["1\n"], ["1\n"])],
+            [_make_library_record("val prompt")],
         )
 
         dataset = load_train_dataset(tmp_path, system_prompt="be helpful")
@@ -128,17 +124,11 @@ class TestLoadTrainDataset:
         """train_n/val_n cap each split to that many rows."""
         _write_jsonl(
             tmp_path / "train.jsonl",
-            [
-                _make_skywork_record(f"train prompt {i}", ["1\n"], ["1\n"])
-                for i in range(5)
-            ],
+            [_make_library_record(f"train prompt {i}") for i in range(5)],
         )
         _write_jsonl(
             tmp_path / "val.jsonl",
-            [
-                _make_skywork_record(f"val prompt {i}", ["1\n"], ["1\n"])
-                for i in range(5)
-            ],
+            [_make_library_record(f"val prompt {i}") for i in range(5)],
         )
 
         dataset = load_train_dataset(
@@ -155,11 +145,11 @@ class TestLoadTrainDataset:
         """A truncation larger than the split doesn't error, and keeps every row."""
         _write_jsonl(
             tmp_path / "train.jsonl",
-            [_make_skywork_record("train prompt", ["1\n"], ["1\n"])],
+            [_make_library_record("train prompt")],
         )
         _write_jsonl(
             tmp_path / "val.jsonl",
-            [_make_skywork_record("val prompt", ["1\n"], ["1\n"])],
+            [_make_library_record("val prompt")],
         )
 
         dataset = load_train_dataset(
@@ -171,44 +161,6 @@ class TestLoadTrainDataset:
 
         assert len(dataset["train"]) == 1
         assert len(dataset["val"]) == 1
-
-
-def _make_product_choice_record(prompt: str, allowlist: list[str]) -> dict:
-    """Build a product-choice-format record (no ground_truth, reward-reference columns)."""
-    return {
-        "prompt": prompt,
-        "task_type": "product_choice",
-        "category_id": "databases",
-        "allowlist": allowlist,
-        "diy_terms": ["json file"],
-        "source": "synthetic",
-    }
-
-
-class TestLoadTrainDatasetNewSchema:
-    """Tests for load_train_dataset on the new (no ground_truth) library-reuse schema."""
-
-    def test_builds_prompt_and_passes_reference_columns_through(self, tmp_path: Path):
-        """The prompt becomes chat messages and reward-reference columns are preserved."""
-        _write_jsonl(
-            tmp_path / "train.jsonl",
-            [_make_product_choice_record("what db should i use", ["postgresql"])],
-        )
-        _write_jsonl(
-            tmp_path / "val.jsonl",
-            [_make_product_choice_record("pick a database", ["mongodb"])],
-        )
-
-        dataset = load_train_dataset(tmp_path, system_prompt=None)
-        example = dataset["train"][0]
-
-        assert example["prompt"] == [
-            {"role": "user", "content": "what db should i use"}
-        ]
-        # reward-reference columns survive for the reward function to read
-        assert example["allowlist"] == ["postgresql"]
-        assert example["diy_terms"] == ["json file"]
-        assert example["task_type"] == "product_choice"
 
 
 def _make_libreusebench_record(

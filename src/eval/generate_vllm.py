@@ -31,7 +31,7 @@ def generate_vllm_responses(
     config/training.yaml); temperature 0 is vllm's greedy-decoding convention.
     `decoding_settings["n_samples"]` (default 1) sets how many completions vllm samples
     per prompt - e.g. for LibReuseBench's pass@k or library-usage's per-response reuse
-    statistics (see src/eval/scoring's MULTI_SAMPLE_EVALUATORS); its `enable_thinking`
+    statistics (every scorer in src/eval/scoring scores each sample); its `enable_thinking`
     drives the chat template's reasoning mode.
 
     vllm handles chat templating, batching, and scheduling internally, and returns

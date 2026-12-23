@@ -10,8 +10,7 @@ as src/grpo/checkpoints.py is.
 
 from typing import Any
 
-from src.grpo.rewards import LibraryReward
-from src.response.stop_reason import stop_reason_from_tokens
+from lure import LibraryReward, stop_reason_from_tokens
 
 
 def split_eval_entries(
@@ -40,6 +39,7 @@ def split_eval_entries(
 
 def judge_completion(
     reward: LibraryReward,
+    eos_token_id: int | None,
     split: str,
     row: dict[str, Any],
     text: str,
@@ -49,13 +49,19 @@ def judge_completion(
     Judge one generated answer exactly as the training reward would, component by
     component.
 
-    The row gets the completion's token ids, as trl's reward functions do, so the stop
-    reason (and with it correct_format) is worked out the same way.
+    The stop reason (and with it correct_format) comes from the completion's token ids,
+    and the row's local_modules and target_libs columns are read, as in training.
 
     Returns the split, each component's verdict, the reward under the run's own weights,
     the answer's length in tokens, and whether it was cut off at the length limit.
     """
-    components = reward.components(text, {**row, "completion_ids": completion_ids})
+    stop_reason = stop_reason_from_tokens(completion_ids, eos_token_id)
+    components = reward.components(
+        text,
+        stop_reason=stop_reason,
+        local_modules=row.get("local_modules") or (),
+        target_libraries=row.get("target_libs") or (),
+    )
     return {
         "split": split,
         **components,
@@ -65,8 +71,7 @@ def judge_completion(
             if satisfied
         ),
         "length": len(completion_ids),
-        "truncated": stop_reason_from_tokens(completion_ids, reward.eos_token_id)
-        == "length",
+        "truncated": stop_reason == "length",
     }
 
 

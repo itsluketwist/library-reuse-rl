@@ -120,6 +120,33 @@ trainer = GRPOTrainer(
 If the reward was created with per-item dicts, each row's `item_id` is read from the dataset's
 `id` column (change it with `item_id_column=...`).
 
+#### Logging each component
+
+To see how often completions satisfy each component during training, split the reward into
+one function per component. TRL logs each one separately (e.g.
+`rewards/external_lib_used/mean`), weights them, and adds them up, so the total reward is
+unchanged:
+
+```python
+from lure import create_library_reward, create_trl_component_rewards
+from trl import GRPOConfig, GRPOTrainer
+
+reward_funcs, reward_weights = create_trl_component_rewards(
+    reward=create_library_reward(),
+    eos_token_id=tokenizer.eos_token_id,
+)
+trainer = GRPOTrainer(
+    model=model,
+    reward_funcs=reward_funcs,
+    args=GRPOConfig(reward_weights=reward_weights, ...),
+    train_dataset=dataset,
+    ...
+)
+```
+
+A component with weight 0 adds nothing to the reward but is still logged. Each batch is
+judged only once, however many components there are.
+
 ## Parsing responses
 
 `parse_response` exposes everything the reward is based on:

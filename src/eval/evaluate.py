@@ -19,7 +19,6 @@ from src.prompts import (
     PromptStyle,
     build_system_prompt,
 )
-from src.response.evaluate import resolve_eval_python
 from src.utils.io import load_jsonl, save_json, save_jsonl
 from src.utils.log import log, log_header, log_timer
 from src.utils.vllm_settings import VLLM_ADDITIONAL_CONFIG
@@ -184,10 +183,10 @@ def evaluate_model(
     `dataset_configs` and `output_paths` are keyed by dataset name (see
     config/eval_datasets.yaml); every dataset config names its file and evaluator. The
     model is loaded/connected once and reused across all of them.
-    For each dataset, generates a response per prompt and scores it the way that dataset's
-    task is verified - executing tested-implementation code, or the deterministic prose
-    pick / import classification for the new library-reuse splits (see score_dataset) -
-    then saves one record per prompt.
+    For each dataset, generates the responses for each prompt and scores them the way that
+    dataset's task is verified - lure's import analysis for the library-usage splits, or
+    running the tests for LibReuseBench and HumanEval+ (see score_dataset) - then saves
+    one record per prompt.
 
     `libraries_requirements_file` and `prompt_style` build the system prompt as training
     does (see build_system_prompt) - match these to the training recipe so the model is
@@ -216,12 +215,6 @@ def evaluate_model(
     system_prompt = build_system_prompt(libraries_requirements_file, style=prompt_style)
     # the prompt-engineering styles add a sentence to each task instead
     task_suffix = TASK_SUFFIXES.get(prompt_style)
-
-    # validate execution environments before loading a large model or generating anything.
-    for dataset_config in dataset_configs.values():
-        python_executable = dataset_config.get("python_executable")
-        if python_executable is not None:
-            resolve_eval_python(python_executable)
 
     # cap generation length for the debug smoke test (copy, don't mutate the shared dict)
     if debug:
@@ -265,7 +258,6 @@ def evaluate_model(
     for name, dataset_config in dataset_configs.items():
         dataset_file = dataset_config["path"]
         evaluator = dataset_config["evaluator"]
-        python_executable = dataset_config.get("python_executable")
         # the evaluator builds a disposable venv under this root per run and deletes it
         # afterwards, so concurrent eval jobs can never corrupt a shared one
         environment_root = dataset_config.get("environment_root")
@@ -347,16 +339,14 @@ def evaluate_model(
                 failed_datasets.append(name)
                 continue
 
-        # score the responses the way this dataset's task is verified (execution for the
-        # tested split, prose pick / import classification for the new splits); score_dataset
-        # takes care of which evaluators want every sample vs just the first
+        # score the responses the way this dataset's task is verified (import analysis for
+        # library usage, execution for LibReuseBench and HumanEval+)
         evaluation_start = time.monotonic()
         try:
             analysis, results = score_dataset(
                 dataset=dataset,
                 responses=responses,
                 evaluator=evaluator,
-                python_executable=python_executable,
                 environment_root=environment_root,
                 environment_cache_dir=environment_cache_dir,
             )
@@ -393,7 +383,6 @@ def evaluate_model(
                 "evaluator": evaluator,
                 # the lure version that parsed and scored every response
                 "lure_version": lure.__version__,
-                "python_executable": python_executable,
                 "environment_root": environment_root,
                 "environment_cache_dir": environment_cache_dir,
                 "model_dtype": None if api is not None else "auto",

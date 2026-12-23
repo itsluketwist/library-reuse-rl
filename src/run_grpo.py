@@ -6,20 +6,22 @@ import uuid
 from argparse import ArgumentParser
 from pathlib import Path
 
-from src.grpo.rewards import load_reward_profile
+from lure import LibraryReward
+
 from src.prompts import PromptStyle
 from src.utils.config import (
     DEBUG_MODELS_FILE,
     TRAINED_MODELS_FILE,
     load_full_yaml,
     load_model_settings,
+    load_yaml_config,
     register_model,
 )
 from src.utils.log import log, log_header, silence_library_warnings
 from src.utils.paths import training_run_dir
 
 
-# default seed, matching the convention in data/download_skywork.py
+# default seed for training runs
 DEFAULT_SEED = 42
 
 # tiny model (see config/models.yaml) used to smoke-test --debug runs
@@ -73,7 +75,7 @@ parser.add_argument(
     "-rp",
     "--reward-profile",
     type=str,
-    default="full",
+    default="lu-usage",
     help="Reward profile name within the rewards config file.",
 )
 
@@ -239,7 +241,7 @@ def generate_run_id(model: str) -> str:
 def run_grpo(
     model: str | None,
     dataset: str,
-    reward_profile: str = "full",
+    reward_profile: str = "lu-usage",
     rewards_config: str = "config/rewards.yaml",
     seed: int = DEFAULT_SEED,
     recipe_config: str = "config/training.yaml",
@@ -289,13 +291,15 @@ def run_grpo(
     from src.grpo.train_model import train_model_with_grpo
 
     model_settings = load_model_settings(model_key=model)
-    reward_weights = load_reward_profile(
-        profile=reward_profile, config_file=rewards_config
+    # the reward is lure's, weighted by the profile - lure rejects any unknown component
+    # name here, before training starts
+    reward = LibraryReward(
+        weights=load_yaml_config(config_file=rewards_config, key=reward_profile),
     )
     if is_main_process():
         log(f"Model path: {model_settings['base']}")
         log(f"Dataset: {dataset}")
-        log(f"Reward profile '{reward_profile}': {reward_weights}")
+        log(f"Reward profile '{reward_profile}': {reward.weights}")
         log(f"Seed: {seed}")
         log(f"Recipe: {recipe_config}")
         log(f"Library prompt style: {library_prompt_style}")
@@ -320,7 +324,7 @@ def run_grpo(
         output_dir=output_path,
         metrics_dir=metrics_path,
         reward_profile=reward_profile,
-        reward_weights=reward_weights,
+        reward=reward,
         seed=seed,
         recipe_config=recipe_config,
         library_prompt_style=library_prompt_style,
