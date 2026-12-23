@@ -9,7 +9,6 @@ from libreusebench.evaluate import evaluate_responses as evaluate_lrb_responses
 def score_libreusebench(
     dataset: Iterable[dict],
     responses: list[list[tuple[str, str, int | None]]],
-    python_executable: str | None = None,
     environment_root: str | None = None,
     environment_cache_dir: str | None = None,
 ) -> tuple[dict, list[dict]]:
@@ -32,7 +31,6 @@ def score_libreusebench(
 
     Returns the official analysis and per-response results.
     """
-    del python_executable
     rows = list(dataset)
     response_texts = {
         row["task_id"]: [response for response, _stop_reason, _tokens in samples]

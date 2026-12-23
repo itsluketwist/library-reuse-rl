@@ -2,9 +2,8 @@
 
 Each context is a short stack summary (README head + dependency manifest + file tree) plus,
 for python repos, the `local_modules` the repo defines - the top-level import names the
-library-usage reward subtracts so importing the project's own code is never mistaken for
-reusing an external library (see src/grpo/rewards/library_usage.py). Shared by both the
-amplify and library build pipelines.
+library-usage reward (lure) subtracts so importing the project's own code is never mistaken
+for reusing an external library. Used by the library build pipeline.
 """
 
 from dataclasses import dataclass

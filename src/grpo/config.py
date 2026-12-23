@@ -17,7 +17,7 @@ class GRPOConfig(trl.GRPOConfig):
         metadata={
             "help": (
                 "Requirements file (see setup/requirements/) listing the libraries "
-                "available in the sandboxed eval environment. When set, the system "
+                "a system prompt can name. When set, the system "
                 "prompt lists them (worded per library_prompt_style, see "
                 "src/prompts.py) and it's appended to the output path as e.g. "
                 "'-libv1'. When null, no system prompt is used."

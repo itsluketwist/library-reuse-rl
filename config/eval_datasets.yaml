@@ -1,10 +1,6 @@
 # eval dataset config - every path is paired with an explicit scorer from
-# src/eval/scoring.py so similarly shaped datasets cannot be scored accidentally.
+# src/eval/scoring/ so similarly shaped datasets cannot be scored accidentally.
 
-skywork_test:
-  path: "data/train/skywork/test.jsonl"
-  evaluator: implement_tested
-  python_executable: ".venv-eval/bin/python"
 # regression test of general coding ability (built by data/build/download_eval.py): 164
 # function tasks, scored by running each task's check() on the answer's function, in a venv
 # built like LibReuseBench's (numpy for the tests, plus whatever the answers import)
@@ -23,12 +19,8 @@ livecodebench:
   evaluator: libreusebench
   environment_root: ".libreuseeval-venvs"
 
-# library-reuse held-out test splits (built by data/build/amplify/build.py and
-# data/build/library/build.py); scored by the prose pick / import classification rather than
-# execution (src/eval/scoring.py)
-product_choice:
-  path: "data/train/product_choice/test.jsonl"
-  evaluator: product_choice
+# the library-usage held-out test split (built by data/build/library/build.py); scored by
+# lure's import analysis rather than execution (src/eval/scoring/library_usage.py)
 library_usage:
   path: "data/train/library_usage/test.jsonl"
   evaluator: library_usage

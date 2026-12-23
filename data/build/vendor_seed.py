@@ -1,16 +1,14 @@
-"""Download the amplifying.ai "claude-code-picks" seed the amplify pipeline is built from.
+"""Download the test repos from amplifying.ai's "claude-code-picks" dataset.
 
 Source: https://github.com/amplifying-ai/claude-code-picks (the dataset behind
 https://amplifying.ai/research/claude-code-picks).
 
-The seed provides the amplify pipeline's raw material: the open-ended benchmark prompts, the
-per-category tool-frequency extractions (used to seed the allowlists), and four greenfield
-test repos used as prompt context. The library pipeline also reuses the vendored python-api
-repo as one of its repo contexts, so this stage is a shared prerequisite - run it first. The
-upstream repo ships no licence file, so we do not commit its content: this stage fetches it at
-build time into data/build/vendor/ (gitignored), pinned to a commit for reproducibility.
+The library pipeline uses the vendored python-api repo as one of its repo contexts, so run
+this first. The upstream repo ships no licence file, so we do not commit its content: this
+fetches it at build time into data/build/vendor/ (gitignored), pinned to a commit for
+reproducibility.
 
-Usage: python data/build/amplify/vendor_seed.py
+Usage: python data/build/vendor_seed.py
 """
 
 import io
@@ -25,13 +23,9 @@ REVISION = "60c74f9725f5347c9d628edbbf7d89d695b6c65d"
 
 REPO = "amplifying-ai/claude-code-picks"
 
-# only these top-level paths from the archive are kept - the prompts, the combined
-# extraction analysis, and the test repos we turn into prompt contexts
-KEEP_PREFIXES = (
-    "prompts/",
-    "results/combined-extracted.json",
-    "custom-repos/",
-)
+# only these top-level paths from the archive are kept - the test repos we turn into prompt
+# contexts
+KEEP_PREFIXES = ("custom-repos/",)
 
 
 def _archive_url() -> str:
@@ -87,7 +81,7 @@ def download_seed() -> None:
 
 
 def main() -> None:
-    """Download the amplify seed, then write a short provenance NOTICE."""
+    """Download the seed's test repos, then write a short provenance NOTICE."""
     VENDOR_DIR.mkdir(parents=True, exist_ok=True)
     download_seed()
 
@@ -95,7 +89,7 @@ def main() -> None:
     notice = (
         f"Seed data vendored from https://github.com/{REPO}\n"
         f"Pinned revision: {REVISION}\n"
-        "Fetched by data/build/amplify/vendor_seed.py; not committed to this repo.\n"
+        "Fetched by data/build/vendor_seed.py; not committed to this repo.\n"
         "See https://amplifying.ai/research/claude-code-picks for the accompanying study.\n"
     )
     (VENDOR_DIR / "NOTICE").write_text(notice)

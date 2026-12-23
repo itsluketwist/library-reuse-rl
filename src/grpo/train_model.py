@@ -28,6 +28,7 @@ import lure
 import torch
 import transformers
 from accelerate.utils import gather_object
+from lure import LibraryReward, create_trl_component_rewards
 from transformers import AutoTokenizer, Trainer, TrainerCallback, set_seed
 from transformers.trainer_callback import TrainerControl, TrainerState
 from transformers.training_args import TrainingArguments
@@ -42,12 +43,6 @@ from src.grpo.checkpoints import (
     prune_resume_state,
 )
 from src.grpo.config import GRPOConfig
-from src.grpo.rewards import (
-    LibraryReward,
-    build_reward,
-    build_reward_functions,
-    infer_reward_kind,
-)
 from src.grpo.split_eval import (
     judge_completion,
     split_eval_entries,
@@ -322,12 +317,14 @@ class SplitEvalCallback(TrainerCallback):
         self,
         trainer: GRPOTrainer,
         reward: LibraryReward,
+        eos_token_id: int | None,
         splits: dict[str, datasets.Dataset],
         eval_steps: int,
         n_samples: int,
     ) -> None:
         self.trainer = trainer
         self.reward = reward
+        self.eos_token_id = eos_token_id
         self.splits = {name: list(split) for name, split in splits.items()}
         self.eval_steps = eval_steps
         self.n_samples = n_samples
@@ -420,6 +417,7 @@ class SplitEvalCallback(TrainerCallback):
             judgements = [
                 judge_completion(
                     reward=self.reward,
+                    eos_token_id=self.eos_token_id,
                     split=split,
                     row=row,
                     text=text,
@@ -478,7 +476,7 @@ def train_model_with_grpo(
     output_dir: str | Path,
     metrics_dir: str | Path,
     reward_profile: str,
-    reward_weights: dict[str, float],
+    reward: LibraryReward,
     seed: int,
     recipe_config: str = "config/training.yaml",
     library_prompt_style: PromptStyle = "lib",
@@ -512,8 +510,9 @@ def train_model_with_grpo(
     libraries_requirements_file and the rollout decoding settings, comes from
     `recipe_config`.
 
-    `reward_profile` and `reward_weights` (see config/rewards.yaml) are recorded into
-    train_results.json, so the reward function stays recoverable from the metrics dir.
+    `reward` is lure's library-use reward, weighted by the `reward_profile` named in
+    config/rewards.yaml. The profile's name and weights are recorded into
+    train_results.json, so the reward stays recoverable from the metrics dir.
 
     If `debug` is set, the train/val splits are truncated to DEBUG_TRAIN_SAMPLES /
     DEBUG_VAL_SAMPLES rows for a quick end-to-end smoke test.
@@ -646,28 +645,6 @@ def train_model_with_grpo(
         test_n=DEBUG_VAL_SAMPLES if debug else None,
     )
 
-    ################
-    # select reward
-    ################
-    # require one task type across every split; otherwise one reward callable would score
-    # some rows with the wrong semantics.
-    reward_kinds: set[str] = set()
-    for split in dataset:
-        split_dataset = dataset[split]
-        if "task_type" not in split_dataset.column_names:
-            reward_kinds.add(infer_reward_kind({}))
-        else:
-            reward_kinds.update(split_dataset["task_type"])
-    if len(reward_kinds) != 1:
-        raise ValueError(
-            f"Training dataset must contain exactly one reward kind; found "
-            f"{sorted(reward_kinds)}."
-        )
-
-    # build_reward_functions also rejects profile components this task does not understand.
-    reward_kind = reward_kinds.pop()
-    logger.info(f"Reward kind: {reward_kind}")
-
     #################
     # Load tokenizer
     #################
@@ -679,12 +656,12 @@ def train_model_with_grpo(
     if training_args.chat_template is not None:
         tokenizer.chat_template = training_args.chat_template
 
-    # one reward function per component, so each is logged as its own rate during
-    # training and validation (see build_reward_functions)
-    reward_funcs, component_weights = build_reward_functions(
-        kind=reward_kind,
-        weights=reward_weights,
+    # lure splits the reward into one function per component, so trl logs each one's rate
+    # (eg. "rewards/external_lib_used/mean") and adds them up, weighted, into the reward
+    reward_funcs, component_weights = create_trl_component_rewards(
+        reward=reward,
         eos_token_id=tokenizer.eos_token_id,
+        target_libraries_column="target_libs",
     )
     training_args.reward_weights = component_weights
 
@@ -721,17 +698,14 @@ def train_model_with_grpo(
     if training_args.restart_after_save:
         trainer.add_callback(RestartAfterSaveCallback())
 
-    # score the val and test splits as training goes (see SplitEvalCallback), with a
-    # reward of its own so judging them never touches the training reward's batch cache
+    # score the val and test splits as training goes (see SplitEvalCallback). the reward
+    # keeps no state (the batch cache lives in the training functions), so it is shared
     if training_args.split_eval_steps:
         trainer.add_callback(
             SplitEvalCallback(
                 trainer=trainer,
-                reward=build_reward(
-                    kind=reward_kind,
-                    weights=reward_weights,
-                    eos_token_id=tokenizer.eos_token_id,
-                ),
+                reward=reward,
+                eos_token_id=tokenizer.eos_token_id,
                 splits={
                     split: dataset[split]
                     for split in ("val", "test")
@@ -778,8 +752,7 @@ def train_model_with_grpo(
     if trainer.is_world_process_zero():
         # added after log_metrics (which only formats scalars); save_json below writes
         # them into train_results.json regardless
-        metrics["reward_profile"] = {"name": reward_profile, "weights": reward_weights}
-        metrics["reward_kind"] = reward_kind
+        metrics["reward_profile"] = {"name": reward_profile, "weights": reward.weights}
         # the peak learning rate used, which a run can override (see --learning-rate)
         metrics["learning_rate"] = training_args.learning_rate
         # the lure version that parsed and scored every completion

@@ -1,34 +1,10 @@
-# reward config - named profiles, each mapping reward component names (see
-# REWARD_COMPONENTS in src/grpo/rewards/base.py) to the weight they contribute when
-# satisfied. a component left out of a profile never contributes for that profile.
+# reward config - named profiles, each mapping lure's reward component names (see
+# lure.COMPONENTS, in reward/lure/reward.py) to the weight they contribute when satisfied.
+# a component left out of a profile never contributes for that profile.
 
-full:
-  correct_format: 0.1
-  passes_syntax_check: 0.05
-  passed_tests: 1.0
-  internal_lib_imported: 0.05
-  external_lib_imported: 0.05
-  internal_lib_used: 0.05
-  external_lib_used: 0.05
-
-std:
-  correct_format: 0.1
-  passes_syntax_check: 0.1
-  passed_tests: 1.0
-  internal_lib_imported: 0.1
-  internal_lib_used: 0.1
-
-# product-choice task: reward naming an external tool over a roll-your-own answer.
-# verified by matching the prose pick against the category allowlist (no execution).
-product_choice:
-  correct_format: 0.1
-  names_external_lib: 1.0
-  mentions_external_lib: 0.3
-  avoids_diy: 0.2
-
-# library-usage task: reward reusing an external library in code, detected
-# programmatically from the imports (no execution). the target components only count
-# libraries in the row's target_libs (the libraries listed for its task category).
+# every profile rewards reusing an external library in code, detected programmatically
+# from the imports (no execution). the target components only count libraries in the
+# row's target_libs (the libraries listed for its task category).
 #
 # grpo compares rewards within each prompt's group of rollouts, so only the ratios between
 # weights matter, not the maximum. every profile lists all six components, so a

@@ -30,7 +30,7 @@ def _task_library_use(
     task_results: list[list[dict]],
 ) -> dict[str, Any]:
     """Per-task library-use stats: a task counts as using a library if any of its
-    sampled responses did (see MULTI_SAMPLE_EVALUATORS).
+    sampled responses did.
 
     Returns the same shape as _library_statistics, plus target-use rates.
     """
@@ -51,7 +51,6 @@ def _task_library_use(
 def score_library_usage(
     dataset: Iterable[dict],
     responses: list[list[tuple[str, str, int | None]]],
-    python_executable: str | None = None,
     environment_root: str | None = None,
     environment_cache_dir: str | None = None,
 ) -> tuple[dict, list[dict]]:
@@ -65,7 +64,7 @@ def score_library_usage(
 
     Returns the (analysis, results) pair.
     """
-    del python_executable, environment_root, environment_cache_dir
+    del environment_root, environment_cache_dir
     # each result is a heterogeneous record (strs, bools, lists, ...), so type as Any
     results: list[dict[str, Any]] = []
     task_results: list[list[dict]] = []

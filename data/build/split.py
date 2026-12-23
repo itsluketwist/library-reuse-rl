@@ -1,59 +1,14 @@
 """Shared train/val/test splits for the dataset builders.
 
-Each build script groups its rows by some key (category for the library-reuse splits, data
-source for skywork), then hands them here. Grouping keeps the val/test holdouts balanced
-across categories/sources rather than splitting everything together at random.
-
-`stratified_split` is the simple balanced split (used by skywork and product_choice).
-`split_disjoint_test` additionally holds out whole groups (e.g. tasks) for the test set, so the
+The library build groups its rows by category, then hands them here. Grouping keeps the
+val/test holdouts balanced across categories rather than splitting everything together at
+random. `split_disjoint_test` holds out whole groups (e.g. tasks) for the test set, so the
 library-usage test measures generalisation to unseen tasks while val stays in-distribution.
 """
 
 import random
 from collections import defaultdict
 from collections.abc import Callable
-
-
-def stratified_split(
-    rows: list[dict],
-    key: Callable[[dict], str],
-    val_frac: float,
-    seed: int = 42,
-    floor_holdout: bool = False,
-) -> tuple[list[dict], list[dict], list[dict]]:
-    """Split rows into train/val/test, stratified by `key`.
-
-    Each group is shuffled and contributes an equal-sized slice to val and test
-    (`val_frac` of the group each), with the remainder going to train. With `floor_holdout`
-    a group of at least three rows always yields at least one val/test row (so small but
-    non-trivial categories are still represented in both holdouts); tiny groups then go
-    entirely to train.
-
-    Returns the (train, val, test) row lists, each shuffled.
-    """
-    rng = random.Random(seed)
-
-    groups: dict[str, list[dict]] = {}
-    for row in rows:
-        groups.setdefault(key(row), []).append(row)
-
-    train, val, test = [], [], []
-    for group_key in sorted(groups):
-        group = groups[group_key][:]
-        rng.shuffle(group)
-
-        if floor_holdout:
-            holdout = max(1, round(len(group) * val_frac)) if len(group) >= 3 else 0
-        else:
-            holdout = round(len(group) * val_frac)
-
-        val += group[:holdout]
-        test += group[holdout : holdout * 2]
-        train += group[holdout * 2 :]
-
-    for split in (train, val, test):
-        rng.shuffle(split)
-    return train, val, test
 
 
 def assign_task_ids(

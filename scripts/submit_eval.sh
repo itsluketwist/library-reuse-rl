@@ -60,7 +60,7 @@ training_runs=(
 # log directory.
 
 # eval dataset names (config/eval_datasets.yaml). leave empty to evaluate every dataset in
-# that file. product_choice is gitignored and must have been built locally.
+# that file.
 datasets=(
     # "library_usage"
     # "library_usage_val"

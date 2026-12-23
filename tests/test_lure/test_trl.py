@@ -1,7 +1,14 @@
 """Tests for the TRL GRPOTrainer adapter."""
 
 import pytest
-from lure import create_library_reward, create_trl_reward, stop_reason_from_tokens
+from lure import (
+    COMPONENTS,
+    LibraryReward,
+    create_library_reward,
+    create_trl_component_rewards,
+    create_trl_reward,
+    stop_reason_from_tokens,
+)
 
 
 _EOS = 99
@@ -85,3 +92,66 @@ class TestCreateTrlReward:
         """TRL logs the reward under its name."""
         # getattr, since type checkers don't know a generic callable has a __name__
         assert getattr(create_trl_reward(), "__name__") == "library_reward"
+
+
+class TestCreateTrlComponentRewards:
+    """Tests for create_trl_component_rewards."""
+
+    def test_one_named_function_per_component(self):
+        """Each component gets a function named after it, with its own weight."""
+        functions, weights = create_trl_component_rewards(
+            reward=create_library_reward(target_lib_used=0.0),
+        )
+
+        assert [getattr(function, "__name__") for function in functions] == list(
+            COMPONENTS
+        )
+        assert weights == [0.25, 0.25, 0.5, 1.0, 0.0, 0.0]
+
+    def test_weighted_sum_matches_the_combined_reward(self):
+        """Weighting and adding the components gives create_trl_reward's total."""
+        reward = create_library_reward(target_lib_imported=0.3, target_lib_used=0.7)
+        batch = {
+            "completions": [_RESPONSE, _RESPONSE, "<think>r</think>\nno code"],
+            # the second completion was cut off by the token limit
+            "completion_ids": [[1, _EOS], [1, 2], [1, _EOS]],
+            "target_libs": [["requests"], ["numpy"], []],
+        }
+        functions, weights = create_trl_component_rewards(
+            reward=reward,
+            eos_token_id=_EOS,
+            target_libraries_column="target_libs",
+        )
+        combined = create_trl_reward(
+            reward=reward,
+            eos_token_id=_EOS,
+            target_libraries_column="target_libs",
+        )
+
+        per_function = [function(**batch) for function in functions]
+        totals = [
+            sum(weight * values[index] for weight, values in zip(weights, per_function))
+            for index in range(3)
+        ]
+
+        assert totals == pytest.approx(combined(**batch))
+        assert totals == pytest.approx([3.0, 1.75, 0.25])
+
+    def test_a_batch_is_judged_once(self, monkeypatch):
+        """Every function reuses one judgement of a batch, and a new batch is judged again."""
+        calls = []
+        original = LibraryReward.components
+
+        def counted_components(self, *args, **kwargs):
+            calls.append(1)
+            return original(self, *args, **kwargs)
+
+        monkeypatch.setattr(LibraryReward, "components", counted_components)
+        functions, _ = create_trl_component_rewards()
+
+        for function in functions:
+            function(completions=[_RESPONSE, _RESPONSE])
+        assert len(calls) == 2
+
+        functions[0](completions=["<think>r</think>\nno code"])
+        assert len(calls) == 3

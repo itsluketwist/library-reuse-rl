@@ -2,27 +2,14 @@
 
 from typing import Any
 
-from src.grpo.rewards import (
-    REWARD_COMPONENTS,
-    build_reward,
-    build_reward_functions,
-    infer_reward_kind,
-    load_reward_profile,
-)
-
 
 __all__ = [
     "GRPOConfig",
-    "REWARD_COMPONENTS",
-    "build_reward",
-    "build_reward_functions",
-    "infer_reward_kind",
-    "load_reward_profile",
 ]
 
 
-# trl is only installed with the hpc extra; pure reward/scoring modules must remain
-# importable in the core development environment used by the test suite.
+# trl is only installed with the hpc extra; the gpu-free modules must remain importable in
+# the core development environment used by the test suite.
 def __getattr__(name: str) -> Any:
     if name == "GRPOConfig":
         from src.grpo.config import GRPOConfig
