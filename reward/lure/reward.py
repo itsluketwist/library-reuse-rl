@@ -1,6 +1,7 @@
 """Library-usage reward functions: score a response for reusing external libraries."""
 
-from collections.abc import Hashable, Iterable, Mapping
+import re
+from collections.abc import Callable, Hashable, Iterable, Mapping
 
 from lure.extraction import (
     DEFAULT_REASONING_TAGS,
@@ -15,6 +16,11 @@ from lure.parsing import ParsedResponse, parse_response
 # mapping each dataset item's id to that item's own list
 NamesOption = Iterable[str] | Mapping[Hashable, Iterable[str]]
 
+# says whether a library exists, given its top-level import name and its pypi package name
+# (e.g. "yaml" and "PyYAML"): True, False, or None when it can't tell (e.g. a failed
+# lookup), which never counts either way
+LibraryExists = Callable[[str, str], bool | None]
+
 
 # every reward component, in the order they are checked
 COMPONENTS: tuple[str, ...] = (
@@ -24,7 +30,20 @@ COMPONENTS: tuple[str, ...] = (
     "external_lib_used",
     "target_lib_imported",
     "target_lib_used",
+    "hallucinated_lib_imported",
 )
+
+
+def _normalise(
+    name: str,
+) -> str:
+    """
+    Normalise a library name the way PyPI does (PEP 503), so that equivalent spellings
+    match: case is ignored, and runs of "-", "_" and "." are treated as the same.
+
+    Returns the normalised name.
+    """
+    return re.sub(r"[-_.]+", "-", name).casefold()
 
 
 def is_target_library(
@@ -32,22 +51,27 @@ def is_target_library(
     target_libraries: Iterable[str],
 ) -> bool:
     """
-    Check whether a library is one of the target libraries. The check ignores case
-    and accepts either the import name or the PyPI name (so `PIL` matches "pillow").
+    Check whether a library is one of the target libraries. The check ignores case and
+    "-" / "_" / "." differences, and accepts either the import name or the PyPI name (so
+    `PIL` matches "pillow", and `fast_json` matches "fast-json").
 
     Returns True when the library matches one of the target libraries.
     """
-    wanted = {name.casefold() for name in target_libraries}
-    return library.casefold() in wanted or pip_package(library).casefold() in wanted
+    wanted = {_normalise(name) for name in target_libraries}
+    return _normalise(library) in wanted or _normalise(pip_package(library)) in wanted
 
 
 def components_from_parsed(
     parsed: ParsedResponse,
     target_libraries: Iterable[str] = (),
     require_reasoning: bool = True,
+    library_exists: LibraryExists | None = None,
 ) -> dict[str, bool]:
     """
     Check each reward component against an already-parsed response.
+
+    When `library_exists` is given, a library only earns the external library credit if
+    it confirms the library exists, so the credit only goes to real libraries.
 
     Returns each component name mapped to whether the response satisfies it.
     """
@@ -57,11 +81,30 @@ def components_from_parsed(
     correct_format = has_reasoning and bool(parsed.answer) and not parsed.truncated
 
     targets = list(target_libraries)
+
+    # look each imported library up once, by its import and package names, only when
+    # there is a function to ask
+    exists = (
+        {
+            library: library_exists(library, pip_package(library))
+            for library in sorted(parsed.external_imports)
+        }
+        if library_exists is not None
+        else {}
+    )
+
+    # the libraries that earn the external library credit
+    credited = {
+        library
+        for library in parsed.external_imports
+        if library_exists is None or exists[library] is True
+    }
+
     return {
         "correct_format": correct_format,
         "passes_syntax_check": parsed.valid,
-        "external_lib_imported": bool(parsed.external_imports),
-        "external_lib_used": bool(parsed.external_used),
+        "external_lib_imported": bool(credited),
+        "external_lib_used": bool(credited & parsed.external_used),
         # the same two checks again, counting only the target libraries
         "target_lib_imported": any(
             is_target_library(library, targets) for library in parsed.external_imports
@@ -69,6 +112,8 @@ def components_from_parsed(
         "target_lib_used": any(
             is_target_library(library, targets) for library in parsed.external_used
         ),
+        # a library that doesn't exist (an unknown answer, None, doesn't count)
+        "hallucinated_lib_imported": any(answer is False for answer in exists.values()),
     }
 
 
@@ -80,6 +125,7 @@ def library_components(
     require_reasoning: bool = True,
     reasoning_tags: ReasoningTags = DEFAULT_REASONING_TAGS,
     ignore_placeholders: bool = True,
+    library_exists: LibraryExists | None = None,
 ) -> dict[str, bool]:
     """
     Parse a response and check each reward component, for logging or custom rewards.
@@ -101,6 +147,7 @@ def library_components(
         parsed,
         target_libraries=target_libraries,
         require_reasoning=require_reasoning,
+        library_exists=library_exists,
     )
 
 
@@ -154,6 +201,7 @@ class LibraryReward:
     satisfies. The `local_modules` and `target_libraries` given when it is created are
     either one list for every response, or a dict of lists keyed by dataset item id (then
     each call passes its `item_id`). A list passed when calling overrides both.
+    `library_exists` is the function that checks libraries really exist.
     """
 
     def __init__(
@@ -164,16 +212,24 @@ class LibraryReward:
         require_reasoning: bool = True,
         reasoning_tags: ReasoningTags = DEFAULT_REASONING_TAGS,
         ignore_placeholders: bool = True,
+        library_exists: LibraryExists | None = None,
     ) -> None:
         unknown = set(weights) - set(COMPONENTS)
         if unknown:
             raise ValueError(
                 f"Unknown reward components: {sorted(unknown)}. Choose from {COMPONENTS}.",
             )
+        # without a function to check libraries, this component could never be satisfied
+        if weights.get("hallucinated_lib_imported") and library_exists is None:
+            raise ValueError(
+                "hallucinated_lib_imported needs library_exists, a function that checks "
+                "whether a library exists.",
+            )
 
         self.weights = dict(weights)
         self.local_modules = _freeze(local_modules)
         self.target_libraries = _freeze(target_libraries)
+        self.library_exists = library_exists
         self.require_reasoning = require_reasoning
         self.ignore_placeholders = ignore_placeholders
         # checked now, so bad tags fail when the reward is created rather than mid-training
@@ -223,6 +279,7 @@ class LibraryReward:
             require_reasoning=self.require_reasoning,
             reasoning_tags=self.reasoning_tags,
             ignore_placeholders=self.ignore_placeholders,
+            library_exists=self.library_exists,
         )
 
     def __call__(
@@ -262,8 +319,10 @@ def create_library_reward(
     external_lib_used: float = 1.0,
     target_lib_imported: float = 0.0,
     target_lib_used: float = 0.0,
+    hallucinated_lib_imported: float = 0.0,
     local_modules: NamesOption = (),
     target_libraries: NamesOption = (),
+    library_exists: LibraryExists | None = None,
     require_reasoning: bool = True,
     reasoning_tags: ReasoningTags = DEFAULT_REASONING_TAGS,
     ignore_placeholders: bool = True,
@@ -281,6 +340,13 @@ def create_library_reward(
     - external_lib_used: the code imports an external library and then actually uses it.
     - target_lib_imported: the code imports one of `target_libraries`.
     - target_lib_used: the code imports one of `target_libraries` and then actually uses it.
+    - hallucinated_lib_imported: the code imports a library that doesn't exist, according
+      to `library_exists` (needed for this component). Give it a negative weight.
+
+    `library_exists` is a function given a library's top-level import name and its PyPI
+    package name (e.g. "yaml" and "PyYAML", from pip_package), returning True if the
+    library exists, False if it doesn't, or None if it can't tell. When it is given,
+    external_lib_imported and external_lib_used only count libraries it says exist.
 
     `local_modules` are the project's own modules, which are never counted as libraries.
     With `ignore_placeholders` (the default), neither are placeholder modules such as
@@ -302,10 +368,12 @@ def create_library_reward(
             "external_lib_used": external_lib_used,
             "target_lib_imported": target_lib_imported,
             "target_lib_used": target_lib_used,
+            "hallucinated_lib_imported": hallucinated_lib_imported,
         },
         local_modules=local_modules,
         target_libraries=target_libraries,
         require_reasoning=require_reasoning,
         reasoning_tags=reasoning_tags,
         ignore_placeholders=ignore_placeholders,
+        library_exists=library_exists,
     )

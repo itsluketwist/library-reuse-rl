@@ -106,7 +106,7 @@ class TestCreateTrlComponentRewards:
         assert [getattr(function, "__name__") for function in functions] == list(
             COMPONENTS
         )
-        assert weights == [0.25, 0.25, 0.5, 1.0, 0.0, 0.0]
+        assert weights == [0.25, 0.25, 0.5, 1.0, 0.0, 0.0, 0.0]
 
     def test_weighted_sum_matches_the_combined_reward(self):
         """Weighting and adding the components gives create_trl_reward's total."""

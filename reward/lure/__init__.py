@@ -20,7 +20,7 @@ from lure.trl import (
 
 
 # the single source of the package version (read by pyproject.toml when building)
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "COMPONENTS",

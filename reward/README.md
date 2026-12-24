@@ -47,6 +47,10 @@ The reward is the sum of the weights of the components the response satisfies:
 | `external_lib_used` | 1.0 | the code imports an external library and actually uses it |
 | `target_lib_imported` | 0.0 | the code imports one of `target_libraries` |
 | `target_lib_used` | 0.0 | the code imports one of `target_libraries` and actually uses it |
+| `hallucinated_lib_imported` | 0.0 | the code imports a library that doesn't exist, according to `library_exists` |
+
+The last one is a penalty: give it a negative weight (see
+[Hallucination rewards](#hallucination-rewards)).
 
 Every weight is a keyword argument, and setting a weight to 0 switches that component off:
 
@@ -99,6 +103,33 @@ imports would silently count as external libraries.
 `stop_reason` is how generation ended, e.g. vLLM's `output.outputs[0].finish_reason` or the
 OpenAI API's `choice.finish_reason`. If it's left out, the response is assumed not to be
 truncated.
+
+### Hallucination rewards
+
+To punish code that imports libraries which don't exist, pass `library_exists`: a function
+given a library's top-level import name and its PyPI package name (e.g. `yaml` and `PyYAML`,
+from `pip_package`), that returns True if the library exists, False if it doesn't, or None if
+it can't tell (e.g. a failed lookup). When lure knows no other package name, both are the
+import name. lure has no dependencies and makes no network calls, so the lookup is yours. It
+could check a saved list of PyPI names, or ask PyPI itself, and it should cache its answers.
+
+```python
+def library_exists(import_name: str, package: str) -> bool | None:
+    if package.lower() in FAKE_LIBRARIES:  # e.g. fake ones the prompts ask for
+        return False
+    return package.lower() in PYPI_NAMES
+
+reward_func = create_library_reward(
+    hallucinated_lib_imported=-1.0,
+    library_exists=library_exists,
+)
+```
+
+Once `library_exists` is given, `external_lib_imported` and `external_lib_used` only credit
+libraries it says exist, so real libraries are still rewarded and fake ones aren't. A None
+answer earns no credit and no penalty. To punish a fake library that a prompt asks for, have
+`library_exists` return False for it, even if someone has registered the name on PyPI. Only
+imports count, so it's fine for the response to say that a library doesn't exist.
 
 ### With TRL's GRPOTrainer
 

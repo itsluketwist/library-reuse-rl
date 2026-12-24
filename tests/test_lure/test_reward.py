@@ -28,6 +28,7 @@ class TestLibraryComponents:
             "external_lib_used": True,
             "target_lib_imported": False,
             "target_lib_used": False,
+            "hallucinated_lib_imported": False,
         }
         assert tuple(components) == COMPONENTS
 
@@ -137,11 +138,12 @@ class TestLibraryComponents:
 
 
 def test_is_target_library():
-    """Import and pypi names both match, ignoring case."""
+    """Import and pypi names both match, ignoring case and "-" / "_" differences."""
     from lure import is_target_library
 
     assert is_target_library("PIL", ["pillow"])
     assert is_target_library("requests", ["Requests"])
+    assert is_target_library("fast_json", ["fast-json"])
     assert not is_target_library("numpy", ["pandas"])
 
 
@@ -295,3 +297,123 @@ class TestPerItemNames:
         names["a"].clear()
 
         assert reward(self._RESPONSE, item_id="a") == 0.5
+
+
+# a fake existence check, keyed by package name: realpkg exists, fakepkg doesn't, and
+# flaky's lookup failed
+_EXISTS = {"realpkg": True, "fakepkg": False, "flaky": None}
+
+
+def _library_exists(
+    import_name: str,
+    package: str,
+) -> bool | None:
+    """
+    Look a library up in the fake existence check, by its package name.
+
+    Returns the package's entry, or None when it isn't listed.
+    """
+    return _EXISTS.get(package)
+
+
+class TestHallucinationComponents:
+    """Tests for the hallucination component, and how it changes the library credit."""
+
+    @pytest.mark.parametrize(
+        ("library", "hallucinated", "credited"),
+        [
+            ("realpkg", False, True),
+            ("fakepkg", True, False),
+            # a failed lookup is neither a hallucination nor a real library
+            ("flaky", False, False),
+        ],
+    )
+    def test_library_exists_decides_penalty_and_credit(
+        self,
+        library: str,
+        hallucinated: bool,
+        credited: bool,
+    ):
+        """The existence check decides both the penalty and the library credit."""
+        components = library_components(
+            _response(f"import {library}\n{library}.run()"),
+            library_exists=_library_exists,
+        )
+
+        assert components["hallucinated_lib_imported"] == hallucinated
+        assert components["external_lib_imported"] == credited
+        assert components["external_lib_used"] == credited
+
+    def test_without_library_exists_nothing_changes(self):
+        """With no existence check, every library earns credit and none is hallucinated."""
+        components = library_components(_response("import fakepkg\nfakepkg.run()"))
+
+        assert components["external_lib_used"]
+        assert not components["hallucinated_lib_imported"]
+
+    def test_only_external_libraries_are_looked_up(self):
+        """Each external library is checked once, by its import and package names."""
+        looked_up: list[tuple[str, str]] = []
+
+        def library_exists(
+            import_name: str,
+            package: str,
+        ) -> bool:
+            looked_up.append((import_name, package))
+            return True
+
+        library_components(
+            _response(
+                "import os\nimport app\nimport your_module\n"
+                "import realpkg\nimport realpkg.sub\nimport yaml",
+            ),
+            local_modules=["app"],
+            library_exists=library_exists,
+        )
+
+        # the standard library, local modules and placeholders are never checked
+        assert looked_up == [("realpkg", "realpkg"), ("yaml", "PyYAML")]
+
+    def test_one_fake_import_among_real_ones(self):
+        """A hallucinated library is penalised, while a real one still earns credit."""
+        components = library_components(
+            _response("import realpkg\nimport fakepkg\nrealpkg.run()"),
+            library_exists=_library_exists,
+        )
+
+        assert components["hallucinated_lib_imported"]
+        assert components["external_lib_used"]
+
+    def test_mentioning_a_fake_library_is_fine(self):
+        """Naming a fake library in the reasoning or prose isn't importing it."""
+        response = (
+            "<think>should I use fakepkg?</think>\n"
+            "fakepkg doesn't exist, so this uses realpkg instead.\n"
+            "```python\nimport realpkg\nrealpkg.run()\n```"
+        )
+
+        components = library_components(response, library_exists=_library_exists)
+
+        assert not components["hallucinated_lib_imported"]
+        assert components["external_lib_used"]
+
+
+class TestHallucinationReward:
+    """Tests for LibraryReward with the hallucination component weighted."""
+
+    def test_penalty_is_subtracted(self):
+        """A negative weight takes the penalty off the reward."""
+        reward = create_library_reward(
+            hallucinated_lib_imported=-1.0,
+            library_exists=_library_exists,
+        )
+
+        # the shaping (0.5) minus the penalty, with no library credit
+        assert reward(_response("import fakepkg\nfakepkg.run()")) == -0.5
+        # the shaping plus the full library credit
+        assert reward(_response("import realpkg\nrealpkg.run()")) == 2.0
+
+    def test_hallucination_weight_needs_library_exists(self):
+        """Weighting hallucinations without a way to check libraries fails on creation."""
+        with pytest.raises(ValueError, match="library_exists"):
+            create_library_reward(hallucinated_lib_imported=-1.0)
